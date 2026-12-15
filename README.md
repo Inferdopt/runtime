@@ -6,6 +6,11 @@ Our goal: you can run your apps and your data without us, yourself or with your 
 
 We develop the runtime here in the open. The code is moving over from our private repository piece by piece.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-fits-dark.png">
+  <img alt="The inferdopt platform (private) writes one file that describes an installation. The runtime (this repository) runs the apps from it, in our cloud, on your server or on Kubernetes, and reaches only the outside systems the file allows." src="docs/assets/how-it-fits-light.png">
+</picture>
+
 ## What lives where
 
 | | Where | License |
@@ -16,5 +21,6 @@ We develop the runtime here in the open. The code is moving over from our privat
 
 ## Questions, bugs, security
 
-- Open an issue for bugs and questions. We answer every one ourselves.
+- Ask and suggest in [Discussions](https://github.com/orgs/Inferdopt/discussions).
+- Open an issue for bugs. We answer every one ourselves.
 - Report security problems privately, as described in [SECURITY.md](SECURITY.md).
