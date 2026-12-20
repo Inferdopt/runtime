@@ -7,7 +7,7 @@ Runs the apps inferdopt delivers: screens, data, permissions, connections. One r
   <img alt="The inferdopt platform writes one file that describes an installation. The runtime runs the apps from it, in our cloud, on your server or on Kubernetes, and reaches only the outside systems the file allows." src="docs/assets/how-it-fits-light.png">
 </picture>
 
-**Status:** the code moves here step by step. Today the runtime still needs the inferdopt platform. [ROADMAP.md](ROADMAP.md)
+**Status:** the code is here and runs on its own with an example organization: [self-host](https://github.com/Inferdopt/self-host). Not ready for production: no sign-in, no mail and no backups yet. [ROADMAP.md](ROADMAP.md)
 
 | | | |
 |---|---|---|
