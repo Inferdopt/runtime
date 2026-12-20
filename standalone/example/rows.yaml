@@ -1,0 +1,118 @@
+# The example's records (ARCHITECTURE.md, "On its own"): placeholder firms, nobody real. Given once, when the
+# database is new, through the runtime as the person everybody acts as.
+customers.customer:
+  - _key: nord
+    name: Muster Maschinenbau Nord GmbH
+    industry: Maschinenbau
+    email: info@nord.musterkunde.example
+    phone: "040 5550 1200"
+    street: Hafenstraße 12
+    zip: "20457"
+    city: Hamburg
+  - _key: sued
+    name: Beispiel Logistik Süd GmbH
+    industry: Logistik
+    email: info@sued.musterkunde.example
+    phone: "089 5550 2300"
+    street: Isarweg 8
+    zip: "80331"
+    city: München
+  - _key: west
+    name: Musterbau West GmbH & Co. KG
+    industry: Bau
+    email: info@west.musterkunde.example
+    phone: "0221 5550 3400"
+    street: Rheinufer 40
+    zip: "50667"
+    city: Köln
+  - _key: ost
+    name: Beispiel Elektrotechnik Ost GmbH
+    industry: Elektrotechnik
+    email: info@ost.musterkunde.example
+    phone: "0351 5550 4500"
+    street: Elbstraße 3
+    zip: "01067"
+    city: Dresden
+  - _key: mitte
+    name: Musterdruck Mitte GmbH
+    industry: Druck
+    email: info@mitte.musterkunde.example
+    phone: "069 5550 5600"
+    street: Mainkai 21
+    zip: "60311"
+    city: Frankfurt am Main
+  - _key: kueste
+    name: Beispiel Großhandel Küste GmbH
+    industry: Großhandel
+    email: info@kueste.musterkunde.example
+    phone: "0421 5550 6700"
+    street: Am Kai 5
+    zip: "28195"
+    city: Bremen
+  - _key: berg
+    name: Muster Metallbau Berg GmbH
+    industry: Metallbau
+    email: info@berg.musterkunde.example
+    phone: "0711 5550 7800"
+    street: Talstraße 17
+    zip: "70173"
+    city: Stuttgart
+  - _key: heide
+    name: Beispiel Gartenbau Heide GmbH
+    industry: Gartenbau
+    email: info@heide.musterkunde.example
+    phone: "0511 5550 8900"
+    street: Heideweg 9
+    zip: "30159"
+    city: Hannover
+customers.contact:
+  - customer: $nord
+    name: Erika Mustermann
+    role: Einkauf
+    email: erika@nord.musterkunde.example
+    phone: "040 5550 1211"
+  - customer: $nord
+    name: Jonas Beispiel
+    role: Geschäftsführung
+    email: jonas@nord.musterkunde.example
+    phone: "040 5550 1212"
+  - customer: $sued
+    name: Clara Muster
+    role: Disposition
+    email: clara@sued.musterkunde.example
+    phone: "089 5550 2311"
+  - customer: $west
+    name: Tobias Beispiel
+    role: Bauleitung
+    email: tobias@west.musterkunde.example
+    phone: "0221 5550 3411"
+  - customer: $west
+    name: Lea Muster
+    role: Buchhaltung
+    email: lea@west.musterkunde.example
+    phone: "0221 5550 3412"
+  - customer: $ost
+    name: Marie Beispiel
+    role: Einkauf
+    email: marie@ost.musterkunde.example
+    phone: "0351 5550 4511"
+  - customer: $mitte
+    name: Paul Muster
+    role: Geschäftsführung
+    email: paul@mitte.musterkunde.example
+    phone: "069 5550 5611"
+  - customer: $kueste
+    name: Hanna Beispiel
+    role: Vertrieb
+    email: hanna@kueste.musterkunde.example
+    phone: "0421 5550 6711"
+  - customer: $kueste
+    name: Felix Muster
+    role: Lager
+    email: felix@kueste.musterkunde.example
+    phone: "0421 5550 6712"
+  - customer: $berg
+    name: Sophie Muster
+    role: Einkauf
+    email: sophie@berg.musterkunde.example
+    phone: "0711 5550 7811"

@@ -1,0 +1,703 @@
+@import "tailwindcss";
+@import "./sdk/ui/tokens.css";
+
+/* `tabular-nums` widens only the digits: the file's `tnum` no longer gives . , : ; a digit's width („10 . 000 €“). */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./assets/fonts/SchibstedGrotesk-VF.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* The tokens of the platform's frontend (src/index.css), the ones the shell uses, value for value. */
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #fafaf7;
+  --color-surface-raised: #ffffff;
+  --color-surface-tint: #efeee9;
+  --color-surface-sunken: #f5f5f2;
+  --color-ink: #0b1b2e;
+  --color-ink-hover: #1c2d44;
+  --color-ink-body: #3a4555;
+  --color-ink-muted: #5f6b7a;
+  --color-ink-faint: #8a94a2;
+  /* Lines are warm ink at low opacity: the same on white as the solid greys were, and true on a tinted ground. */
+  --color-hairline: rgb(82 74 52 / 0.164);
+  --color-line-soft: rgb(82 74 52 / 0.098);
+  --color-line-strong: rgb(82 74 52 / 0.316);
+  --color-border: rgb(82 74 52 / 0.495);
+  --color-brand-strong: #1f4fd8;
+  --color-navy: #173db0;
+  --color-success: #0e7a5f;
+  --color-warning: #9a4a00;
+  --color-danger: #c2341f;
+  --color-note: #eef2fd;
+  /* the charts' blue ramp, as the platform's view library has it (the platform's frontend src/index.css) */
+  --color-viz-seq-100: #cde2fb;
+  --color-viz-seq-200: #9ec5f4;
+  --color-viz-seq-300: #6da7ec;
+  --color-viz-seq-400: #3987e5;
+  --color-viz-seq-500: #256abf;
+  --color-viz-seq-600: #184f95;
+  --color-viz-seq-700: #0d366b;
+  --color-viz-track: #e8eefc;
+  /* what a person does (the primary button, the selected tab): ink, or a module's accent (below) */
+  --color-action: var(--color-ink);
+  --color-action-hover: var(--color-ink-hover);
+  /* the tones a choice's options take (manifest `tone`): the same in every module, whatever its accent */
+  --color-tone-gray: #8a94a2;
+  --color-tone-blue: #1f4fd8;
+  --color-tone-green: #0e7a5f;
+  --color-tone-yellow: #c99a06;
+  --color-tone-orange: #d9700f;
+  --color-tone-red: #c2341f;
+  --color-tone-purple: #7048c8;
+
+  --text-meta: 12px;
+  --text-meta--line-height: 1.4;
+  --text-small: 13px;
+  --text-small--line-height: 1.45;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-prose: 15px;
+  --text-prose--line-height: 1.55;
+  --text-title: 18px;
+  --text-title--line-height: 1.3;
+  --text-heading: 22px;
+  --text-heading--line-height: 1.2;
+  --text-display: clamp(28px, 3vw, 32px);
+  --text-display--line-height: 1.1;
+
+  --radius-inner: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+
+  --shadow-raised: 0 0 0 1px var(--color-hairline);
+  --shadow-floating: 0 0 0 1px var(--color-hairline), 0 24px 60px rgba(11, 27, 46, 0.08);
+  --shadow-window: 0 0 0 1px var(--color-hairline), 0 24px 60px rgba(11, 27, 46, 0.14);
+
+  /* The design skill's easings, in place of Tailwind's own: in on ease-out, out on ease-in, across on ease-in-out. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Series and groups without a tone of their own (a split, a stack, a combo, a ring's parts): six colours colour-blind
+   readers tell apart (Okabe-Ito, tuned to the paper), the accent first, in this order and never cycled; more groups fold
+   into the rest, always grey. Validated with the dataviz skill's validator (adjacent pairs, paper surface). */
+:root {
+  --color-category-1: var(--color-brand-strong);
+  --color-category-2: #db8903;
+  --color-category-3: #08976f;
+  --color-category-4: #d05418;
+  --color-category-5: #40a3d8;
+  --color-category-6: #b55d92;
+  --color-category-rest: #a9afb7;
+}
+
+/* The side edge of the shell's lists and work lists: 24 px on their own screens, 20 px where they stand as parts of a
+   page (sdk/Screens.tsx) on the catalog's card, which is white and has its links in ink, as everything in a factory's
+   app. */
+:root {
+  --edge: 24px;
+}
+[data-screen-part] {
+  --edge: 20px;
+  --color-surface: var(--color-surface-raised);
+  --color-brand-strong: var(--color-ink);
+}
+
+/* A table that fills its page's part (sdk/PageGrid.tsx `fill`) takes the rest of it through every element of the page's
+   own around it, however deep (a `<div>` with a heading over a `<div>` that scrolls): each of them is a column that
+   takes what is left. Without, the table in such a wrapper got no height and stood as an empty card (a run of 14 December). */
+[data-fill] :has([data-fills]) {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* A module's own colour (manifest `accent`, set on the page while the module shows: frame/Embedded.tsx): fixed steps,
+   picked so text in the accent reads on paper and white text on it (5:1 or more); none is the platform's blue above. The
+   tones of options never change with it. */
+:root[data-accent] {
+  --color-action: var(--color-brand-strong);
+  --color-action-hover: var(--color-navy);
+}
+:root[data-accent="navy"] {
+  --color-brand-strong: #17397b;
+  --color-navy: #08255e;
+  --color-note: #eef2f9;
+  --color-viz-seq-100: #d7e0f1;
+  --color-viz-seq-200: #b1c2e2;
+  --color-viz-seq-300: #8ba4d2;
+  --color-viz-seq-400: #6586c3;
+  --color-viz-seq-500: #4d6aa1;
+  --color-viz-seq-600: #38507c;
+  --color-viz-seq-700: #253758;
+  --color-viz-track: #e9eef8;
+  --color-category-2: #0271b1;
+  --color-category-3: #08976f;
+  --color-category-4: #40a3d8;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="teal"] {
+  --color-brand-strong: #087976;
+  --color-navy: #03615f;
+  --color-note: #e7f6f5;
+  --color-viz-seq-100: #c5e8e6;
+  --color-viz-seq-200: #8ad1cd;
+  --color-viz-seq-300: #3eb9b5;
+  --color-viz-seq-400: #0d9a97;
+  --color-viz-seq-500: #077b78;
+  --color-viz-seq-600: #045d5b;
+  --color-viz-seq-700: #03403f;
+  --color-viz-track: #e0f3f1;
+  --color-category-2: #40a3d8;
+  --color-category-3: #d05418;
+  --color-category-4: #8254c4;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="green"] {
+  --color-brand-strong: #047d31;
+  --color-navy: #036526;
+  --color-note: #ecf5ed;
+  --color-viz-seq-100: #d0e7d2;
+  --color-viz-seq-200: #a3cfa8;
+  --color-viz-seq-300: #74b67e;
+  --color-viz-seq-400: #3c9e51;
+  --color-viz-seq-500: #227f3a;
+  --color-viz-seq-600: #126128;
+  --color-viz-seq-700: #064419;
+  --color-viz-track: #e6f2e7;
+  --color-category-2: #0271b1;
+  --color-category-3: #d05418;
+  --color-category-4: #40a3d8;
+  --color-category-5: #af8f15;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="yellow"] {
+  --color-brand-strong: #8c6500;
+  --color-navy: #715204;
+  --color-note: #f7f1e7;
+  --color-viz-seq-100: #eddec3;
+  --color-viz-seq-200: #dabd8a;
+  --color-viz-seq-300: #c79c4a;
+  --color-viz-seq-400: #ac7e05;
+  --color-viz-seq-500: #8a6300;
+  --color-viz-seq-600: #684b03;
+  --color-viz-seq-700: #493300;
+  --color-viz-track: #f5eddf;
+  --color-category-2: #0271b1;
+  --color-category-3: #08976f;
+  --color-category-4: #40a3d8;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="orange"] {
+  --color-brand-strong: #b24f02;
+  --color-navy: #923f00;
+  --color-note: #fbefea;
+  --color-viz-seq-100: #f8d8c9;
+  --color-viz-seq-200: #edb395;
+  --color-viz-seq-300: #df8c60;
+  --color-viz-seq-400: #d16216;
+  --color-viz-seq-500: #aa4b03;
+  --color-viz-seq-600: #823700;
+  --color-viz-seq-700: #5b2501;
+  --color-viz-track: #faebe3;
+  --color-category-2: #0271b1;
+  --color-category-3: #08976f;
+  --color-category-4: #40a3d8;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="red"] {
+  --color-brand-strong: #cf2a29;
+  --color-navy: #ad1b1c;
+  --color-note: #fcefed;
+  --color-viz-seq-100: #fad6d1;
+  --color-viz-seq-200: #f1aea6;
+  --color-viz-seq-300: #e4857b;
+  --color-viz-seq-400: #d6584f;
+  --color-viz-seq-500: #b13f38;
+  --color-viz-seq-600: #892c27;
+  --color-viz-seq-700: #621b18;
+  --color-viz-track: #fbe9e7;
+  --color-category-2: #0271b1;
+  --color-category-3: #08976f;
+  --color-category-4: #40a3d8;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="pink"] {
+  --color-brand-strong: #c13179;
+  --color-navy: #a12263;
+  --color-note: #fbeef2;
+  --color-viz-seq-100: #f7d5e1;
+  --color-viz-seq-200: #ecadc4;
+  --color-viz-seq-300: #dd83a7;
+  --color-viz-seq-400: #ce568c;
+  --color-viz-seq-500: #aa3e6f;
+  --color-viz-seq-600: #832b54;
+  --color-viz-seq-700: #5d1a3a;
+  --color-viz-track: #fae9ef;
+  --color-category-2: #af8f15;
+  --color-category-3: #0271b1;
+  --color-category-4: #08976f;
+  --color-category-5: #40a3d8;
+  --color-category-6: #d05418;
+}
+:root[data-accent="violet"] {
+  --color-brand-strong: #804cdd;
+  --color-navy: #693aba;
+  --color-note: #f2f0fb;
+  --color-viz-seq-100: #e1dbf9;
+  --color-viz-seq-200: #c5b8f0;
+  --color-viz-seq-300: #a994e6;
+  --color-viz-seq-400: #8f6fdc;
+  --color-viz-seq-500: #7354b7;
+  --color-viz-seq-600: #573e8e;
+  --color-viz-seq-700: #3c2966;
+  --color-viz-track: #efecfb;
+  --color-category-2: #08976f;
+  --color-category-3: #0271b1;
+  --color-category-4: #40a3d8;
+  --color-category-5: #db8903;
+  --color-category-6: #b55d92;
+}
+:root[data-accent="gray"] {
+  --color-brand-strong: #636d7b;
+  --color-navy: #4f5864;
+  --color-note: #f1f2f3;
+  --color-viz-seq-100: #dde0e3;
+  --color-viz-seq-200: #bdc2c8;
+  --color-viz-seq-300: #9da4ad;
+  --color-viz-seq-400: #7e8894;
+  --color-viz-seq-500: #646c76;
+  --color-viz-seq-600: #4b515a;
+  --color-viz-seq-700: #33383e;
+  --color-viz-track: #edeef0;
+  --color-category-2: #af8f15;
+  --color-category-3: #40a3d8;
+  --color-category-4: #08976f;
+  --color-category-5: #8254c4;
+  --color-category-6: #d05418;
+}
+
+
+/* The motion budget (design skill, "Motion and interaction"): press and hover; menus, toggles and every exit; cards,
+   drawers, a selection sliding; a page arriving. Interface motion stays under 300 ms. */
+:root {
+  --dur-press: 100ms;
+  --dur-small: 160ms;
+  --dur-base: 220ms;
+  --dur-page: 280ms;
+  --press-scale: 0.97;
+}
+
+/* The frame's one-column layout, below the width where the module navigation beside a screen leaves the screen too
+   little room (ui/width.ts holds the same width). `touch`: a finger instead of a mouse, so targets are at least 44px and
+   nothing waits for a hover. */
+@custom-variant narrow (@media (width < 45rem));
+@custom-variant touch (@media (pointer: coarse));
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* the visible height on a phone, where the browser's own bars come and go */
+#root {
+  height: 100dvh;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-ink-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* An icon draws with the weight of the text beside it: 1.75 by regular text, 2 by medium, 2.25 by semibold. An icon
+   given its own stroke width keeps it. */
+@layer base {
+  .lucide[stroke-width="2"] {
+    stroke-width: var(--icon-stroke, 1.75);
+  }
+
+  :where(.font-medium) {
+    --icon-stroke: 2;
+  }
+
+  :where(.font-semibold, .font-bold) {
+    --icon-stroke: 2.25;
+  }
+
+  :where(.font-normal) {
+    --icon-stroke: 1.75;
+  }
+}
+
+/* One focus ring for everything that takes the keyboard; fields show focus by their border instead. In the base
+   layer, so a utility on an element (an inset ring, a white ring on navy) still wins. */
+@layer base {
+  * {
+    outline-color: var(--color-brand-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+    outline-offset: 2px;
+  }
+
+  :is(input, textarea, select):focus-visible {
+    outline: none;
+  }
+}
+
+/* A row that scrolls sideways fades out where more of it is hidden, never where it ends (as in the platform's frontend). */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .fade-edges {
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    animation: fade-edges linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes fade-edges {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 32px;
+  }
+  4% {
+    --fade-start: 32px;
+  }
+  96% {
+    --fade-end: 32px;
+  }
+  100% {
+    --fade-start: 32px;
+    --fade-end: 0px;
+  }
+}
+
+@utility select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 14px 14px;
+}
+
+/* What you press goes down and springs back. `scale` stacks on any transform of the element's own. */
+@utility press {
+  transition:
+    color var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out),
+    border-color var(--dur-press) var(--ease-out),
+    opacity var(--dur-press) var(--ease-out),
+    scale var(--dur-base) var(--ease-spring);
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    scale: var(--press-scale);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      scale: none;
+    }
+  }
+}
+
+/* A small target is hit from 40 px around its centre; a bigger one keeps its own size. */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc(50% - 20px));
+  }
+}
+
+/* An arrow leans 2 px the way the click takes you (a turned chevron stays put). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button) .lucide:is(.lucide-arrow-right, .lucide-chevron-right, .lucide-arrow-left, .lucide-chevron-left, .lucide-arrow-up-right):not([class*="rotate"]) {
+    transition: translate var(--dur-base) var(--ease-out);
+  }
+
+  :is(a, button):not(:disabled):hover .lucide:is(.lucide-arrow-right, .lucide-chevron-right):not([class*="rotate"]) {
+    translate: 2px 0;
+  }
+
+  :is(a, button):not(:disabled):hover .lucide:is(.lucide-arrow-left, .lucide-chevron-left):not([class*="rotate"]) {
+    translate: -2px 0;
+  }
+
+  :is(a, button):not(:disabled):hover .lucide-arrow-up-right:not([class*="rotate"]) {
+    translate: 1.5px -1.5px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* a chance's dashed line in a mind map or chain moves along, so the eye finds it */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.rise {
+  animation: rise var(--dur-base) var(--ease-out) both;
+}
+
+.appear {
+  animation: appear var(--dur-small) var(--ease-out) both;
+}
+
+.window-in {
+  animation: window-in var(--dur-base) var(--ease-out) both;
+}
+
+/* Keyboard actions never animate: while keys lead (main.tsx), what opens or arrives shows at once. */
+:root[data-keys] :is(.rise, .appear, .window-in) {
+  animation: none;
+}
+
+.shimmer {
+  background: var(--color-surface-tint);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .appear,
+  .window-in,
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* The app while the workshop draws it (live/Live.tsx, after the study „Ruhig“): one grey mass
+   before the first page, which divides calmly; a part of a page built or changed blooms light blue once. Only opacity
+   and transform move, every breath in one beat (live/morph.ts `breatheTogether`). */
+/* the person shows a part: every part answers the pointer, a click picks it */
+[data-picking] [data-part] {
+  cursor: crosshair;
+}
+[data-picking] [data-part]:hover {
+  outline: 2px solid var(--live-blue);
+  outline-offset: 4px;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--live-blue-light) 22%, transparent),
+    0 0 28px 6px color-mix(in srgb, var(--live-blue-light) 45%, transparent);
+}
+/* the workshop's blue, as the light that runs around the app while the agent builds (the platform's frontend `agent-ring`) */
+:root {
+  --live-blue: #1f4fd8;
+  --live-blue-light: #8eadfb;
+}
+[data-live] {
+  --beat: 2800ms;
+  --breath-light: #e4e5e8;
+  --breath-dark: #d6d8dc;
+  --ui-ghost: var(--breath-light);
+}
+@keyframes breathe-dark {
+  50% {
+    opacity: 1;
+  }
+}
+/* the app's name and pages before the plan breathe like the cells: a dark layer by opacity */
+.start-ghost :is(.ui-ghost, .ui-ghost-text) {
+  position: relative;
+  animation: none;
+}
+.start-ghost :is(.ui-ghost, .ui-ghost-text)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--breath-dark);
+  opacity: 0;
+  animation: breathe-dark var(--beat) ease-in-out infinite;
+}
+/* a cell of the mass: placed absolutely, moved only by a FLIP transform */
+.cell {
+  position: absolute;
+  background: var(--breath-light);
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.cell.on {
+  opacity: 1;
+  transition: none;
+}
+.cell.cut {
+  transition: none;
+}
+.cell:not(.on) .slab-dark {
+  animation: none;
+}
+.slab-dark {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--breath-dark);
+  opacity: 0;
+  animation: breathe-dark var(--beat) ease-in-out infinite;
+}
+/* built or changed: over the place a blue ring with its light and a faint tint, there for a moment, then gone */
+.slot-wash {
+  position: absolute;
+  z-index: 10;
+  inset: -6px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--live-blue-light) 14%, transparent);
+  box-shadow:
+    0 0 0 2px var(--live-blue),
+    0 0 32px 6px color-mix(in srgb, var(--live-blue-light) 55%, transparent);
+  pointer-events: none;
+  animation: slot-wash 2400ms var(--ease-out) both;
+}
+@keyframes slot-wash {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* reduced motion: the quiet breath stays, cells do not move, every change is a short fade */
+:root[data-reduced] .cell {
+  transition-duration: 120ms;
+}
+:root[data-reduced] .slot-wash {
+  animation-duration: 120ms;
+}
+
+/* An empty module's examples (frame/preview.tsx) stand faded. A part among them that brings the first real record (a
+   form, an import: `data-way-in`) stands as it is, and only the parts around it fade. */
+[data-examples]:not(:has([data-way-in])),
+[data-examples]:has([data-way-in]) :is([data-part], [data-place]):not(:has([data-way-in])) {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+/* The examples' note: a small field of blue dots, the workshop's building dots (the platform's frontend `.agent-dots`) at
+   rest. It breathes slowly; with reduced motion it stands still. */
+.example-dots {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background-image: radial-gradient(circle, var(--color-brand-strong) 1.2px, transparent 1.7px);
+  background-size: 6.5px 6.5px;
+  animation: example-dots 6s ease-in-out infinite;
+}
+
+@keyframes example-dots {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example-dots {
+    animation: none;
+    opacity: 0.75;
+  }
+}
+
+/* a record opened from a page written as code slides in from the right (sdk/RecordView.tsx) */
+.record-in {
+  animation: record-in 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes record-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-in {
+    animation: none;
+  }
+}

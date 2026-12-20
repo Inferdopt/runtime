@@ -1,0 +1,472 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "reklamation": {
+   "label": {
+    "one": "Reklamation",
+    "many": "Reklamationen"
+   },
+   "title": "{titel}",
+   "fields": {
+    "kunde": {
+     "type": "text",
+     "label": "Kunde",
+     "required": true
+    },
+    "titel": {
+     "type": "text",
+     "label": "Titel",
+     "required": true
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "label": "Neu",
+       "value": "neu"
+      },
+      {
+       "label": "In Bearbeitung",
+       "value": "in_bearbeitung"
+      },
+      {
+       "label": "Gelöst",
+       "value": "geloest"
+      },
+      {
+       "label": "Abgelehnt",
+       "value": "abgelehnt"
+      }
+     ],
+     "required": true
+    },
+    "erstellt_am": {
+     "type": "date",
+     "label": "Erstellt am",
+     "required": true
+    },
+    "beschreibung": {
+     "type": "longtext",
+     "label": "Beschreibung"
+    },
+    "loesungsweg_notiz": {
+     "type": "longtext",
+     "label": "Lösungsweg / Notiz"
+    },
+    "streitwert_erstattung": {
+     "type": "money",
+     "label": "Streitwert / Erstattung"
+    }
+   }
+  }
+ },
+ "rows": {
+  "reklamation": [
+   {
+    "id": "reklamation-1",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 1",
+    "status": "neu",
+    "erstellt_am": "2026-11-13",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 12500.0
+   },
+   {
+    "id": "reklamation-2",
+    "kunde": "Musterkunde J",
+    "titel": "Abholung 2",
+    "status": "neu",
+    "erstellt_am": "2026-10-01",
+    "beschreibung": "Rücksprache nötig.",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 14100.0
+   },
+   {
+    "id": "reklamation-3",
+    "kunde": "Musterkunde G",
+    "titel": "Aufbau 3",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-11-18",
+    "beschreibung": "Erledigt bis Freitag.",
+    "loesungsweg_notiz": "Wie besprochen.",
+    "streitwert_erstattung": 11800.0
+   },
+   {
+    "id": "reklamation-4",
+    "kunde": "Musterkunde J",
+    "titel": "Abnahme 4",
+    "status": "neu",
+    "erstellt_am": "2026-12-20",
+    "beschreibung": "Wie besprochen.",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 13900.0
+   },
+   {
+    "id": "reklamation-5",
+    "kunde": "Musterkunde A",
+    "titel": "Inventur 5",
+    "status": "neu",
+    "erstellt_am": "2026-10-26",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 5800.0
+   },
+   {
+    "id": "reklamation-6",
+    "kunde": "Musterkunde A",
+    "titel": "Planung 6",
+    "status": "neu",
+    "erstellt_am": "2026-11-25",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 250.0
+   },
+   {
+    "id": "reklamation-7",
+    "kunde": "Musterkunde G",
+    "titel": "Prüfung 7",
+    "status": "neu",
+    "erstellt_am": "2026-12-10",
+    "beschreibung": "Unterlagen folgen.",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 400.0
+   },
+   {
+    "id": "reklamation-8",
+    "kunde": "Musterkunde N",
+    "titel": "Aufbau 8",
+    "status": "geloest",
+    "erstellt_am": "2026-11-02",
+    "beschreibung": "Unterlagen folgen.",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 3900.0
+   },
+   {
+    "id": "reklamation-9",
+    "kunde": "Musterkunde H",
+    "titel": "Einrichtung 9",
+    "status": "neu",
+    "erstellt_am": "2026-12-15",
+    "beschreibung": "Rücksprache nötig.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 450.0
+   },
+   {
+    "id": "reklamation-10",
+    "kunde": "Musterkunde F",
+    "titel": "Lieferung 10",
+    "status": "neu",
+    "erstellt_am": "2026-11-03",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 11800.0
+   },
+   {
+    "id": "reklamation-11",
+    "kunde": "Musterkunde H",
+    "titel": "Inventur 11",
+    "status": "abgelehnt",
+    "erstellt_am": "2026-09-30",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 1300.0
+   },
+   {
+    "id": "reklamation-12",
+    "kunde": "Musterkunde N",
+    "titel": "Planung 12",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-08-26",
+    "beschreibung": "Rücksprache nötig.",
+    "loesungsweg_notiz": "Wie besprochen.",
+    "streitwert_erstattung": 370.0
+   },
+   {
+    "id": "reklamation-13",
+    "kunde": "Musterkunde H",
+    "titel": "Reparatur 13",
+    "status": "neu",
+    "erstellt_am": "2026-09-27",
+    "beschreibung": "Kommt später.",
+    "loesungsweg_notiz": "Wie besprochen.",
+    "streitwert_erstattung": 450.0
+   },
+   {
+    "id": "reklamation-14",
+    "kunde": "Musterkunde C",
+    "titel": "Beratung 14",
+    "status": "geloest",
+    "erstellt_am": "2026-12-01",
+    "beschreibung": "Kommt später.",
+    "loesungsweg_notiz": "Unterlagen folgen.",
+    "streitwert_erstattung": 10100.0
+   },
+   {
+    "id": "reklamation-15",
+    "kunde": "Musterkunde N",
+    "titel": "Inventur 15",
+    "status": "geloest",
+    "erstellt_am": "2026-10-04",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 24200.0
+   },
+   {
+    "id": "reklamation-16",
+    "kunde": "Musterkunde N",
+    "titel": "Reparatur 16",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-12-09",
+    "beschreibung": "Kommt später.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 7100.0
+   },
+   {
+    "id": "reklamation-17",
+    "kunde": "Musterkunde K",
+    "titel": "Reparatur 17",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-10-14",
+    "beschreibung": "Wie besprochen.",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 22100.0
+   },
+   {
+    "id": "reklamation-18",
+    "kunde": "Musterkunde K",
+    "titel": "Reparatur 18",
+    "status": "neu",
+    "erstellt_am": "2026-10-20",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 680.0
+   },
+   {
+    "id": "reklamation-19",
+    "kunde": "Musterkunde E",
+    "titel": "Abholung 19",
+    "status": "abgelehnt",
+    "erstellt_am": "2026-08-30",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 530.0
+   },
+   {
+    "id": "reklamation-20",
+    "kunde": "Musterkunde F",
+    "titel": "Abholung 20",
+    "status": "abgelehnt",
+    "erstellt_am": "2026-10-12",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Wie besprochen.",
+    "streitwert_erstattung": 850.0
+   },
+   {
+    "id": "reklamation-21",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 21",
+    "status": "geloest",
+    "erstellt_am": "2026-12-06",
+    "beschreibung": "Erledigt bis Freitag.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 2500.0
+   },
+   {
+    "id": "reklamation-22",
+    "kunde": "Musterkunde E",
+    "titel": "Planung 22",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-11-23",
+    "beschreibung": "Unterlagen folgen.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 13600.0
+   },
+   {
+    "id": "reklamation-23",
+    "kunde": "Musterkunde E",
+    "titel": "Beratung 23",
+    "status": "geloest",
+    "erstellt_am": "2026-12-11",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 470.0
+   },
+   {
+    "id": "reklamation-24",
+    "kunde": "Musterkunde J",
+    "titel": "Abholung 24",
+    "status": "geloest",
+    "erstellt_am": "2026-11-20",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Erledigt bis Freitag.",
+    "streitwert_erstattung": 930.0
+   },
+   {
+    "id": "reklamation-25",
+    "kunde": "Musterkunde F",
+    "titel": "Planung 25",
+    "status": "geloest",
+    "erstellt_am": "2026-12-02",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 3900.0
+   },
+   {
+    "id": "reklamation-26",
+    "kunde": "Musterkunde M",
+    "titel": "Einrichtung 26",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-10-29",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Unterlagen folgen.",
+    "streitwert_erstattung": 1400.0
+   },
+   {
+    "id": "reklamation-27",
+    "kunde": "Musterkunde M",
+    "titel": "Wartung 27",
+    "status": "neu",
+    "erstellt_am": "2026-09-13",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Unterlagen folgen.",
+    "streitwert_erstattung": 15700.0
+   },
+   {
+    "id": "reklamation-28",
+    "kunde": "Musterkunde H",
+    "titel": "Lieferung 28",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-12-18",
+    "beschreibung": "Unterlagen folgen.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 8300.0
+   },
+   {
+    "id": "reklamation-29",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 29",
+    "status": "geloest",
+    "erstellt_am": "2026-09-29",
+    "beschreibung": "Erledigt bis Freitag.",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 240.0
+   },
+   {
+    "id": "reklamation-30",
+    "kunde": "Musterkunde B",
+    "titel": "Planung 30",
+    "status": "abgelehnt",
+    "erstellt_am": "2026-11-24",
+    "beschreibung": "Erledigt bis Freitag.",
+    "loesungsweg_notiz": "Unterlagen folgen.",
+    "streitwert_erstattung": 200.0
+   },
+   {
+    "id": "reklamation-31",
+    "kunde": "Musterkunde D",
+    "titel": "Einrichtung 31",
+    "status": "neu",
+    "erstellt_am": "2026-09-04",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 400.0
+   },
+   {
+    "id": "reklamation-32",
+    "kunde": "Musterkunde F",
+    "titel": "Lieferung 32",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-10-23",
+    "beschreibung": "Wie besprochen.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 1100.0
+   },
+   {
+    "id": "reklamation-33",
+    "kunde": "Musterkunde N",
+    "titel": "Prüfung 33",
+    "status": "neu",
+    "erstellt_am": "2026-11-05",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 2000.0
+   },
+   {
+    "id": "reklamation-34",
+    "kunde": "Musterkunde M",
+    "titel": "Wartung 34",
+    "status": "geloest",
+    "erstellt_am": "2026-11-22",
+    "beschreibung": "Rücksprache nötig.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 220.0
+   },
+   {
+    "id": "reklamation-35",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 35",
+    "status": "geloest",
+    "erstellt_am": "2026-09-09",
+    "beschreibung": "Kommt später.",
+    "loesungsweg_notiz": "Unterlagen folgen.",
+    "streitwert_erstattung": 5800.0
+   },
+   {
+    "id": "reklamation-36",
+    "kunde": "Musterkunde F",
+    "titel": "Schulung 36",
+    "status": "neu",
+    "erstellt_am": "2026-10-02",
+    "beschreibung": "Rücksprache nötig.",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 8000.0
+   },
+   {
+    "id": "reklamation-37",
+    "kunde": "Musterkunde K",
+    "titel": "Lieferung 37",
+    "status": "neu",
+    "erstellt_am": "2026-11-26",
+    "beschreibung": "",
+    "loesungsweg_notiz": "Wie besprochen.",
+    "streitwert_erstattung": 13700.0
+   },
+   {
+    "id": "reklamation-38",
+    "kunde": "Musterkunde M",
+    "titel": "Planung 38",
+    "status": "geloest",
+    "erstellt_am": "2026-11-24",
+    "beschreibung": "",
+    "loesungsweg_notiz": "",
+    "streitwert_erstattung": 16900.0
+   },
+   {
+    "id": "reklamation-39",
+    "kunde": "Musterkunde J",
+    "titel": "Schulung 39",
+    "status": "neu",
+    "erstellt_am": "2026-11-14",
+    "beschreibung": "Bitte prüfen.",
+    "loesungsweg_notiz": "Bitte prüfen.",
+    "streitwert_erstattung": 1000.0
+   },
+   {
+    "id": "reklamation-40",
+    "kunde": "Musterkunde G",
+    "titel": "Planung 40",
+    "status": "in_bearbeitung",
+    "erstellt_am": "2026-10-02",
+    "beschreibung": "Unterlagen folgen.",
+    "loesungsweg_notiz": "Rücksprache nötig.",
+    "streitwert_erstattung": 19500.0
+   }
+  ]
+ },
+ "pages": {
+  "Index": "import { CreateBanner, PageGrid, PagePart, Board, WorkList, Overview } from \"@inferdopt/ui\";\n\nexport default function Reklamationen() {\n  return (\n    <PageGrid>\n      <PagePart id=\"anlegen\" label=\"Neue Reklamation erfassen\" span={12}>\n        <CreateBanner\n          entity=\"reklamation\"\n          title=\"Reklamation erfassen\"\n          line=\"Trage hier den Kunden, den Titel und den Streitwert der neuen Reklamation ein.\"\n        />\n      </PagePart>\n\n      <PagePart id=\"kennzahlen\" label=\"Aktueller Status\" span={4}>\n        <Overview\n          id=\"kennzahlen\"\n          tiles={[\n            {\n              label: \"Neu\",\n              entity: \"reklamation\",\n              metric: \"count\",\n              where: { status: \"neu\" },\n            },\n            {\n              label: \"In Bearbeitung\",\n              entity: \"reklamation\",\n              metric: \"count\",\n              where: { status: \"in_bearbeitung\" },\n            },\n            {\n              label: \"Erstattungen (gelöst)\",\n              entity: \"reklamation\",\n              metric: \"sum\",\n              field: \"streitwert_erstattung\",\n              where: { status: \"geloest\" },\n            },\n          ]}\n        />\n      </PagePart>\n\n      <PagePart id=\"offen\" label=\"Neue Reklamationen\" span={8}>\n        <WorkList\n          id=\"offen\"\n          entity=\"reklamation\"\n          title=\"Noch nicht bearbeitete Reklamationen\"\n          where={{ status: \"neu\" }}\n          sort=\"erstellt_am\"\n          columns={[\"kunde\", \"titel\", \"streitwert_erstattung\", \"erstellt_am\"]}\n          empty=\"Keine ganz neuen Reklamationen\"\n        />\n      </PagePart>\n\n      <PagePart id=\"board\" label=\"Ablauf\" span={12} fill>\n        <Board\n          id=\"board\"\n          entity=\"reklamation\"\n          groupBy=\"status\"\n          card={{\n            title: \"titel\",\n            subtitle: \"kunde\",\n          }}\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Analyse": "import { PageGrid, PagePart, Donut, List, useAggregate } from \"@inferdopt/ui\";\n\nexport default function Analyse() {\n  const { data: statusData } = useAggregate(\"reklamation\", {\n    metrics: [{ op: \"count\" }],\n    group_by: \"status\",\n  });\n\n  // Prepare status distribution for Donut chart safely\n  const statusRows = (statusData ?? []).map((item) => {\n    let label = \"Unbekannt\";\n    \n    // Dynamically find the key that was used for grouping (not 'count')\n    const groupKey = Object.keys(item).find((key) => key !== \"count\") || \"status\";\n    const rawVal = item[groupKey];\n    let statusVal = \"\";\n\n    if (rawVal && typeof rawVal === \"object\") {\n      statusVal = String((rawVal as any).value ?? \"\");\n      label = String((rawVal as any).label ?? \"Unbekannt\");\n    } else if (rawVal) {\n      statusVal = String(rawVal).toLowerCase();\n    }\n\n    if (label === \"Unbekannt\" && statusVal) {\n      if (statusVal.includes(\"neu\")) {\n        label = \"Neu\";\n      } else if (statusVal.includes(\"bearbeitung\") || statusVal.includes(\"bearb\")) {\n        label = \"In Bearbeitung\";\n      } else if (statusVal.includes(\"gel\") || statusVal.includes(\"lö\") || statusVal.includes(\"lo\")) {\n        label = \"Gelöst\";\n      } else if (statusVal.includes(\"abgelehnt\") || statusVal.includes(\"abg\")) {\n        label = \"Abgelehnt\";\n      } else {\n        label = statusVal.charAt(0).toUpperCase() + statusVal.slice(1);\n      }\n    }\n\n    return {\n      statusLabel: label,\n      anzahl: Number(item.count ?? 0),\n    };\n  });\n\n  return (\n    <PageGrid>\n      <PagePart id=\"verteilung\" label=\"Verteilung nach Status\" span={4}>\n        <Donut\n          title=\"Reklamationen nach Status\"\n          rows={statusRows}\n          label=\"statusLabel\"\n          value=\"anzahl\"\n          format=\"count\"\n        />\n      </PagePart>\n\n      <PagePart id=\"tabelle-alle\" label=\"Alle Reklamationen\" span={8} fill>\n        <List\n          id=\"tabelle-alle\"\n          entity=\"reklamation\"\n          columns={[\"kunde\", \"titel\", \"status\", \"streitwert_erstattung\", \"erstellt_am\"]}\n          filters={[\"status\", \"kunde\"]}\n          sort=\"-erstellt_am\"\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

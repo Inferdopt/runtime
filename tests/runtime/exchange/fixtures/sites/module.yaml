@@ -1,0 +1,117 @@
+module: sites
+title: Baustellen
+description: Baustellen mit Fotos, Gräben und dem Rohrbuch.
+version: 1.0.0
+requires: [customers.v1]
+uses:
+  customers:
+    entities: {customer: [name]}
+
+entities:
+  site:
+    label: {one: Baustelle, many: Baustellen}
+    title: "{name}"
+    import: {key: [number]}
+    fields:
+      number:   {type: text, label: Nummer, unique: true}
+      name:     {type: text, label: Name, required: true}
+      customer: {type: ref, to: customers.customer, label: Kunde}
+      start:    {type: date, label: Beginn}
+      budget:   {type: money, label: Budget}
+      margin:   {type: percent, label: Marge, sensitivity: financial}
+      status:   {type: choice, label: Stand, default: planned,
+                 options: [{value: planned, label: Geplant}, {value: running, label: Läuft},
+                           {value: done, label: Fertig}]}
+      urgent:   {type: bool, label: Dringend, default: false}
+      cover:    {type: file, label: Titelbild, images: true}
+      counted:  {type: int, label: Gezählt, readonly: true, default: 0}
+      metres:   {type: decimal, label: Meter, rollup: {entity: trench, field: length, op: sum}}
+    rules:
+      - check: "budget == null or budget >= 0"
+        message: Das Budget kann nicht unter null liegen.
+  trench:
+    label: {one: Graben, many: Gräben}
+    parent: site
+    title: "{label}"
+    fields:
+      label:  {type: text, label: Bezeichnung, required: true}
+      length: {type: decimal, label: Länge}
+      width:  {type: decimal, label: Breite}
+      dug_on: {type: date, label: Gegraben am}
+
+actions:
+  recount:
+    label: Gräben zählen
+    entity: site
+    long: true
+    handler: actions.recount
+    mail: {to: position:Bauleitung, subject: "Gezählt: {name}", text: "{name}: {counted} Gräben."}
+  report:
+    label: Bericht schicken
+    entity: site
+    long: true
+    handler: actions.report
+    params: {email: {type: email, label: An, required: true}}
+  count_now:
+    label: Jetzt zählen
+    entity: site
+    handler: actions.count_now
+
+exports:
+  rohrbuch:
+    label: Rohrbuch
+    entity: trench
+    by: site
+    file: "Rohrbuch {name}"
+    sheet: Rohrbuch
+    start: 4
+    cells: {A1: Rohrbuch, A2: "Baustelle: {name} ({number})", D1: "Stand {today}"}
+    columns:
+      - {header: Pos., field: label}
+      - {header: Länge (m), field: length, decimals: 2}
+      - {header: Breite (m), field: width, decimals: 2}
+      - {header: Datum, field: dug_on, date: DD.MM.YY}
+      - {header: Art, value: Graben}
+    sort: dug_on
+  liste:
+    label: Liste für das Büro
+    entity: site
+    format: csv
+    file: "Baustellen {today}"
+    columns:
+      - {header: NR, field: number}
+      - {header: BEZ, field: name}
+      - {header: BUDGET, field: budget, decimals: 2}
+      - {header: MARGE, field: margin}
+    csv: {separator: "|", decimal: ".", encoding: cp1252}
+
+screens:
+  sites:
+    kind: list
+    entity: site
+    columns: [cover, number, name, customer, status, budget]
+    search: [name, number]
+    filters: [status]
+    sort: number
+  site:
+    kind: record
+    entity: site
+    sections:
+      - {title: Baustelle, fields: [number, name, customer, start, budget, margin, status, urgent, cover]}
+      - {title: Gräben, children: trench, columns: [label, length, width, dug_on]}
+      - {title: Fotos, photos: true}
+  board:
+    kind: board
+    entity: site
+    group_by: status
+    card: {title: name, subtitle: customer, image: cover}
+
+rights:
+  default: {read: own, write: own}
+  positions:
+    Bauleitung: {site: {read: all, write: all}}
+    Monteur:    {site: {read: all, write: none, hidden: [margin]}}
+
+photos: {position: Fotos auf dem Lageplan der Baustelle zeigen}
+mail:
+  outside: {purpose: Berichte an Bauherren schicken}

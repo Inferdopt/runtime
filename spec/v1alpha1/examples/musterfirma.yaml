@@ -1,0 +1,108 @@
+apiVersion: runtime.inferdopt.com/v1alpha1
+kind: Organization
+metadata:
+  name: musterfirma
+  uid: 0197c3a4-0b7e-7d2f-9a1c-5e8b3d6f7a21
+  generation: 7
+spec:
+  displayName: Musterfirma GmbH
+  language: de
+  timeZone: Europe/Berlin
+  publicUrl: https://apps.example.com/o/musterfirma
+  signIn:
+    launchTokens:
+      issuer: https://platform.example.com
+      publicKey: 3q2-7wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  apps:
+    - id: 0197c3a5-1111-7000-8000-000000000001
+      name: Kunden
+      released: true
+      modules:
+        - customers
+      uses: []
+    - id: 0197c3a5-2222-7000-8000-000000000002
+      name: Angebote
+      released: true
+      modules:
+        - offers
+      uses:
+        - customers
+  people:
+    - id: 0197c3a6-aaaa-7000-8000-00000000000a
+      name: Anna Beispiel
+      email: anna@musterfirma.example
+      admin: true
+      active: true
+      team: false
+      manages: []
+      positions:
+        - Geschäftsführung
+    - id: 0197c3a6-bbbb-7000-8000-00000000000b
+      name: Ben Muster
+      email: ben@musterfirma.example
+      admin: false
+      active: true
+      team: false
+      manages:
+        - 0197c3a5-2222-7000-8000-000000000002
+      positions:
+        - Vertrieb
+  positions:
+    aliases:
+      Verkauf: Vertrieb
+  ai:
+    model: example-model
+    monthBudgetUsd: 50
+    prices:
+      example-model:
+        input: 0.3
+        output: 2.5
+  mail:
+    outside: false
+  outside:
+    limits:
+      web:
+        perHour: 4000
+        perDay: 10000
+      connector:
+        perHour: 1200
+        perDay: 10000
+      files:
+        perHour: 60
+        perDay: 300
+      mail:
+        perHour: 100
+        perDay: 500
+      mailOutside:
+        perHour: 20
+        perDay: 100
+      documents:
+        perHour: 200
+        perDay: 1000
+status:
+  observedGeneration: 7
+  conditions:
+    - type: SpecApplied
+      status: "True"
+      lastTransitionTime: "2026-12-15T09:12:00Z"
+    - type: SchemaSynced
+      status: "True"
+      lastTransitionTime: "2026-12-15T09:12:04Z"
+    - type: ModulesLoaded
+      status: "True"
+      lastTransitionTime: "2026-12-15T09:12:06Z"
+    - type: Ready
+      status: "True"
+      lastTransitionTime: "2026-12-15T09:12:06Z"
+  modules:
+    customers:
+      state: ok
+    offers:
+      state: ok
+  people:
+    admins:
+      - 0197c3a6-aaaa-7000-8000-00000000000a
+    inactive: []
+  usage:
+    month: "2026-12"
+    aiCostUsd: 3.41

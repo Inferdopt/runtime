@@ -1,0 +1,9 @@
+capability: customers.v1
+module: customers
+description: Kunden mit Anschrift und Kontaktdaten.
+entities:
+  customer:
+    fields: {name: text, email: email, phone: phone, street: text, zip: text, city: text}
+actions:
+  create_customer: {params: {name: text, email: email}}
+events: [customer.created, customer.updated]

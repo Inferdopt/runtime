@@ -1,0 +1,117 @@
+module: radar
+title: Radar
+description: Findet Neues im Internet, holt Angebote aus Lexware, liest Lieferscheine und gibt Bescheid.
+version: 1.0.0
+
+entities:
+  finding:
+    label: {one: Fund, many: Funde}
+    title: "{title}"
+    fields:
+      title:     {type: text, label: Titel, required: true}
+      url:       {type: url, label: Adresse, unique: true}
+      published: {type: text, label: Erschienen}
+  supplier:
+    label: {one: Lieferant, many: Lieferanten}
+    title: "{name}"
+    fields:
+      name:  {type: text, label: Name, required: true}
+      email: {type: email, label: E-Mail}
+  note:
+    label: {one: Lieferschein, many: Lieferscheine}
+    title: "{number}"
+    fields:
+      number:   {type: text, label: Nummer}
+      supplier: {type: ref, to: supplier, label: Lieferant}
+      total:    {type: money, label: Summe}
+  quote:
+    label: {one: Angebot, many: Angebote}
+    title: "{number}"
+    fields:
+      lexware_id: {type: text, label: Kennung in Lexware, required: true, unique: true}
+      number:     {type: text, label: Nummer}
+      total:      {type: money, label: Summe}
+
+actions:
+  scan:         {label: Neues suchen, handler: actions.scan}
+  scan_more:    {label: Alles suchen, handler: actions.scan_more}
+  weather:      {label: Wetter holen, handler: actions.weather}
+  read_page:    {label: Seite lesen, handler: actions.read_page, params: {url: {type: url, label: Adresse}}}
+  research:     {label: Selbst recherchieren, handler: actions.research,
+                 params: {searches: {type: int, label: Suchen}}}
+  sync_quotes:  {label: Angebote holen, handler: actions.sync_quotes}
+  keep_photo:
+    label: Foto holen
+    entity: finding
+    handler: actions.keep_photo
+    params: {url: {type: url, label: Adresse}}
+  push_quote:   {label: Angebot schreiben, handler: actions.push_quote}
+  other_action: {label: Unbekanntes holen, handler: actions.other_action}
+  tell:
+    label: Bescheid geben
+    entity: finding
+    handler: actions.tell
+    params: {to: {type: text, label: An}}
+  write_supplier:
+    label: Lieferant anschreiben
+    entity: supplier
+    handler: actions.write_supplier
+    params:
+      email:   {type: email, label: Andere Adresse}
+      address: {type: text, label: Adresse aus dem Code}
+  read_note:
+    label: Lieferschein auslesen
+    entity: note
+    handler: actions.read_note
+    params: {file: {type: text, label: Datei}}
+  note_e_invoice:
+    label: E-Rechnung aus dem Lieferschein
+    entity: note
+    handler: actions.note_e_invoice
+    params: {file: {type: text, label: Datei}, number: {type: text, label: Nummer}}
+  mail_note_pdf:
+    label: Lieferschein als PDF schicken
+    entity: note
+    handler: actions.mail_note_pdf
+  note_text:
+    label: Text zeigen
+    entity: note
+    handler: actions.note_text
+    params: {file: {type: text, label: Datei}}
+
+  find_tenders:
+    label: Ausschreibungen suchen
+    watch:
+      setting: terms
+      news: true
+      recency: day
+      entity: finding
+      fields: {title: title, url: url, published: published}
+  send_note:
+    label: Lieferschein schicken
+    entity: note
+    mail:
+      to: supplier.email
+      subject: "Lieferschein {number}"
+      text: "Hallo {supplier},\n\nanbei der Lieferschein {number} über {total}."
+      files: true
+
+schedules:
+  - {action: scan, every: day, at: "06:00"}
+  - {action: find_tenders, every: day, at: "07:00"}
+
+settings:
+  terms:     {type: longtext, label: Suchbegriffe, default: Ausschreibung Gartenbau}
+  report_to: {type: email, label: Bericht an}
+
+rights:
+  default: {read: all, write: all}
+  positions:
+    Vertrieb:  {finding: {read: all, write: all}, note: {read: all, write: all}}
+    Werkstatt: {finding: {read: none, write: none}, note: {read: none, write: none}}
+
+web: {purpose: Neue Ausschreibungen im Internet finden}
+mail:
+  outside: {purpose: Lieferanten anschreiben}
+connectors:
+  lexware: {operations: [LEXWARE_LIST_VOUCHERS, LEXWARE_GET_QUOTATION], access: read, purpose: Angebote aus Lexware übernehmen}

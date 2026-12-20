@@ -1,0 +1,778 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "aufzug": {
+   "label": {
+    "one": "Aufzug",
+    "many": "Aufzüge"
+   },
+   "title": "{name_bezeichnung}",
+   "fields": {
+    "name_bezeichnung": {
+     "type": "text",
+     "label": "Name / Bezeichnung",
+     "required": true
+    },
+    "hersteller": {
+     "type": "text",
+     "label": "Hersteller"
+    },
+    "baujahr": {
+     "type": "decimal",
+     "label": "Baujahr"
+    },
+    "standort_adresse": {
+     "type": "text",
+     "label": "Standort / Adresse"
+    }
+   }
+  },
+  "vertrag": {
+   "label": {
+    "one": "Vertrag",
+    "many": "Verträge"
+   },
+   "title": "{wartungsfirma}",
+   "fields": {
+    "aufzug": {
+     "type": "ref",
+     "label": "Aufzug",
+     "required": true,
+     "to": "aufzug"
+    },
+    "wartungsfirma": {
+     "type": "text",
+     "label": "Wartungsfirma"
+    },
+    "vertragsnummer": {
+     "type": "text",
+     "label": "Vertragsnummer"
+    },
+    "kosten_pro_jahr": {
+     "type": "money",
+     "label": "Kosten pro Jahr"
+    },
+    "naechste_wartung": {
+     "type": "date",
+     "label": "Nächste Wartung"
+    },
+    "naechste_hauptpruefung": {
+     "type": "date",
+     "label": "Nächste Hauptprüfung"
+    }
+   }
+  },
+  "pruefung": {
+   "label": {
+    "one": "Prüfung",
+    "many": "Prüfungen"
+   },
+   "title": "{aufzug}",
+   "fields": {
+    "aufzug": {
+     "type": "ref",
+     "label": "Aufzug",
+     "required": true,
+     "to": "aufzug"
+    },
+    "typ": {
+     "type": "choice",
+     "label": "Typ",
+     "options": [
+      {
+       "value": "hauptpruefung",
+       "label": "Hauptprüfung"
+      },
+      {
+       "value": "zwischenpruefung",
+       "label": "Zwischenprüfung"
+      },
+      {
+       "value": "wartung",
+       "label": "Wartung"
+      }
+     ]
+    },
+    "geplantes_datum": {
+     "type": "date",
+     "label": "Geplantes Datum",
+     "required": true
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "value": "geplant",
+       "label": "Geplant"
+      },
+      {
+       "value": "erledigt",
+       "label": "Erledigt"
+      },
+      {
+       "value": "abgesagt",
+       "label": "Abgesagt"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "rows": {
+  "aufzug": [
+   {
+    "id": "aufzug-1",
+    "name_bezeichnung": "Abnahme 1",
+    "hersteller": "Aufbau 1",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 53"
+   },
+   {
+    "id": "aufzug-2",
+    "name_bezeichnung": "Wartung 2",
+    "hersteller": "Abholung 2",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 42"
+   },
+   {
+    "id": "aufzug-3",
+    "name_bezeichnung": "Lieferung 3",
+    "hersteller": "Schulung 3",
+    "baujahr": 2026.0,
+    "standort_adresse": "Am Musterplatz 45"
+   },
+   {
+    "id": "aufzug-4",
+    "name_bezeichnung": "Planung 4",
+    "hersteller": "Abnahme 4",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 20"
+   },
+   {
+    "id": "aufzug-5",
+    "name_bezeichnung": "Abnahme 5",
+    "hersteller": "Aufbau 5",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 55"
+   },
+   {
+    "id": "aufzug-6",
+    "name_bezeichnung": "Reparatur 6",
+    "hersteller": "Lieferung 6",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterstraße 39"
+   },
+   {
+    "id": "aufzug-7",
+    "name_bezeichnung": "Beratung 7",
+    "hersteller": "Aufbau 7",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 25"
+   },
+   {
+    "id": "aufzug-8",
+    "name_bezeichnung": "Planung 8",
+    "hersteller": "Inventur 8",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 60"
+   },
+   {
+    "id": "aufzug-9",
+    "name_bezeichnung": "Schulung 9",
+    "hersteller": "Aufbau 9",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 21"
+   },
+   {
+    "id": "aufzug-10",
+    "name_bezeichnung": "Prüfung 10",
+    "hersteller": "Inventur 10",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterstraße 22"
+   },
+   {
+    "id": "aufzug-11",
+    "name_bezeichnung": "Wartung 11",
+    "hersteller": "Abnahme 11",
+    "baujahr": 2026.0,
+    "standort_adresse": "Am Musterplatz 17"
+   },
+   {
+    "id": "aufzug-12",
+    "name_bezeichnung": "Reparatur 12",
+    "hersteller": "Aufbau 12",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 24"
+   },
+   {
+    "id": "aufzug-13",
+    "name_bezeichnung": "Planung 13",
+    "hersteller": "Einrichtung 13",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 29"
+   },
+   {
+    "id": "aufzug-14",
+    "name_bezeichnung": "Schulung 14",
+    "hersteller": "Wartung 14",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 43"
+   },
+   {
+    "id": "aufzug-15",
+    "name_bezeichnung": "Abholung 15",
+    "hersteller": "Wartung 15",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 21"
+   },
+   {
+    "id": "aufzug-16",
+    "name_bezeichnung": "Einrichtung 16",
+    "hersteller": "Prüfung 16",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterstraße 15"
+   },
+   {
+    "id": "aufzug-17",
+    "name_bezeichnung": "Abnahme 17",
+    "hersteller": "Abnahme 17",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 23"
+   },
+   {
+    "id": "aufzug-18",
+    "name_bezeichnung": "Einrichtung 18",
+    "hersteller": "Inventur 18",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 15"
+   },
+   {
+    "id": "aufzug-19",
+    "name_bezeichnung": "Lieferung 19",
+    "hersteller": "Beratung 19",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 55"
+   },
+   {
+    "id": "aufzug-20",
+    "name_bezeichnung": "Abnahme 20",
+    "hersteller": "Reparatur 20",
+    "baujahr": 2026.0,
+    "standort_adresse": "Am Musterplatz 39"
+   },
+   {
+    "id": "aufzug-21",
+    "name_bezeichnung": "Beratung 21",
+    "hersteller": "Einrichtung 21",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 56"
+   },
+   {
+    "id": "aufzug-22",
+    "name_bezeichnung": "Abnahme 22",
+    "hersteller": "Prüfung 22",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterstraße 9"
+   },
+   {
+    "id": "aufzug-23",
+    "name_bezeichnung": "Einrichtung 23",
+    "hersteller": "Einrichtung 23",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 57"
+   },
+   {
+    "id": "aufzug-24",
+    "name_bezeichnung": "Wartung 24",
+    "hersteller": "Schulung 24",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterallee 47"
+   },
+   {
+    "id": "aufzug-25",
+    "name_bezeichnung": "Schulung 25",
+    "hersteller": "Planung 25",
+    "baujahr": 2026.0,
+    "standort_adresse": "Musterweg 28"
+   }
+  ],
+  "vertrag": [
+   {
+    "id": "vertrag-1",
+    "aufzug": "aufzug-9",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-001",
+    "kosten_pro_jahr": 2500.0,
+    "naechste_wartung": "2026-12-30",
+    "naechste_hauptpruefung": "2027-01-02"
+   },
+   {
+    "id": "vertrag-2",
+    "aufzug": "aufzug-18",
+    "wartungsfirma": "Musterkunde H",
+    "vertragsnummer": "VE-2026-002",
+    "kosten_pro_jahr": 3600.0,
+    "naechste_wartung": "2027-02-18",
+    "naechste_hauptpruefung": "2027-01-27"
+   },
+   {
+    "id": "vertrag-3",
+    "aufzug": "aufzug-2",
+    "wartungsfirma": "Musterkunde K",
+    "vertragsnummer": "VE-2026-003",
+    "kosten_pro_jahr": 470.0,
+    "naechste_wartung": "2026-12-31",
+    "naechste_hauptpruefung": "2027-01-10"
+   },
+   {
+    "id": "vertrag-4",
+    "aufzug": "aufzug-14",
+    "wartungsfirma": "Musterkunde F",
+    "vertragsnummer": "VE-2026-004",
+    "kosten_pro_jahr": 14000.0,
+    "naechste_wartung": "2026-12-23",
+    "naechste_hauptpruefung": "2027-02-01"
+   },
+   {
+    "id": "vertrag-5",
+    "aufzug": "aufzug-4",
+    "wartungsfirma": "Musterkunde D",
+    "vertragsnummer": "VE-2026-005",
+    "kosten_pro_jahr": 8000.0,
+    "naechste_wartung": "2027-01-25",
+    "naechste_hauptpruefung": "2027-01-21"
+   },
+   {
+    "id": "vertrag-6",
+    "aufzug": "aufzug-22",
+    "wartungsfirma": "Musterkunde C",
+    "vertragsnummer": "VE-2026-006",
+    "kosten_pro_jahr": 21000.0,
+    "naechste_wartung": "2027-02-11",
+    "naechste_hauptpruefung": "2027-01-06"
+   },
+   {
+    "id": "vertrag-7",
+    "aufzug": "aufzug-10",
+    "wartungsfirma": "Musterkunde N",
+    "vertragsnummer": "VE-2026-007",
+    "kosten_pro_jahr": 1500.0,
+    "naechste_wartung": "2027-01-03",
+    "naechste_hauptpruefung": "2027-01-21"
+   },
+   {
+    "id": "vertrag-8",
+    "aufzug": "aufzug-11",
+    "wartungsfirma": "Musterkunde L",
+    "vertragsnummer": "VE-2026-008",
+    "kosten_pro_jahr": 3500.0,
+    "naechste_wartung": "2027-02-13",
+    "naechste_hauptpruefung": "2027-01-18"
+   },
+   {
+    "id": "vertrag-9",
+    "aufzug": "aufzug-23",
+    "wartungsfirma": "Musterkunde H",
+    "vertragsnummer": "VE-2026-009",
+    "kosten_pro_jahr": 1900.0,
+    "naechste_wartung": "2026-12-25",
+    "naechste_hauptpruefung": "2027-01-18"
+   },
+   {
+    "id": "vertrag-10",
+    "aufzug": "aufzug-20",
+    "wartungsfirma": "Musterkunde J",
+    "vertragsnummer": "VE-2026-010",
+    "kosten_pro_jahr": 1600.0,
+    "naechste_wartung": "2027-02-27",
+    "naechste_hauptpruefung": "2027-01-18"
+   },
+   {
+    "id": "vertrag-11",
+    "aufzug": "aufzug-16",
+    "wartungsfirma": "Musterkunde K",
+    "vertragsnummer": "VE-2026-011",
+    "kosten_pro_jahr": 280.0,
+    "naechste_wartung": "2026-12-27",
+    "naechste_hauptpruefung": "2026-12-25"
+   },
+   {
+    "id": "vertrag-12",
+    "aufzug": "aufzug-24",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-012",
+    "kosten_pro_jahr": 1500.0,
+    "naechste_wartung": "2027-02-26",
+    "naechste_hauptpruefung": "2027-01-31"
+   },
+   {
+    "id": "vertrag-13",
+    "aufzug": "aufzug-22",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-013",
+    "kosten_pro_jahr": 6500.0,
+    "naechste_wartung": "2027-01-27",
+    "naechste_hauptpruefung": "2027-01-01"
+   },
+   {
+    "id": "vertrag-14",
+    "aufzug": "aufzug-22",
+    "wartungsfirma": "Musterkunde C",
+    "vertragsnummer": "VE-2026-014",
+    "kosten_pro_jahr": 4500.0,
+    "naechste_wartung": "2026-12-23",
+    "naechste_hauptpruefung": "2027-02-26"
+   },
+   {
+    "id": "vertrag-15",
+    "aufzug": "aufzug-2",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-015",
+    "kosten_pro_jahr": 14300.0,
+    "naechste_wartung": "2026-12-20",
+    "naechste_hauptpruefung": "2027-02-03"
+   },
+   {
+    "id": "vertrag-16",
+    "aufzug": "aufzug-23",
+    "wartungsfirma": "Musterkunde F",
+    "vertragsnummer": "VE-2026-016",
+    "kosten_pro_jahr": 9000.0,
+    "naechste_wartung": "2027-02-08",
+    "naechste_hauptpruefung": "2027-02-22"
+   },
+   {
+    "id": "vertrag-17",
+    "aufzug": "aufzug-3",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-017",
+    "kosten_pro_jahr": 2500.0,
+    "naechste_wartung": "2027-01-14",
+    "naechste_hauptpruefung": "2027-01-05"
+   },
+   {
+    "id": "vertrag-18",
+    "aufzug": "aufzug-19",
+    "wartungsfirma": "Musterkunde H",
+    "vertragsnummer": "VE-2026-018",
+    "kosten_pro_jahr": 580.0,
+    "naechste_wartung": "2027-01-24",
+    "naechste_hauptpruefung": "2027-02-03"
+   },
+   {
+    "id": "vertrag-19",
+    "aufzug": "aufzug-20",
+    "wartungsfirma": "Musterkunde G",
+    "vertragsnummer": "VE-2026-019",
+    "kosten_pro_jahr": 16300.0,
+    "naechste_wartung": "2027-02-11",
+    "naechste_hauptpruefung": "2027-02-18"
+   },
+   {
+    "id": "vertrag-20",
+    "aufzug": "aufzug-21",
+    "wartungsfirma": "Musterkunde M",
+    "vertragsnummer": "VE-2026-020",
+    "kosten_pro_jahr": 3900.0,
+    "naechste_wartung": "2027-01-24",
+    "naechste_hauptpruefung": "2027-02-08"
+   },
+   {
+    "id": "vertrag-21",
+    "aufzug": "aufzug-16",
+    "wartungsfirma": "Musterkunde H",
+    "vertragsnummer": "VE-2026-021",
+    "kosten_pro_jahr": 18300.0,
+    "naechste_wartung": "2027-01-20",
+    "naechste_hauptpruefung": "2026-12-23"
+   },
+   {
+    "id": "vertrag-22",
+    "aufzug": "aufzug-12",
+    "wartungsfirma": "Musterkunde K",
+    "vertragsnummer": "VE-2026-022",
+    "kosten_pro_jahr": 4400.0,
+    "naechste_wartung": "2027-02-11",
+    "naechste_hauptpruefung": "2026-12-29"
+   },
+   {
+    "id": "vertrag-23",
+    "aufzug": "aufzug-20",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-023",
+    "kosten_pro_jahr": 410.0,
+    "naechste_wartung": "2027-02-18",
+    "naechste_hauptpruefung": "2027-02-05"
+   },
+   {
+    "id": "vertrag-24",
+    "aufzug": "aufzug-25",
+    "wartungsfirma": "Musterkunde F",
+    "vertragsnummer": "VE-2026-024",
+    "kosten_pro_jahr": 20000.0,
+    "naechste_wartung": "2027-01-17",
+    "naechste_hauptpruefung": "2027-02-14"
+   },
+   {
+    "id": "vertrag-25",
+    "aufzug": "aufzug-11",
+    "wartungsfirma": "Musterkunde C",
+    "vertragsnummer": "VE-2026-025",
+    "kosten_pro_jahr": 2600.0,
+    "naechste_wartung": "2027-02-14",
+    "naechste_hauptpruefung": "2026-12-22"
+   },
+   {
+    "id": "vertrag-26",
+    "aufzug": "aufzug-17",
+    "wartungsfirma": "Musterkunde F",
+    "vertragsnummer": "VE-2026-026",
+    "kosten_pro_jahr": 2500.0,
+    "naechste_wartung": "2027-02-10",
+    "naechste_hauptpruefung": "2026-12-20"
+   },
+   {
+    "id": "vertrag-27",
+    "aufzug": "aufzug-23",
+    "wartungsfirma": "Musterkunde J",
+    "vertragsnummer": "VE-2026-027",
+    "kosten_pro_jahr": 410.0,
+    "naechste_wartung": "2027-02-19",
+    "naechste_hauptpruefung": "2027-02-15"
+   },
+   {
+    "id": "vertrag-28",
+    "aufzug": "aufzug-14",
+    "wartungsfirma": "Musterkunde G",
+    "vertragsnummer": "VE-2026-028",
+    "kosten_pro_jahr": 3500.0,
+    "naechste_wartung": "2027-02-18",
+    "naechste_hauptpruefung": "2026-12-17"
+   },
+   {
+    "id": "vertrag-29",
+    "aufzug": "aufzug-1",
+    "wartungsfirma": "Musterkunde A",
+    "vertragsnummer": "VE-2026-029",
+    "kosten_pro_jahr": 7400.0,
+    "naechste_wartung": "2027-01-25",
+    "naechste_hauptpruefung": "2026-12-28"
+   },
+   {
+    "id": "vertrag-30",
+    "aufzug": "aufzug-1",
+    "wartungsfirma": "Musterkunde H",
+    "vertragsnummer": "VE-2026-030",
+    "kosten_pro_jahr": 6400.0,
+    "naechste_wartung": "2027-01-15",
+    "naechste_hauptpruefung": "2027-01-16"
+   },
+   {
+    "id": "vertrag-31",
+    "aufzug": "aufzug-10",
+    "wartungsfirma": "Musterkunde L",
+    "vertragsnummer": "VE-2026-031",
+    "kosten_pro_jahr": 7100.0,
+    "naechste_wartung": "2027-01-18",
+    "naechste_hauptpruefung": "2026-12-19"
+   },
+   {
+    "id": "vertrag-32",
+    "aufzug": "aufzug-2",
+    "wartungsfirma": "Musterkunde N",
+    "vertragsnummer": "VE-2026-032",
+    "kosten_pro_jahr": 340.0,
+    "naechste_wartung": "2027-01-05",
+    "naechste_hauptpruefung": "2027-01-29"
+   },
+   {
+    "id": "vertrag-33",
+    "aufzug": "aufzug-2",
+    "wartungsfirma": "Musterkunde D",
+    "vertragsnummer": "VE-2026-033",
+    "kosten_pro_jahr": 3100.0,
+    "naechste_wartung": "2026-12-22",
+    "naechste_hauptpruefung": "2027-02-06"
+   },
+   {
+    "id": "vertrag-34",
+    "aufzug": "aufzug-4",
+    "wartungsfirma": "Musterkunde G",
+    "vertragsnummer": "VE-2026-034",
+    "kosten_pro_jahr": 330.0,
+    "naechste_wartung": "2027-01-27",
+    "naechste_hauptpruefung": "2027-01-26"
+   },
+   {
+    "id": "vertrag-35",
+    "aufzug": "aufzug-8",
+    "wartungsfirma": "Musterkunde M",
+    "vertragsnummer": "VE-2026-035",
+    "kosten_pro_jahr": 2100.0,
+    "naechste_wartung": "2027-02-16",
+    "naechste_hauptpruefung": "2027-01-30"
+   }
+  ],
+  "pruefung": [
+   {
+    "id": "pruefung-1",
+    "aufzug": "aufzug-18",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2026-12-23",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-2",
+    "aufzug": "aufzug-7",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-04",
+    "status": "erledigt"
+   },
+   {
+    "id": "pruefung-3",
+    "aufzug": "aufzug-3",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-26",
+    "status": "abgesagt"
+   },
+   {
+    "id": "pruefung-4",
+    "aufzug": "aufzug-13",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-03",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-5",
+    "aufzug": "aufzug-14",
+    "typ": "wartung",
+    "geplantes_datum": "2027-01-17",
+    "status": "abgesagt"
+   },
+   {
+    "id": "pruefung-6",
+    "aufzug": "aufzug-20",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-01-07",
+    "status": "abgesagt"
+   },
+   {
+    "id": "pruefung-7",
+    "aufzug": "aufzug-1",
+    "typ": "zwischenpruefung",
+    "geplantes_datum": "2027-02-12",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-8",
+    "aufzug": "aufzug-9",
+    "typ": "wartung",
+    "geplantes_datum": "2026-12-21",
+    "status": "erledigt"
+   },
+   {
+    "id": "pruefung-9",
+    "aufzug": "aufzug-2",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2026-12-18",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-10",
+    "aufzug": "aufzug-19",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-08",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-11",
+    "aufzug": "aufzug-19",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-01-14",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-12",
+    "aufzug": "aufzug-4",
+    "typ": "wartung",
+    "geplantes_datum": "2027-02-06",
+    "status": "erledigt"
+   },
+   {
+    "id": "pruefung-13",
+    "aufzug": "aufzug-9",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-26",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-14",
+    "aufzug": "aufzug-25",
+    "typ": "wartung",
+    "geplantes_datum": "2026-12-15",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-15",
+    "aufzug": "aufzug-6",
+    "typ": "zwischenpruefung",
+    "geplantes_datum": "2027-02-08",
+    "status": "erledigt"
+   },
+   {
+    "id": "pruefung-16",
+    "aufzug": "aufzug-24",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2026-12-20",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-17",
+    "aufzug": "aufzug-8",
+    "typ": "zwischenpruefung",
+    "geplantes_datum": "2027-02-27",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-18",
+    "aufzug": "aufzug-9",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2026-12-26",
+    "status": "abgesagt"
+   },
+   {
+    "id": "pruefung-19",
+    "aufzug": "aufzug-20",
+    "typ": "wartung",
+    "geplantes_datum": "2027-02-21",
+    "status": "abgesagt"
+   },
+   {
+    "id": "pruefung-20",
+    "aufzug": "aufzug-13",
+    "typ": "wartung",
+    "geplantes_datum": "2027-01-04",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-21",
+    "aufzug": "aufzug-24",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-01-29",
+    "status": "geplant"
+   },
+   {
+    "id": "pruefung-22",
+    "aufzug": "aufzug-25",
+    "typ": "hauptpruefung",
+    "geplantes_datum": "2027-02-03",
+    "status": "geplant"
+   }
+  ]
+ },
+ "pages": {
+  "Uebersicht": "import { PageGrid, PagePart, BigNumber, List, CreateBanner, useAggregate } from \"@inferdopt/ui\";\nimport { Wrench, ShieldCheck, DollarSign } from \"lucide-react\";\n\nexport default function Uebersicht() {\n  const aufzuegeCount = useAggregate(\"aufzug\", { metrics: [{ op: \"count\" }] });\n  const pruefungenCount = useAggregate(\"pruefung\", { metrics: [{ op: \"count\" }], where: { status: \"geplant\" } });\n  const kostenSum = useAggregate(\"vertrag\", { metrics: [{ op: \"sum\", field: \"kosten_pro_jahr\" }] });\n\n  const totalAufzuege = Number(aufzuegeCount.data?.[0]?.count ?? 0);\n  const totalPruefungen = Number(pruefungenCount.data?.[0]?.count ?? 0);\n  const totalKosten = Number(kostenSum.data?.[0]?.sum_kosten_pro_jahr ?? 0);\n\n  return (\n    <PageGrid>\n      <PagePart id=\"stat-aufzuege\" label=\"Aufzüge\" span={4}>\n        <div className=\"flex items-center gap-4 p-4 bg-slate-50 rounded-xl\">\n          <div className=\"p-3 bg-blue-100 text-blue-600 rounded-lg\">\n            <Wrench className=\"w-6 h-6\" />\n          </div>\n          <div>\n            <BigNumber title=\"Aktive Aufzüge\" value={totalAufzuege} />\n          </div>\n        </div>\n      </PagePart>\n\n      <PagePart id=\"stat-pruefungen\" label=\"Anstehende Prüfungen\" span={4}>\n        <div className=\"flex items-center gap-4 p-4 bg-slate-50 rounded-xl\">\n          <div className=\"p-3 bg-amber-100 text-amber-600 rounded-lg\">\n            <ShieldCheck className=\"w-6 h-6\" />\n          </div>\n          <div>\n            <BigNumber title=\"Geplante Prüfungen\" value={totalPruefungen} />\n          </div>\n        </div>\n      </PagePart>\n\n      <PagePart id=\"stat-kosten\" label=\"Wartungskosten\" span={4}>\n        <div className=\"flex items-center gap-4 p-4 bg-slate-50 rounded-xl\">\n          <div className=\"p-3 bg-emerald-100 text-emerald-600 rounded-lg\">\n            <DollarSign className=\"w-6 h-6\" />\n          </div>\n          <div>\n            <BigNumber title=\"Kosten pro Jahr\" value={totalKosten} format=\"money\" />\n          </div>\n        </div>\n      </PagePart>\n\n      <PagePart id=\"banner\" label=\"Aktionen\" span={12}>\n        <div className=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n          <CreateBanner entity=\"aufzug\" title=\"Neuen Aufzug erfassen\" line=\"Daten wie Hersteller, Baujahr und Standort hinzufügen.\" />\n          <CreateBanner entity=\"pruefung\" title=\"Prüfung planen\" line=\"Neuen Prüftermin oder Wartung eintragen.\" />\n        </div>\n      </PagePart>\n\n      <PagePart id=\"aufzug-liste\" label=\"Unsere Aufzüge\" span={6} fill>\n        <List id=\"aufzuege\" entity=\"aufzug\" columns={[\"name_bezeichnung\", \"hersteller\", \"baujahr\", \"standort_adresse\"]} search={[\"name_bezeichnung\", \"hersteller\"]} />\n      </PagePart>\n\n      <PagePart id=\"pruefung-liste\" label=\"Prüftermine & Wartungen\" span={6} fill>\n        <List id=\"pruefungen\" entity=\"pruefung\" columns={[\"aufzug\", \"typ\", \"geplantes_datum\", \"status\"]} filters={[\"status\", \"typ\"]} sort=\"geplantes_datum\" />\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Vertraege": "import { PageGrid, PagePart, List, Place, CreateBanner } from \"@inferdopt/ui\";\n\nexport default function DatenImport() {\n  return (\n    <PageGrid>\n      <PagePart id=\"import-aufzuege\" label=\"Aufzüge importieren\" span={6}>\n        <div className=\"p-4 bg-slate-50 rounded-xl space-y-4\">\n          <p className=\"text-sm text-slate-600\">\n            Lade eine Excel- oder CSV-Datei hoch, um Aufzüge direkt in die Datenbank zu importieren.\n          </p>\n          <Place id=\"import-place\" component=\"import\" data={{ source: \"aufzug\", key: \"name_bezeichnung\" }} />\n        </div>\n      </PagePart>\n\n      <PagePart id=\"vertrags-aktionen\" label=\"Verträge verwalten\" span={6}>\n        <div className=\"p-4 bg-slate-50 rounded-xl h-full flex flex-col justify-center\">\n          <p className=\"text-sm text-slate-600 mb-4\">\n            Erstelle neue Wartungsverträge für deine Aufzüge oder verwalte die Konditionen und Kosten.\n          </p>\n          <CreateBanner entity=\"vertrag\" title=\"Wartungsvertrag anlegen\" line=\"Laufzeiten, Wartungsfirma und jährliche Kosten hinterlegen.\" />\n        </div>\n      </PagePart>\n\n      <PagePart id=\"vertrag-liste\" label=\"Wartungsverträge\" span={12} fill>\n        <List id=\"vertraege\" entity=\"vertrag\" columns={[\"aufzug\", \"wartungsfirma\", \"vertragsnummer\", \"kosten_pro_jahr\", \"naechste_wartung\"]} search={[\"wartungsfirma\", \"vertragsnummer\"]} filters={[\"aufzug\"]} />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

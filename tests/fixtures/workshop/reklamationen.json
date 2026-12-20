@@ -1,0 +1,531 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "reklamation": {
+   "label": {
+    "one": "Reklamation",
+    "many": "Reklamationen"
+   },
+   "title": "{kunde}",
+   "fields": {
+    "datum": {
+     "type": "date",
+     "label": "Datum",
+     "required": true
+    },
+    "kunde": {
+     "type": "text",
+     "label": "Kunde",
+     "required": true
+    },
+    "titel": {
+     "type": "text",
+     "label": "Titel",
+     "required": true
+    },
+    "kosten": {
+     "type": "money",
+     "label": "Kosten"
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "label": "Neu",
+       "value": "neu"
+      },
+      {
+       "label": "In Bearbeitung",
+       "value": "in_bearbeitung"
+      },
+      {
+       "label": "Gelöst",
+       "value": "geloest"
+      },
+      {
+       "label": "Abgelehnt",
+       "value": "abgelehnt"
+      }
+     ],
+     "required": true
+    },
+    "loesung": {
+     "type": "longtext",
+     "label": "Lösung"
+    },
+    "prioritaet": {
+     "type": "choice",
+     "label": "Priorität",
+     "options": [
+      {
+       "label": "Niedrig",
+       "value": "niedrig"
+      },
+      {
+       "label": "Mittel",
+       "value": "mittel"
+      },
+      {
+       "label": "Hoch",
+       "value": "hoch"
+      }
+     ],
+     "required": true
+    },
+    "beschreibung": {
+     "type": "longtext",
+     "label": "Beschreibung"
+    }
+   }
+  }
+ },
+ "rows": {
+  "reklamation": [
+   {
+    "id": "reklamation-1",
+    "datum": "2026-10-02",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 1",
+    "kosten": 2600.0,
+    "status": "neu",
+    "loesung": "Rücksprache nötig.",
+    "prioritaet": "niedrig",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-2",
+    "datum": "2026-12-11",
+    "kunde": "Musterkunde J",
+    "titel": "Abholung 2",
+    "kosten": 14200.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "hoch",
+    "beschreibung": "Rücksprache nötig."
+   },
+   {
+    "id": "reklamation-3",
+    "datum": "2026-09-23",
+    "kunde": "Musterkunde G",
+    "titel": "Aufbau 3",
+    "kosten": 6300.0,
+    "status": "in_bearbeitung",
+    "loesung": "",
+    "prioritaet": "hoch",
+    "beschreibung": "Erledigt bis Freitag."
+   },
+   {
+    "id": "reklamation-4",
+    "datum": "2026-11-07",
+    "kunde": "Musterkunde J",
+    "titel": "Abnahme 4",
+    "kosten": 9200.0,
+    "status": "neu",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Wie besprochen."
+   },
+   {
+    "id": "reklamation-5",
+    "datum": "2026-12-05",
+    "kunde": "Musterkunde A",
+    "titel": "Inventur 5",
+    "kosten": 450.0,
+    "status": "neu",
+    "loesung": "Kommt später.",
+    "prioritaet": "niedrig",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-6",
+    "datum": "2026-09-10",
+    "kunde": "Musterkunde A",
+    "titel": "Planung 6",
+    "kosten": 510.0,
+    "status": "neu",
+    "loesung": "Rücksprache nötig.",
+    "prioritaet": "niedrig",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-7",
+    "datum": "2026-12-14",
+    "kunde": "Musterkunde G",
+    "titel": "Prüfung 7",
+    "kosten": 710.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "niedrig",
+    "beschreibung": "Unterlagen folgen."
+   },
+   {
+    "id": "reklamation-8",
+    "datum": "2026-09-12",
+    "kunde": "Musterkunde N",
+    "titel": "Aufbau 8",
+    "kosten": 5200.0,
+    "status": "geloest",
+    "loesung": "Erledigt bis Freitag.",
+    "prioritaet": "hoch",
+    "beschreibung": "Unterlagen folgen."
+   },
+   {
+    "id": "reklamation-9",
+    "datum": "2026-09-09",
+    "kunde": "Musterkunde H",
+    "titel": "Einrichtung 9",
+    "kosten": 9700.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "mittel",
+    "beschreibung": "Rücksprache nötig."
+   },
+   {
+    "id": "reklamation-10",
+    "datum": "2026-12-21",
+    "kunde": "Musterkunde F",
+    "titel": "Lieferung 10",
+    "kosten": 3100.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "niedrig",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-11",
+    "datum": "2026-11-16",
+    "kunde": "Musterkunde H",
+    "titel": "Inventur 11",
+    "kosten": 24600.0,
+    "status": "abgelehnt",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-12",
+    "datum": "2026-11-02",
+    "kunde": "Musterkunde N",
+    "titel": "Planung 12",
+    "kosten": 570.0,
+    "status": "in_bearbeitung",
+    "loesung": "Rücksprache nötig.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Rücksprache nötig."
+   },
+   {
+    "id": "reklamation-13",
+    "datum": "2026-11-17",
+    "kunde": "Musterkunde H",
+    "titel": "Reparatur 13",
+    "kosten": 710.0,
+    "status": "neu",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Kommt später."
+   },
+   {
+    "id": "reklamation-14",
+    "datum": "2026-11-30",
+    "kunde": "Musterkunde C",
+    "titel": "Beratung 14",
+    "kosten": 330.0,
+    "status": "geloest",
+    "loesung": "Rücksprache nötig.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Kommt später."
+   },
+   {
+    "id": "reklamation-15",
+    "datum": "2026-11-03",
+    "kunde": "Musterkunde N",
+    "titel": "Inventur 15",
+    "kosten": 680.0,
+    "status": "geloest",
+    "loesung": "Wie besprochen.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-16",
+    "datum": "2026-09-10",
+    "kunde": "Musterkunde N",
+    "titel": "Reparatur 16",
+    "kosten": 11000.0,
+    "status": "in_bearbeitung",
+    "loesung": "Wie besprochen.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Kommt später."
+   },
+   {
+    "id": "reklamation-17",
+    "datum": "2026-08-28",
+    "kunde": "Musterkunde K",
+    "titel": "Reparatur 17",
+    "kosten": 430.0,
+    "status": "in_bearbeitung",
+    "loesung": "",
+    "prioritaet": "mittel",
+    "beschreibung": "Wie besprochen."
+   },
+   {
+    "id": "reklamation-18",
+    "datum": "2026-12-23",
+    "kunde": "Musterkunde K",
+    "titel": "Reparatur 18",
+    "kosten": 820.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "mittel",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-19",
+    "datum": "2026-09-30",
+    "kunde": "Musterkunde E",
+    "titel": "Abholung 19",
+    "kosten": 3100.0,
+    "status": "abgelehnt",
+    "loesung": "Wie besprochen.",
+    "prioritaet": "hoch",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-20",
+    "datum": "2026-12-03",
+    "kunde": "Musterkunde F",
+    "titel": "Abholung 20",
+    "kosten": 250.0,
+    "status": "abgelehnt",
+    "loesung": "",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-21",
+    "datum": "2026-09-20",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 21",
+    "kosten": 22100.0,
+    "status": "geloest",
+    "loesung": "Erledigt bis Freitag.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Erledigt bis Freitag."
+   },
+   {
+    "id": "reklamation-22",
+    "datum": "2026-09-21",
+    "kunde": "Musterkunde E",
+    "titel": "Planung 22",
+    "kosten": 7300.0,
+    "status": "in_bearbeitung",
+    "loesung": "Wie besprochen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Unterlagen folgen."
+   },
+   {
+    "id": "reklamation-23",
+    "datum": "2026-12-09",
+    "kunde": "Musterkunde E",
+    "titel": "Beratung 23",
+    "kosten": 4600.0,
+    "status": "geloest",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-24",
+    "datum": "2026-11-10",
+    "kunde": "Musterkunde J",
+    "titel": "Abholung 24",
+    "kosten": 14400.0,
+    "status": "geloest",
+    "loesung": "Wie besprochen.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-25",
+    "datum": "2026-08-23",
+    "kunde": "Musterkunde F",
+    "titel": "Planung 25",
+    "kosten": 230.0,
+    "status": "geloest",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-26",
+    "datum": "2026-10-07",
+    "kunde": "Musterkunde M",
+    "titel": "Einrichtung 26",
+    "kosten": 1400.0,
+    "status": "in_bearbeitung",
+    "loesung": "Erledigt bis Freitag.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-27",
+    "datum": "2026-10-24",
+    "kunde": "Musterkunde M",
+    "titel": "Wartung 27",
+    "kosten": 290.0,
+    "status": "neu",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "niedrig",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-28",
+    "datum": "2026-12-23",
+    "kunde": "Musterkunde H",
+    "titel": "Lieferung 28",
+    "kosten": 5700.0,
+    "status": "in_bearbeitung",
+    "loesung": "Rücksprache nötig.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Unterlagen folgen."
+   },
+   {
+    "id": "reklamation-29",
+    "datum": "2026-09-09",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 29",
+    "kosten": 860.0,
+    "status": "geloest",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Erledigt bis Freitag."
+   },
+   {
+    "id": "reklamation-30",
+    "datum": "2026-12-16",
+    "kunde": "Musterkunde B",
+    "titel": "Planung 30",
+    "kosten": 4400.0,
+    "status": "abgelehnt",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "niedrig",
+    "beschreibung": "Erledigt bis Freitag."
+   },
+   {
+    "id": "reklamation-31",
+    "datum": "2026-12-07",
+    "kunde": "Musterkunde D",
+    "titel": "Einrichtung 31",
+    "kosten": 2700.0,
+    "status": "neu",
+    "loesung": "Kommt später.",
+    "prioritaet": "niedrig",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-32",
+    "datum": "2026-08-23",
+    "kunde": "Musterkunde F",
+    "titel": "Lieferung 32",
+    "kosten": 11100.0,
+    "status": "in_bearbeitung",
+    "loesung": "",
+    "prioritaet": "niedrig",
+    "beschreibung": "Wie besprochen."
+   },
+   {
+    "id": "reklamation-33",
+    "datum": "2026-12-16",
+    "kunde": "Musterkunde N",
+    "titel": "Prüfung 33",
+    "kosten": 290.0,
+    "status": "neu",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-34",
+    "datum": "2026-09-26",
+    "kunde": "Musterkunde M",
+    "titel": "Wartung 34",
+    "kosten": 7300.0,
+    "status": "geloest",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "hoch",
+    "beschreibung": "Rücksprache nötig."
+   },
+   {
+    "id": "reklamation-35",
+    "datum": "2026-09-21",
+    "kunde": "Musterkunde B",
+    "titel": "Wartung 35",
+    "kosten": 660.0,
+    "status": "geloest",
+    "loesung": "Erledigt bis Freitag.",
+    "prioritaet": "mittel",
+    "beschreibung": "Kommt später."
+   },
+   {
+    "id": "reklamation-36",
+    "datum": "2026-11-26",
+    "kunde": "Musterkunde F",
+    "titel": "Schulung 36",
+    "kosten": 3400.0,
+    "status": "neu",
+    "loesung": "",
+    "prioritaet": "mittel",
+    "beschreibung": "Rücksprache nötig."
+   },
+   {
+    "id": "reklamation-37",
+    "datum": "2026-09-07",
+    "kunde": "Musterkunde K",
+    "titel": "Lieferung 37",
+    "kosten": 21400.0,
+    "status": "neu",
+    "loesung": "Bitte prüfen.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-38",
+    "datum": "2026-10-01",
+    "kunde": "Musterkunde M",
+    "titel": "Planung 38",
+    "kosten": 4200.0,
+    "status": "geloest",
+    "loesung": "Kommt später.",
+    "prioritaet": "mittel",
+    "beschreibung": ""
+   },
+   {
+    "id": "reklamation-39",
+    "datum": "2026-11-06",
+    "kunde": "Musterkunde J",
+    "titel": "Schulung 39",
+    "kosten": 21900.0,
+    "status": "neu",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Bitte prüfen."
+   },
+   {
+    "id": "reklamation-40",
+    "datum": "2026-11-28",
+    "kunde": "Musterkunde G",
+    "titel": "Planung 40",
+    "kosten": 11500.0,
+    "status": "in_bearbeitung",
+    "loesung": "Unterlagen folgen.",
+    "prioritaet": "mittel",
+    "beschreibung": "Unterlagen folgen."
+   }
+  ]
+ },
+ "pages": {
+  "Uebersicht": "import React from \"react\";\nimport { PageGrid, PagePart, BigNumber, Donut, List, useAggregate } from \"@inferdopt/ui\";\n\nexport default function Uebersicht() {\n  const { data: activeCountData } = useAggregate(\"reklamation\", {\n    metrics: [{ op: \"count\" }],\n    where: { status: { in: [\"neu\", \"in_bearbeitung\"] } }\n  });\n\n  const { data: totalCostsData } = useAggregate(\"reklamation\", {\n    metrics: [{ op: \"sum\", field: \"kosten\" }]\n  });\n\n  const { data: priorityData } = useAggregate(\"reklamation\", {\n    metrics: [{ op: \"count\" }],\n    group_by: \"prioritaet\"\n  });\n\n  const activeCount = Number(activeCountData?.[0]?.count ?? 0);\n  const totalCosts = Number(totalCostsData?.[0]?.sum_kosten ?? 0);\n\n  // Map priority data for Donut Chart\n  const priorityChartRows = (priorityData ?? []).map((row) => {\n    let title = row.group;\n    if (row.group === \"niedrig\") title = \"Niedrig\";\n    if (row.group === \"mittel\") title = \"Mittel\";\n    if (row.group === \"hoch\") title = \"Hoch\";\n    return {\n      group: row.group || \"keine\",\n      title: title || \"Keine\",\n      count: Number(row.count ?? 0),\n    };\n  });\n\n  return (\n    <PageGrid>\n      <PagePart id=\"stat-active\" label=\"Aktive Reklamationen\" span={4}>\n        <BigNumber\n          title=\"In Bearbeitung\"\n          value={activeCount}\n          info=\"Reklamationen mit Status 'Neu' oder 'In Bearbeitung'\"\n        />\n      </PagePart>\n\n      <PagePart id=\"stat-costs\" label=\"Gesamtkosten\" span={4}>\n        <BigNumber\n          title=\"Bisherige Kosten\"\n          value={totalCosts}\n          format=\"money\"\n          info=\"Summe aller erfassten Kosten durch Reklamationen\"\n        />\n      </PagePart>\n\n      <PagePart id=\"priority-share\" label=\"Prioritäten-Verteilung\" span={4}>\n        <Donut\n          title=\"Verteilung nach Priorität\"\n          rows={priorityChartRows}\n          label=\"title\"\n          value=\"count\"\n          info=\"Alle Reklamationen nach ihrer Dringlichkeit\"\n        />\n      </PagePart>\n\n      <PagePart id=\"open-list-part\" label=\"Aktuelle Fälle\" span={12} fill>\n        <List\n          id=\"open-list\"\n          entity=\"reklamation\"\n          columns={[\"kunde\", \"titel\", \"status\", \"prioritaet\", \"datum\"]}\n          where={{ status: { in: [\"neu\", \"in_bear_beitung\", \"in_bearbeitung\"] } }}\n          filters={[\"prioritaet\", \"status\"]}\n          sort=\"-datum\"\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Reklamationen": "import React from \"react\";\nimport { PageGrid, PagePart, CreateBanner, List } from \"@inferdopt/ui\";\n\nexport default function Reklamationen() {\n  return (\n    <PageGrid>\n      <PagePart id=\"banner-part\" label=\"Erfassung\" span={12}>\n        <CreateBanner\n          entity=\"reklamation\"\n          title=\"Neue Reklamation erfassen\"\n          line=\"Trage hier eine neue Kundenreklamation ein, um sie zu bearbeiten.\"\n        />\n      </PagePart>\n\n      <PagePart id=\"list-part\" label=\"Reklamationsliste\" span={12} fill>\n        <List\n          id=\"reklamationen-liste\"\n          entity=\"reklamation\"\n          columns={[\"kunde\", \"titel\", \"status\", \"prioritaet\", \"datum\", \"kosten\"]}\n          filters={[\"status\", \"prioritaet\"]}\n          search={[\"kunde\", \"titel\"]}\n          sort=\"-datum\"\n          totals={[\"kosten\"]}\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

@@ -1,0 +1,44 @@
+module: tasks
+title: Aufgaben
+description: Aufgaben zu Kunden festhalten.
+version: 1.0.0
+icon: list-checks
+requires: [customers.v1]
+uses:
+  customers:
+    entities: {customer: []}
+
+entities:
+  task:
+    label: {one: Aufgabe, many: Aufgaben}
+    description: Etwas, das für einen Kunden zu tun ist.
+    title: "{title}"
+    fields:
+      title:    {type: text, label: Titel, required: true}
+      customer: {type: ref, to: customers.customer, label: Kunde}
+      done:     {type: bool, label: Erledigt, default: false}
+      due:      {type: date, label: Fällig am}
+
+navigation:
+  group: Vertrieb
+  items:
+    - {screen: tasks, label: Aufgaben}
+    - {screen: plan, label: Aufgabenplan}
+
+screens:
+  tasks:
+    kind: list
+    entity: task
+    title: Aufgaben
+    columns: [title, customer, done]
+  plan:
+    kind: calendar
+    entity: task
+    title: Aufgabenplan
+    start: due
+    where: {done: false}
+
+start:
+  figure: {label: offen, entity: task, metric: count, where: {done: false}}
+  hint: {label: überfällig, entity: task, metric: count, attention: true,
+         where: {done: false, due: {lt: today}}}

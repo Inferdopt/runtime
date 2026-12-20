@@ -1,0 +1,9 @@
+capability: offers.v1
+module: offers
+description: Angebote mit Kunde, Status und Summe.
+entities:
+  offer:
+    fields: {number: text, customer: ref, status: choice, total: money, valid_until: date}
+  offer_line:
+    fields: {offer: ref, description: text, amount: money}
+events: [offer.created, offer.sent, offer.accepted]

@@ -1,0 +1,82 @@
+module: visits
+title: Besuche
+description: Besuche bei Kunden planen, bestätigen und festhalten.
+version: 1.0.0
+requires: [customers.v1]
+uses:
+  customers:
+    entities: {customer: [name, email]}
+    actions: [create_customer]
+    events: [customer.updated]
+
+entities:
+  visit:
+    label: {one: Besuch, many: Besuche}
+    description: Ein Termin bei einem Kunden.
+    title: "{customer} am {day}"
+    locked_when: "confirmed"
+    fields:
+      customer:  {type: ref, to: customers.customer, label: Kunde, required: true}
+      day:       {type: date, label: Tag, default: today}
+      host:      {type: person, label: Gastgeber}
+      code:      {type: text, label: Code, unique: true}
+      confirmed: {type: bool, label: Bestätigt, default: false}
+      people:    {type: int, label: Teilnehmer, default: 1}
+      report:    {type: url, label: Bericht}
+      notes:     {type: longtext, label: Notizen}
+      photo:     {type: file, label: Foto}
+
+actions:
+  plan_visit:
+    label: Besuch planen
+    params:
+      name:  {type: text, label: Kunde, required: true}
+      email: {type: email, label: E-Mail}
+      day:   {type: date, label: Tag}
+    handler: actions.plan_visit
+  confirm:
+    label: Bestätigen
+    entity: visit
+    when: "not confirmed"
+    set: {confirmed: true, host: me}
+    emits: visit.confirmed
+  cancel:
+    label: Absagen
+    entity: visit
+    handler: actions.cancel
+  tidy:
+    label: Aufräumen
+    internal: true
+    handler: actions.tidy
+  stamp:
+    label: Stempeln
+    entity: visit
+    internal: true
+    set: {people: 2}
+
+settings:
+  company: {type: text, label: Firma}
+  reminder_days: {type: int, label: Erinnerung in Tagen, default: 2}
+  fee: {type: money, label: Pauschale}
+  report: {type: file, label: Vorlage Besuchsbericht (Word), default: templates/bericht.docx}
+
+events:
+  emits: [visit.confirmed]
+  listens:
+    - {event: customers.customer.updated, handler: handlers.on_customer_updated}
+    - {event: visits.visit.confirmed, handler: handlers.on_confirmed}
+
+screens:
+  visits:
+    kind: list
+    entity: visit
+    columns: [customer, day, confirmed]
+    search: [customer, code]
+
+rights:
+  default: {read: own, write: own}
+  positions:
+    Vertrieb: {visit: {read: all, write: all}}
+
+mail:
+  outside: {purpose: Kunden per E-Mail Bescheid geben}

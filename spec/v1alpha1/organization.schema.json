@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runtime.inferdopt.com/v1alpha1/organization.schema.json",
+  "$defs": {
+    "AI": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "monthBudgetUsd": {
+          "minimum": 0,
+          "title": "Monthbudgetusd",
+          "type": "number"
+        },
+        "prices": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TokenPrices"
+          },
+          "title": "Prices",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "monthBudgetUsd"
+      ],
+      "title": "AI",
+      "type": "object"
+    },
+    "App": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "released": {
+          "title": "Released",
+          "type": "boolean"
+        },
+        "modules": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Modules",
+          "type": "array"
+        },
+        "uses": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Uses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "released"
+      ],
+      "title": "App",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "SpecApplied",
+            "SchemaSynced",
+            "ModulesLoaded",
+            "Ready"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "lastTransitionTime": {
+          "format": "date-time",
+          "title": "Lasttransitiontime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "LaunchTokens": {
+      "additionalProperties": false,
+      "properties": {
+        "issuer": {
+          "minLength": 1,
+          "title": "Issuer",
+          "type": "string"
+        },
+        "publicKey": {
+          "minLength": 1,
+          "title": "Publickey",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer",
+        "publicKey"
+      ],
+      "title": "LaunchTokens",
+      "type": "object"
+    },
+    "Limit": {
+      "additionalProperties": false,
+      "properties": {
+        "perHour": {
+          "minimum": 0,
+          "title": "Perhour",
+          "type": "integer"
+        },
+        "perDay": {
+          "minimum": 0,
+          "title": "Perday",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "perHour",
+        "perDay"
+      ],
+      "title": "Limit",
+      "type": "object"
+    },
+    "Mail": {
+      "additionalProperties": false,
+      "properties": {
+        "outside": {
+          "default": false,
+          "title": "Outside",
+          "type": "boolean"
+        }
+      },
+      "title": "Mail",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 32,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "uid": {
+          "minLength": 1,
+          "title": "Uid",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 1,
+          "title": "Generation",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "uid",
+        "generation"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "ModuleState": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "ok",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "ModuleState",
+      "type": "object"
+    },
+    "Outside": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Limit"
+          },
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "title": "Outside",
+      "type": "object"
+    },
+    "Person": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "admin": {
+          "default": false,
+          "title": "Admin",
+          "type": "boolean"
+        },
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "team": {
+          "default": false,
+          "title": "Team",
+          "type": "boolean"
+        },
+        "manages": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Manages",
+          "type": "array"
+        },
+        "positions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positions"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "Positions": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "object"
+        }
+      },
+      "title": "Positions",
+      "type": "object"
+    },
+    "Reported": {
+      "additionalProperties": false,
+      "properties": {
+        "observedGeneration": {
+          "minimum": 0,
+          "title": "Observedgeneration",
+          "type": "integer"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "modules": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "$ref": "#/$defs/ModuleState"
+            }
+          },
+          "title": "Modules",
+          "type": "object"
+        },
+        "people": {
+          "$ref": "#/$defs/Standing",
+          "default": {
+            "admins": [],
+            "inactive": []
+          }
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "observedGeneration"
+      ],
+      "title": "Reported",
+      "type": "object"
+    },
+    "SignIn": {
+      "additionalProperties": false,
+      "properties": {
+        "launchTokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LaunchTokens"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SignIn",
+      "type": "object"
+    },
+    "Standing": {
+      "additionalProperties": false,
+      "properties": {
+        "admins": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Admins",
+          "type": "array"
+        },
+        "inactive": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Inactive",
+          "type": "array"
+        }
+      },
+      "title": "Standing",
+      "type": "object"
+    },
+    "TokenPrices": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "minimum": 0,
+          "title": "Input",
+          "type": "number"
+        },
+        "output": {
+          "minimum": 0,
+          "title": "Output",
+          "type": "number"
+        }
+      },
+      "required": [
+        "input",
+        "output"
+      ],
+      "title": "TokenPrices",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "month": {
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Month",
+          "type": "string"
+        },
+        "aiCostUsd": {
+          "minimum": 0,
+          "title": "Aicostusd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "month",
+        "aiCostUsd"
+      ],
+      "title": "Usage",
+      "type": "object"
+    },
+    "Wanted": {
+      "additionalProperties": false,
+      "properties": {
+        "displayName": {
+          "minLength": 1,
+          "title": "Displayname",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "timeZone": {
+          "title": "Timezone",
+          "type": "string"
+        },
+        "publicUrl": {
+          "minLength": 1,
+          "title": "Publicurl",
+          "type": "string"
+        },
+        "signIn": {
+          "$ref": "#/$defs/SignIn",
+          "default": {
+            "launchTokens": null
+          }
+        },
+        "apps": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/App"
+          },
+          "title": "Apps",
+          "type": "array"
+        },
+        "people": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "title": "People",
+          "type": "array"
+        },
+        "positions": {
+          "$ref": "#/$defs/Positions",
+          "default": {
+            "aliases": {}
+          }
+        },
+        "ai": {
+          "$ref": "#/$defs/AI"
+        },
+        "mail": {
+          "$ref": "#/$defs/Mail",
+          "default": {
+            "outside": false
+          }
+        },
+        "outside": {
+          "$ref": "#/$defs/Outside",
+          "default": {
+            "limits": {}
+          }
+        }
+      },
+      "required": [
+        "displayName",
+        "language",
+        "timeZone",
+        "publicUrl",
+        "ai"
+      ],
+      "title": "Wanted",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "runtime.inferdopt.com/v1alpha1",
+      "default": "runtime.inferdopt.com/v1alpha1",
+      "title": "Apiversion",
+      "type": "string"
+    },
+    "kind": {
+      "const": "Organization",
+      "default": "Organization",
+      "title": "Kind",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "spec": {
+      "$ref": "#/$defs/Wanted"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reported"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "metadata",
+    "spec"
+  ],
+  "title": "Document",
+  "type": "object"
+}

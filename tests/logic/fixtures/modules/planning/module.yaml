@@ -1,0 +1,258 @@
+module: planning
+title: Planung
+description: Maschinen, Aufträge, Abwesenheiten und Preise, an denen die Plattform ihre Regeln zeigt.
+version: 1.0.0
+
+entities:
+  machine:
+    label: {one: Maschine, many: Maschinen}
+    title: "{name}"
+    fields:
+      name:          {type: text, label: Name, required: true}
+      daily_hours:   {type: decimal, label: Stunden am Tag, required: true, default: 8}
+      planned_hours: {type: decimal, label: Verplant,
+                      rollup: {entity: job, field: hours, op: sum, via: machine, where: "status != 'cancelled'"}}
+      jobs:          {type: int, label: Aufträge, rollup: {entity: job, op: count, via: machine}}
+      last_day:      {type: date, label: Letzter Auftrag, rollup: {entity: job, field: day, op: max, via: machine}}
+      left_hours:    {type: decimal, label: Frei, formula: "daily_hours - planned_hours"}
+  job:
+    label: {one: Auftrag, many: Aufträge}
+    title: "{subject}"
+    fields:
+      subject: {type: text, label: Auftrag, required: true}
+      machine: {type: ref, to: machine, label: Maschine, required: true}
+      day:     {type: date, label: Tag, required: true}
+      hours:   {type: decimal, label: Stunden, required: true}
+      status:  {type: choice, label: Stand, default: planned,
+                options: [{value: planned, label: Geplant}, {value: cancelled, label: Abgesagt}]}
+    rules:
+      - capacity: {sum: hours, per: [machine, day], max: machine.daily_hours}
+        where: "status != 'cancelled'"
+        message: "Die Maschine ist an diesem Tag schon voll: {total} von {max} Stunden."
+      - check: "hours > 0"
+        message: Ein Auftrag braucht mindestens ein paar Minuten.
+      - capacity: {per: [machine, week(day)], max: settings.jobs_per_week}
+  absence:
+    label: {one: Abwesenheit, many: Abwesenheiten}
+    title: "{reason}"
+    on_save: rules.count_days
+    fields:
+      reason:    {type: text, label: Anlass, required: true}
+      person:    {type: person, label: Wer, default: me}
+      team:      {type: choice, label: Team, required: true,
+                  options: [{value: nord, label: Nord}, {value: sued, label: Süd}]}
+      first_day: {type: date, label: Erster Tag, required: true}
+      last_day:  {type: date, label: Letzter Tag, required: true}
+      days:      {type: int, label: Arbeitstage, readonly: true}
+      status:    {type: choice, label: Stand, default: requested, readonly: true,
+                  options: [{value: requested, label: Beantragt}, {value: approved, label: Genehmigt},
+                            {value: declined, label: Abgelehnt}]}
+    rules:
+      - check: "last_day >= first_day"
+        field: last_day
+        message: Der letzte Tag liegt vor dem ersten.
+      - no_overlap: {start: first_day, end: last_day, per: [team]}
+        where: "status != 'declined'"
+      - unique: [person, first_day]
+  quote:
+    label: {one: Preisanfrage, many: Preisanfragen}
+    title: "{subject}"
+    on_save: rules.price
+    fields:
+      subject:    {type: text, label: Anfrage, required: true}
+      quantity:   {type: int, label: Menge, required: true}
+      unit_price: {type: money, label: Stückpreis, readonly: true}
+      reason:     {type: longtext, label: Begründung, readonly: true}
+      pitch:      {type: longtext, label: Text für den Kunden, readonly: true}
+      category:   {type: choice, label: Art, readonly: true,
+                   options: [{value: small, label: Klein}, {value: large, label: Groß}]}
+  tier:
+    label: {one: Preisstufe, many: Preisstufen}
+    title: "{from_quantity}"
+    fields:
+      from_quantity: {type: int, label: Ab Menge, required: true}
+      unit_price:    {type: money, label: Stückpreis, required: true}
+  skill:
+    label: {one: Fähigkeit, many: Fähigkeiten}
+    title: "{name}"
+    fields:
+      name: {type: text, label: Name, required: true}
+  machine_skill:                                   # a link record, named by what it points at
+    label: {one: Fähigkeit der Maschine, many: Fähigkeiten der Maschine}
+    parent: machine
+    title: "{skill}"
+    fields:
+      skill: {type: ref, to: skill, label: Fähigkeit, required: true}
+  shift:
+    label: {one: Einsatz, many: Einsätze}
+    title: "{machine} {week}"
+    fields:
+      machine: {type: ref, to: machine, label: Maschine, required: true}
+      week:    {type: date, label: Woche, required: true, default: today, snap: week}
+      hours:   {type: decimal, label: Stunden, required: true}
+    rules:
+      - unique: [machine, week]
+        message: Die Maschine hat in dieser Woche schon einen Einsatz.
+
+actions:
+  approve:
+    label: Genehmigen
+    entity: absence
+    when: "status == 'requested'"
+    set: {status: approved}
+    positions: [Werkstatt]
+  write_pitch:
+    label: Text schreiben lassen
+    entity: quote
+    handler: actions.write_pitch
+  describe_quote:
+    label: Ausführlich beschreiben
+    entity: quote
+    params:
+      tokens: {type: int, label: Länge}
+    handler: actions.describe_quote
+  month_export:
+    label: Monat als Datei
+    handler: actions.month_export
+  pipe_book:
+    label: Rohrbuch
+    entity: job
+    handler: actions.pipe_book
+  file_info:
+    label: Datei ansehen
+    entity: job
+    params:
+      file: {type: text, label: Datei}
+    handler: actions.file_info
+  plan_days:
+    label: Tage planen
+    entity: quote
+    handler: actions.plan_days
+  print_quote:
+    label: Als Dokument
+    entity: quote
+    handler: actions.print_quote
+  join_papers:
+    label: Unterlagen in eine PDF
+    entity: job
+    handler: actions.join_papers
+  photo_report:
+    label: Fotobericht
+    entity: job
+    params:
+      extra: {type: text, label: Noch ein Bild}
+    handler: actions.photo_report
+  draw_teaser:
+    label: Teaserbild zeichnen
+    entity: quote
+    params:
+      without: {type: text, label: Ohne}
+    handler: actions.draw_teaser
+  photo_teaser:
+    label: Teaserbild mit Foto zeichnen
+    entity: quote
+    params:
+      prompt: {type: text, label: Bildidee}
+      aspect: {type: text, label: Format}
+    handler: actions.photo_teaser
+  sort_quotes:
+    label: Anfragen einordnen
+    internal: true
+    handler: actions.sort_quotes
+  remind_jobs:
+    label: An die Aufträge des Tages erinnern
+    internal: true
+    handler: actions.remind_jobs
+
+schedules:
+  - {action: remind_jobs, every: day, at: "07:00"}
+
+images:
+  teaser:
+    label: Teaserbild
+    width: 1200
+    height: 1200
+    background: "#0e1b34"
+    parts:
+      - {shape: ellipse, x: 620, y: -420, width: 1000, height: 1000, color: "{accent}", opacity: 0.13}
+      - {text: "{area}", x: 90, y: 96, size: 36, bold: true, color: "#0e1b34", badge: "{accent}"}
+      - {text: "{weekday} · {role}", x: 330, y: 111, width: 780, size: 32, color: "#c4cfe4"}
+      - {shape: rect, x: 90, y: 466, width: 120, height: 14, radius: 7, color: "{accent}"}
+      - {text: "{headline}", x: 90, y: 520, width: 1010, height: 480, size: 112, min_size: 40,
+         bold: true, color: "#ffffff"}
+      - {shape: line, x: 90, y: 1070, x2: 1110, y2: 1070, stroke: 2, color: "#ffffff", opacity: 0.18}
+      - {text: "{hashtags}", x: 90, y: 1094, width: 600, size: 30, bold: true, color: "{accent}"}
+      - {text: "{company}", x: 610, y: 1094, width: 500, size: 30, align: right, color: "#c4cfe4"}
+      - {image: logo, x: 900, y: 230, width: 200, height: 200}
+
+settings:
+  jobs_per_week: {type: int, label: Aufträge je Maschine und Woche, default: 5}
+
+screens:
+  overview:
+    kind: dashboard
+    title: Planung im Überblick
+    tiles:
+      - {label: Aufträge, entity: job, metric: count}
+    charts:
+      - {title: Stunden je Woche, entity: job, metric: sum, field: hours, by: day, period: week}
+      - {title: Aufträge je Maschine, entity: job, metric: count, by: machine}
+  plan:
+    kind: calendar
+    title: Maschinenplan
+    entity: job
+    start: day
+    group_by: machine
+    color_by: status
+    feed: true
+  leave:
+    kind: calendar
+    entity: absence
+    start: first_day
+    end: last_day
+    group_by: person
+  load:
+    kind: table
+    title: Auslastung
+    route: /load
+    columns:
+      - {key: machine, label: Maschine}
+      - {key: planned, label: Verplant, type: decimal}
+      - {key: free, label: Frei, type: decimal}
+    chart: {kind: bar, x: machine, y: [planned, free]}
+  week_load:
+    kind: grid
+    title: Stunden je Woche
+    entity: job
+    rows: machine
+    date: day
+    value: {metric: sum, field: hours}
+    limit: machine.daily_hours
+    where: {status: {ne: cancelled}}
+
+navigation:
+  group: Werkstatt
+  items:
+    - {screen: overview, label: Überblick}
+    - {screen: plan, label: Maschinenplan}
+    - {screen: leave, label: Abwesenheiten}
+    - {screen: load, label: Auslastung}
+
+rights:
+  default: {read: all, write: all}
+  positions:
+    Werkstatt:
+      machine: {read: all, write: all}
+      job: {read: all, write: all}
+      absence: {read: all, write: own}
+      quote: {read: all, write: all}
+      tier: {read: all, write: none}
+    Aushilfe:
+      machine: {read: all, write: none}
+      job: {read: own, write: own}
+      absence: {read: own, write: own}
+      quote: {read: none, write: none}
+      tier: {read: none, write: none}
+
+mail:
+  outside: {purpose: Kunden per E-Mail Bescheid geben}
