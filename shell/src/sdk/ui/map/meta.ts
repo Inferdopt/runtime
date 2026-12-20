@@ -1,0 +1,50 @@
+import { defineComponent } from "../contract";
+import { GeoMap, type GeoMapProps } from "./GeoMap";
+
+export const map = defineComponent<GeoMapProps>({
+  id: "map",
+  name: "GeoMap",
+  title: "Landkarte",
+  fits: "gefragt ist, wo etwas liegt oder wie viel je Region anfällt (Bundesland, PLZ): Kunden, Einsätze, Umsatz auf der Karte",
+  aliases: ["Map", "MapView", "MapChart", "Choropleth", "DotMap", "StreetMap"],
+  notFor: "eine Rangfolge ohne Ortsbezug: dafür Ranking",
+  needs: [
+    "Wo unsere Kunden sitzen",
+    "Einsätze auf der Karte",
+    "Umsatz je Bundesland",
+    "Mitglieder nach Postleitzahlgebiet",
+    "Baustellen und Standorte auf einer Straßenkarte",
+  ],
+  use: 'Wo eine Zeile liegt: `lat` und `lng`, `postcode` (PLZ oder Adresse) oder `region` (Bundesland, zweistellige PLZ). `look="streets"`: Straßenkarte zum Verschieben und Zoomen. `onRegion` filtert eine Liste daneben, `onOpen` öffnet einen Eintrag.',
+  group: "Ansichten",
+  height: 6,
+  stage: "live",
+  source: "feat/app-ui-kit screens/DotMap.tsx (Formen, Projektion, Punkte); main screens/StreetMap.tsx (Straßenkarte); the platform's frontend features/map-shapes.json, postcodes-de.json",
+  component: GeoMap,
+  // useAggregate("rechnung", { metrics: [{ op: "sum", field: "betrag" }], group_by: "bundesland" })
+  example: {
+    title: "Umsatz je Bundesland",
+    region: "group",
+    value: "sum_betrag",
+    format: "money",
+    info: "Rechnungsbeträge dieses Jahres je Bundesland der Kundenadresse, netto.",
+    rows: [
+      { group: "NW", sum_betrag: 412300 },
+      { group: "BY", sum_betrag: 368900 },
+      { group: "BW", sum_betrag: 301450 },
+      { group: "NI", sum_betrag: 188200 },
+      { group: "HE", sum_betrag: 176800 },
+      { group: "SN", sum_betrag: 94300 },
+      { group: "RP", sum_betrag: 82100 },
+      { group: "BE", sum_betrag: 78600 },
+      { group: "HH", sum_betrag: 64200 },
+      { group: "SH", sum_betrag: 51900 },
+      { group: "TH", sum_betrag: 38400 },
+      { group: "ST", sum_betrag: 31700 },
+      { group: "BB", sum_betrag: 29800 },
+      { group: "MV", sum_betrag: 18600 },
+      { group: "SL", sum_betrag: 12300 },
+      { group: "HB", sum_betrag: 9800 },
+    ],
+  },
+});

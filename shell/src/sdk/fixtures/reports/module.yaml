@@ -1,0 +1,21 @@
+# A module above `visits` that points at its visits; `visits` does not use it (sdk.test.tsx: useRelated).
+module: reports
+title: Berichte
+description: Berichte über Besuche.
+version: 1.0.0
+uses:
+  visits: {entities: {visit: [subject]}}
+entities:
+  report:
+    label: {one: Bericht, many: Berichte}
+    title: "{heading}"
+    fields:
+      heading: {type: text, label: Überschrift, required: true}
+      visit:   {type: ref, to: visits.visit, label: Besuch}
+      kind:    {type: choice, label: Art, default: short,
+                options: [{value: short, label: Kurz}, {value: long, label: Ausführlich}]}
+screens:
+  reports: {kind: list, entity: report, columns: [heading, visit, kind]}
+navigation:
+  group: Außendienst
+  items: [{screen: reports, label: Berichte}]

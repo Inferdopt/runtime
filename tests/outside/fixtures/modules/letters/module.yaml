@@ -1,0 +1,41 @@
+module: letters
+title: Briefe
+description: Schreibt Briefe aus einer Word-Vorlage.
+version: 1.0.0
+
+entities:
+  letter:
+    label: {one: Brief, many: Briefe}
+    title: "Brief an {name}"
+    fields:
+      name: {type: text, label: Name, required: true}
+      sent: {type: bool, label: Gesendet, default: false, readonly: true}
+  dispatch:
+    label: {one: Versand, many: Versände}
+    title: "{letter}"
+    fields:
+      letter: {type: ref, to: letter, label: Brief, readonly: true}
+      sent_at: {type: datetime, label: Gesendet am, readonly: true}
+
+actions:
+  print_letter: {label: Brief, entity: letter, handler: actions.print_letter}
+  copy_letter: {label: Brief kopieren, entity: letter, handler: actions.copy_letter}
+  send_letter: {label: Brief senden, entity: letter, set: {sent: true}, emits: letter.sent}
+
+events:
+  emits:
+    - {name: letter.sent, label: Brief gesendet}
+  listens:
+    - {event: letters.letter.sent, handler: actions.dispatched}
+
+connectors:
+  lexware: {operations: [LEXWARE_MARK_PRINTED], access: write, purpose: Gedruckte Briefe in Lexware vermerken}
+
+settings:
+  template: {type: file, label: Vorlage Brief (Word), default: templates/brief.docx, texts: [greeting],
+             print: print_letter}
+  greeting: {type: longtext, label: Anrede, default: Guten Tag}
+
+rights:
+  positions:
+    Vertrieb: {letter: {read: all, write: all}, dispatch: {read: all, write: all}}

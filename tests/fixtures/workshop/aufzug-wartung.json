@@ -1,0 +1,586 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "wartungsvertrag": {
+   "label": {
+    "one": "Wartungsvertrag",
+    "many": "Wartungsverträge"
+   },
+   "title": "{bezeichnung_des_aufzugs}",
+   "fields": {
+    "bezeichnung_des_aufzugs": {
+     "type": "text",
+     "label": "Bezeichnung des Aufzugs",
+     "required": true
+    },
+    "gebaeude_standort": {
+     "type": "text",
+     "label": "Gebäude / Standort",
+     "required": true
+    },
+    "wartungsfirma": {
+     "type": "text",
+     "label": "Wartungsfirma"
+    },
+    "vertragsnummer": {
+     "type": "text",
+     "label": "Vertragsnummer",
+     "required": true
+    },
+    "jaehrliche_kosten": {
+     "type": "money",
+     "label": "Jährliche Kosten"
+    },
+    "naechste_wartung": {
+     "type": "date",
+     "label": "Nächste Wartung"
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "value": "entwurf",
+       "label": "Entwurf"
+      },
+      {
+       "value": "aktiv",
+       "label": "Aktiv"
+      },
+      {
+       "value": "gekuendigt",
+       "label": "Gekündigt"
+      }
+     ]
+    }
+   }
+  },
+  "prueftermin": {
+   "label": {
+    "one": "Prüftermin",
+    "many": "Prüftermine"
+   },
+   "title": "{pruefart_z_b_tuev_wartung}",
+   "fields": {
+    "wartungsvertrag": {
+     "type": "ref",
+     "label": "Wartungsvertrag",
+     "required": true,
+     "to": "wartungsvertrag"
+    },
+    "pruefart_z_b_tuev_wartung": {
+     "type": "text",
+     "label": "Prüfart (z.B. TÜV, Wartung)",
+     "required": true
+    },
+    "geplantes_datum": {
+     "type": "date",
+     "label": "Geplantes Datum",
+     "required": true
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "value": "geplant",
+       "label": "Geplant"
+      },
+      {
+       "value": "erledigt",
+       "label": "Erledigt"
+      },
+      {
+       "value": "ausgefallen",
+       "label": "Ausgefallen"
+      }
+     ]
+    },
+    "pruefbericht_bemerkung": {
+     "type": "longtext",
+     "label": "Prüfbericht / Bemerkung"
+    },
+    "pruefer_in": {
+     "type": "person",
+     "label": "Prüfer*in"
+    }
+   }
+  }
+ },
+ "rows": {
+  "wartungsvertrag": [
+   {
+    "id": "wartungsvertrag-1",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 1",
+    "gebaeude_standort": "Außenstelle",
+    "wartungsfirma": "Musterwartung D",
+    "vertragsnummer": "WA-2026-001",
+    "jaehrliche_kosten": 580.0,
+    "naechste_wartung": "2027-01-24",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-2",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 2",
+    "gebaeude_standort": "Lager",
+    "wartungsfirma": "Musterwartung A",
+    "vertragsnummer": "WA-2026-002",
+    "jaehrliche_kosten": 13700.0,
+    "naechste_wartung": "2027-02-26",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-3",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 3",
+    "gebaeude_standort": "Büro",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-003",
+    "jaehrliche_kosten": 440.0,
+    "naechste_wartung": "2027-01-03",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-4",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 4",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung D",
+    "vertragsnummer": "WA-2026-004",
+    "jaehrliche_kosten": 1900.0,
+    "naechste_wartung": "2027-01-22",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-5",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 5",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung B",
+    "vertragsnummer": "WA-2026-005",
+    "jaehrliche_kosten": 3700.0,
+    "naechste_wartung": "2027-01-30",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-6",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 6",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-006",
+    "jaehrliche_kosten": 290.0,
+    "naechste_wartung": "2027-01-21",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-7",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 7",
+    "gebaeude_standort": "Außenstelle",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-007",
+    "jaehrliche_kosten": 3000.0,
+    "naechste_wartung": "2027-02-12",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-8",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 8",
+    "gebaeude_standort": "Lager",
+    "wartungsfirma": "Musterwartung A",
+    "vertragsnummer": "WA-2026-008",
+    "jaehrliche_kosten": 390.0,
+    "naechste_wartung": "2027-02-24",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-9",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 9",
+    "gebaeude_standort": "Büro",
+    "wartungsfirma": "Musterwartung B",
+    "vertragsnummer": "WA-2026-009",
+    "jaehrliche_kosten": 290.0,
+    "naechste_wartung": "2027-01-11",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-10",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 10",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-010",
+    "jaehrliche_kosten": 14000.0,
+    "naechste_wartung": "2027-01-01",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-11",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 11",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-011",
+    "jaehrliche_kosten": 250.0,
+    "naechste_wartung": "2027-02-01",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-12",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 12",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung A",
+    "vertragsnummer": "WA-2026-012",
+    "jaehrliche_kosten": 2600.0,
+    "naechste_wartung": "2027-01-12",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-13",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 13",
+    "gebaeude_standort": "Büro",
+    "wartungsfirma": "Musterwartung B",
+    "vertragsnummer": "WA-2026-013",
+    "jaehrliche_kosten": 25100.0,
+    "naechste_wartung": "2027-01-11",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-14",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 14",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-014",
+    "jaehrliche_kosten": 6300.0,
+    "naechste_wartung": "2027-01-19",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-15",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 15",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung D",
+    "vertragsnummer": "WA-2026-015",
+    "jaehrliche_kosten": 400.0,
+    "naechste_wartung": "2027-02-16",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-16",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 16",
+    "gebaeude_standort": "Lager",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-016",
+    "jaehrliche_kosten": 4000.0,
+    "naechste_wartung": "2026-12-29",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-17",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 17",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-017",
+    "jaehrliche_kosten": 620.0,
+    "naechste_wartung": "2027-01-11",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-18",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 18",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-018",
+    "jaehrliche_kosten": 10700.0,
+    "naechste_wartung": "2027-02-01",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-19",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 19",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung D",
+    "vertragsnummer": "WA-2026-019",
+    "jaehrliche_kosten": 6600.0,
+    "naechste_wartung": "2027-01-17",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-20",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 20",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-020",
+    "jaehrliche_kosten": 1500.0,
+    "naechste_wartung": "2027-02-01",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-21",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 21",
+    "gebaeude_standort": "Außenstelle",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-021",
+    "jaehrliche_kosten": 3100.0,
+    "naechste_wartung": "2027-01-28",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-22",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 22",
+    "gebaeude_standort": "Büro",
+    "wartungsfirma": "Musterwartung A",
+    "vertragsnummer": "WA-2026-022",
+    "jaehrliche_kosten": 670.0,
+    "naechste_wartung": "2027-02-19",
+    "status": "entwurf"
+   },
+   {
+    "id": "wartungsvertrag-23",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 23",
+    "gebaeude_standort": "Halle 1",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-023",
+    "jaehrliche_kosten": 8200.0,
+    "naechste_wartung": "2027-02-22",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-24",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 24",
+    "gebaeude_standort": "Lager",
+    "wartungsfirma": "Musterwartung C",
+    "vertragsnummer": "WA-2026-024",
+    "jaehrliche_kosten": 6700.0,
+    "naechste_wartung": "2026-12-31",
+    "status": "gekuendigt"
+   },
+   {
+    "id": "wartungsvertrag-25",
+    "bezeichnung_des_aufzugs": "Wartungsvertrag 25",
+    "gebaeude_standort": "Halle 2",
+    "wartungsfirma": "Musterwartung D",
+    "vertragsnummer": "WA-2026-025",
+    "jaehrliche_kosten": 6300.0,
+    "naechste_wartung": "2027-01-29",
+    "status": "aktiv"
+   }
+  ],
+  "prueftermin": [
+   {
+    "id": "prueftermin-1",
+    "wartungsvertrag": "wartungsvertrag-17",
+    "pruefart_z_b_tuev_wartung": "Wartung 1",
+    "geplantes_datum": "2027-02-14",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "Anna Keller"
+   },
+   {
+    "id": "prueftermin-2",
+    "wartungsvertrag": "wartungsvertrag-1",
+    "pruefart_z_b_tuev_wartung": "Aufbau 2",
+    "geplantes_datum": "2027-01-17",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-3",
+    "wartungsvertrag": "wartungsvertrag-17",
+    "pruefart_z_b_tuev_wartung": "Planung 3",
+    "geplantes_datum": "2027-01-29",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Rücksprache nötig.",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-4",
+    "wartungsvertrag": "wartungsvertrag-14",
+    "pruefart_z_b_tuev_wartung": "Lieferung 4",
+    "geplantes_datum": "2027-02-24",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "Wie besprochen.",
+    "pruefer_in": "Ben Hoffmann"
+   },
+   {
+    "id": "prueftermin-5",
+    "wartungsvertrag": "wartungsvertrag-11",
+    "pruefart_z_b_tuev_wartung": "Einrichtung 5",
+    "geplantes_datum": "2026-12-18",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "Anna Keller"
+   },
+   {
+    "id": "prueftermin-6",
+    "wartungsvertrag": "wartungsvertrag-2",
+    "pruefart_z_b_tuev_wartung": "Reparatur 6",
+    "geplantes_datum": "2027-01-31",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "Bitte prüfen.",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-7",
+    "wartungsvertrag": "wartungsvertrag-24",
+    "pruefart_z_b_tuev_wartung": "Inventur 7",
+    "geplantes_datum": "2027-01-26",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "Anna Keller"
+   },
+   {
+    "id": "prueftermin-8",
+    "wartungsvertrag": "wartungsvertrag-16",
+    "pruefart_z_b_tuev_wartung": "Beratung 8",
+    "geplantes_datum": "2027-01-29",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-9",
+    "wartungsvertrag": "wartungsvertrag-18",
+    "pruefart_z_b_tuev_wartung": "Inventur 9",
+    "geplantes_datum": "2027-02-10",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Bitte prüfen.",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-10",
+    "wartungsvertrag": "wartungsvertrag-3",
+    "pruefart_z_b_tuev_wartung": "Aufbau 10",
+    "geplantes_datum": "2027-01-04",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "Ben Hoffmann"
+   },
+   {
+    "id": "prueftermin-11",
+    "wartungsvertrag": "wartungsvertrag-23",
+    "pruefart_z_b_tuev_wartung": "Beratung 11",
+    "geplantes_datum": "2026-12-29",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "Ben Hoffmann"
+   },
+   {
+    "id": "prueftermin-12",
+    "wartungsvertrag": "wartungsvertrag-16",
+    "pruefart_z_b_tuev_wartung": "Planung 12",
+    "geplantes_datum": "2027-01-20",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "Ben Hoffmann"
+   },
+   {
+    "id": "prueftermin-13",
+    "wartungsvertrag": "wartungsvertrag-18",
+    "pruefart_z_b_tuev_wartung": "Schulung 13",
+    "geplantes_datum": "2027-01-30",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "David Schulz"
+   },
+   {
+    "id": "prueftermin-14",
+    "wartungsvertrag": "wartungsvertrag-19",
+    "pruefart_z_b_tuev_wartung": "Abholung 14",
+    "geplantes_datum": "2027-01-03",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "Erledigt bis Freitag.",
+    "pruefer_in": "Ben Hoffmann"
+   },
+   {
+    "id": "prueftermin-15",
+    "wartungsvertrag": "wartungsvertrag-23",
+    "pruefart_z_b_tuev_wartung": "Aufbau 15",
+    "geplantes_datum": "2027-02-09",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "David Schulz"
+   },
+   {
+    "id": "prueftermin-16",
+    "wartungsvertrag": "wartungsvertrag-23",
+    "pruefart_z_b_tuev_wartung": "Schulung 16",
+    "geplantes_datum": "2027-01-20",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "Clara Wagner"
+   },
+   {
+    "id": "prueftermin-17",
+    "wartungsvertrag": "wartungsvertrag-12",
+    "pruefart_z_b_tuev_wartung": "Prüfung 17",
+    "geplantes_datum": "2026-12-20",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "Erledigt bis Freitag.",
+    "pruefer_in": "Clara Wagner"
+   },
+   {
+    "id": "prueftermin-18",
+    "wartungsvertrag": "wartungsvertrag-4",
+    "pruefart_z_b_tuev_wartung": "Einrichtung 18",
+    "geplantes_datum": "2027-02-16",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Wie besprochen.",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-19",
+    "wartungsvertrag": "wartungsvertrag-23",
+    "pruefart_z_b_tuev_wartung": "Aufbau 19",
+    "geplantes_datum": "2027-01-05",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "Bitte prüfen.",
+    "pruefer_in": "Clara Wagner"
+   },
+   {
+    "id": "prueftermin-20",
+    "wartungsvertrag": "wartungsvertrag-17",
+    "pruefart_z_b_tuev_wartung": "Wartung 20",
+    "geplantes_datum": "2027-02-20",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "Anna Keller"
+   },
+   {
+    "id": "prueftermin-21",
+    "wartungsvertrag": "wartungsvertrag-22",
+    "pruefart_z_b_tuev_wartung": "Schulung 21",
+    "geplantes_datum": "2027-01-31",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "Kommt später.",
+    "pruefer_in": "David Schulz"
+   },
+   {
+    "id": "prueftermin-22",
+    "wartungsvertrag": "wartungsvertrag-13",
+    "pruefart_z_b_tuev_wartung": "Planung 22",
+    "geplantes_datum": "2027-02-08",
+    "status": "erledigt",
+    "pruefbericht_bemerkung": "Rücksprache nötig.",
+    "pruefer_in": "Anna Keller"
+   },
+   {
+    "id": "prueftermin-23",
+    "wartungsvertrag": "wartungsvertrag-23",
+    "pruefart_z_b_tuev_wartung": "Abnahme 23",
+    "geplantes_datum": "2027-01-28",
+    "status": "ausgefallen",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "me"
+   },
+   {
+    "id": "prueftermin-24",
+    "wartungsvertrag": "wartungsvertrag-3",
+    "pruefart_z_b_tuev_wartung": "Abholung 24",
+    "geplantes_datum": "2027-02-25",
+    "status": "geplant",
+    "pruefbericht_bemerkung": "",
+    "pruefer_in": "Anna Keller"
+   }
+  ]
+ },
+ "pages": {
+  "Uebersicht": "import { PageGrid, PagePart, useList, useAggregate, Place, BigNumber, BarChart, CreateBanner } from \"@inferdopt/ui\";\n\nexport default function Uebersicht() {\n  // Gesamtzahl aktive Verträge (gespeicherter Wert ist kleingeschrieben: \"aktiv\")\n  const { data: vertraege } = useList(\"wartungsvertrag\", { where: { status: \"aktiv\" }, limit: 200 });\n  const aktiveAnzahl = vertraege?.items?.length ?? 0;\n  const jahresKosten = (vertraege?.items ?? []).reduce((sum, row) => sum + Number(row.jaehrliche_kosten ?? 0), 0);\n\n  // Anstehende Prüftermine (gespeicherter Wert ist \"geplant\")\n  const { data: termine } = useList(\"prueftermin\", { where: { status: \"geplant\" }, sort: \"geplantes_datum\", limit: 200 });\n  const offeneTermineCount = termine?.items?.length ?? 0;\n\n  // Aggregate für Chart: Kosten je Wartungsfirma\n  const aggregateKosten = useAggregate(\"wartungsvertrag\", {\n    metrics: [{ op: \"sum\", field: \"jaehrliche_kosten\" }],\n    group_by: \"wartungsfirma\"\n  });\n\n  return (\n    <PageGrid>\n      <PagePart id=\"zahl-ver\" label=\"Aktive Verträge\" span={4}>\n        <BigNumber title=\"Aktive Verträge\" value={aktiveAnzahl} />\n      </PagePart>\n      <PagePart id=\"zahl-kos\" label=\"Jährliche Gesamtkosten\" span={4}>\n        <BigNumber title=\"Jährliche Gesamtkosten\" value={jahresKosten} format=\"money\" />\n      </PagePart>\n      <PagePart id=\"zahl-ter\" label=\"Anstehende Termine\" span={4}>\n        <BigNumber title=\"Anstehende Termine\" value={offeneTermineCount} />\n      </PagePart>\n\n      <PagePart id=\"chart-kosten\" label=\"Kosten nach Wartungsfirma\" span={6}>\n        <BarChart\n          title=\"Kosten je Wartungsfirma\"\n          rows={aggregateKosten?.data ?? []}\n          x=\"wartungsfirma\"\n          y=\"sum_jaehrliche_kosten\"\n          format=\"money\"\n        />\n      </PagePart>\n\n      <PagePart id=\"anstehend\" label=\"Nächste geplante Prüfungen\" span={6}>\n        <Place id=\"tabelle-termine\" component=\"table\" data={{ source: \"prueftermin\", fields: [\"wartungsvertrag\", \"pruefart_z_b_tuev_wartung\", \"geplantes_datum\", \"status\", \"pruefer_in\"], sort: \"geplantes_datum\", filter: { status: \"geplant\" } }} />\n      </PagePart>\n\n      <PagePart id=\"liste-ver\" label=\"Alle Wartungsverträge\" span={12} fill>\n        <div className=\"flex flex-col gap-4\">\n          <CreateBanner entity=\"wartungsvertrag\" title=\"Neuer Wartungsvertrag\" label=\"Neuen Wartungsvertrag anlegen\" />\n          <Place id=\"tabelle-vertraege\" component=\"table\" data={{ source: \"wartungsvertrag\", fields: [\"bezeichnung_des_aufzugs\", \"gebaeude_standort\", \"wartungsfirma\", \"vertragsnummer\", \"jaehrliche_kosten\", \"status\"], sort: \"bezeichnung_des_aufzugs\" }} />\n        </div>\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Datenimport": "import { PageGrid, PagePart, Place, CreateBanner } from \"@inferdopt/ui\";\n\nexport default function Datenimport() {\n  return (\n    <PageGrid>\n      <PagePart id=\"datenimport-bereich\" label=\"Verträge hochladen\" span={12} fill>\n        <div className=\"flex flex-col gap-4 p-4\">\n          <p className=\"text-gray-600\">\n            Lade hier eine Excel- oder CSV-Datei mit deinen Wartungsverträgen hoch. \n            Verwende mindestens Spalten für: Bezeichnung des Aufzugs, Gebäude / Standort, Wartungsfirma, Vertragsnummer, Jährliche Kosten.\n          </p>\n          <Place id=\"import-vertraege\" component=\"import\" data={{ source: \"wartungsvertrag\", key: \"vertragsnummer\" }} />\n        </div>\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

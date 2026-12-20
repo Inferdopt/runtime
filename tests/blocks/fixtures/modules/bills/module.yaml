@@ -1,0 +1,37 @@
+module: bills
+title: Rechnungen
+description: Rechnungen, die von selbst aus angenommenen Aufträgen entstehen.
+version: 1.0.0
+uses:
+  orders:
+    entities: {order: [subject], order_line: [order, description, quantity]}
+    events: [order.accepted]
+
+entities:
+  bill:
+    label: {one: Rechnung, many: Rechnungen}
+    title: "{subject}"
+    fields:
+      subject: {type: text, label: Betreff, required: true}
+      order:   {type: ref, to: orders.order, label: Auftrag, unique: true}
+  bill_line:
+    label: {one: Position, many: Positionen}
+    parent: bill
+    title: "{description}"
+    fields:
+      description: {type: text, label: Beschreibung, required: true}
+      quantity:    {type: decimal, label: Menge}
+
+events:
+  listens:
+    - event: orders.order.accepted
+      create:
+        entity: bill
+        once: order
+        values: {subject: subject, order: id}
+        lines: [{of: orders.order_line, into: bill_line, values: {description: description, quantity: quantity}}]
+      mail: {to: [me], subject: "Rechnung zu {subject}", text: "Die Rechnung zu {subject} ist angelegt."}
+
+rights:
+  positions:
+    Büro: {bill: {read: all, write: all}}

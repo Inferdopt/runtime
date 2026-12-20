@@ -1,0 +1,131 @@
+module: offers
+title: Angebote
+description: Angebote an Kunden schreiben, senden und nachverfolgen.
+version: 1.0.0
+origin: {catalog: offers, version: 1.0.0}
+provides: [offers.v1]
+requires: [customers.v1]
+promises:
+  entities:
+    offer: [number, customer, status, total, valid_until]
+    offer_line: [offer, description, amount]
+  events: [offer.created, offer.sent, offer.accepted]
+uses:
+  customers:
+    entities: {customer: [email]}
+    events: [customer.updated]
+
+entities:
+  offer:
+    label: {one: Angebot, many: Angebote}
+    description: Ein Angebot an einen Kunden mit Positionen und Summe.
+    title: "{number}"
+    mentionable: false
+    locked_when: "status != 'draft'"
+    marks:
+      - {when: "margin < 10", label: Marge knapp, tone: red}
+      - {when: "valid_until < today", label: Abgelaufen, tone: orange}
+    fields:
+      number:      {type: text, label: Nummer, required: true, unique: true, auto: "AN-{year}-{seq:4}"}
+      customer:    {type: ref, to: customers.customer, label: Kunde, required: true}
+      status:      {type: choice, label: Status, default: draft,
+                    options: [{value: draft, label: Entwurf}, {value: sent, label: Gesendet},
+                              {value: accepted, label: Angenommen}, {value: declined, label: Abgelehnt}]}
+      valid_until: {type: date, label: Gültig bis}
+      sent_at:     {type: datetime, label: Gesendet am, readonly: true}
+      total:       {type: money, label: Summe, rollup: {entity: offer_line, field: amount, op: sum}}
+      margin:      {type: percent, label: Marge, sensitivity: financial}
+      notes:       {type: longtext, label: Notizen}
+  offer_line:
+    label: {one: Position, many: Positionen}
+    parent: offer
+    title: "{description}"
+    fields:
+      description: {type: text, label: Beschreibung, required: true}
+      quantity:    {type: decimal, label: Menge, default: 1}
+      unit_price:  {type: money, label: Einzelpreis}
+      amount:      {type: money, label: Betrag, formula: "quantity * unit_price"}
+
+actions:
+  send_offer:
+    label: Angebot senden
+    entity: offer
+    when: "status == 'draft'"
+    params:
+      message: {type: longtext, label: Nachricht}
+    confirm: Das Angebot wird per E-Mail an den Kunden gesendet.
+    set: {status: sent, sent_at: now}
+    handler: actions.send_offer
+    emits: offer.sent
+  expire_offers:
+    label: Abgelaufene Angebote schließen
+    handler: actions.expire_offers
+
+schedules:
+  - {action: expire_offers, every: day, at: "06:00"}
+
+settings:
+  validity_days: {type: int, label: Gültigkeit in Tagen, default: 30}
+
+events:
+  emits: [offer.sent, offer.accepted]
+  listens:
+    - {event: customers.customer.updated, handler: handlers.on_customer_updated}
+
+screens:
+  offers:
+    kind: list
+    entity: offer
+    title: Angebote
+    columns: [number, customer, status, total, valid_until]
+    search: [number]
+    filters: [status, customer]
+    sort: -created_at
+  my_offers:
+    kind: list
+    entity: offer
+    title: Meine offenen Angebote
+    columns: [number, customer, total, valid_until]
+    where: {owner: me, status: {in: [draft, sent]}}
+  offer:
+    kind: record
+    entity: offer
+    sections:
+      - {title: Angebot, fields: [number, customer, status, valid_until, total]}
+      - {title: Positionen, children: offer_line, columns: [description, quantity, unit_price, amount]}
+      - {title: Notizen, fields: [notes]}
+  pipeline:
+    kind: board
+    entity: offer
+    title: Pipeline
+    group_by: status
+    card: {title: number, subtitle: customer, value: total}
+  overview:
+    kind: dashboard
+    title: Übersicht
+    tiles:
+      - {label: Offene Angebote, entity: offer, metric: count, where: {status: sent}}
+      - {label: Offene Summe, entity: offer, metric: sum, field: total, where: {status: sent}}
+      - {label: Diesen Monat gesendet, entity: offer, metric: count, where: {sent_at: {gte: month_start}}}
+    lists:
+      - {title: Zuletzt angenommen, entity: offer, where: {status: accepted}, sort: -updated_at, limit: 5,
+         columns: [number, customer, total]}
+
+navigation:
+  group: Vertrieb
+  items:
+    - {screen: overview, label: Übersicht}
+    - {screen: offers, label: Angebote}
+    - {screen: pipeline, label: Pipeline}
+
+rights:
+  default: {read: own, write: own}
+  positions:
+    Vertrieb:    {offer: {read: team, write: own}}
+    Buchhaltung: {offer: {read: all, write: none}}
+
+connectors:
+  lexware: {operations: [quotations.read], access: read, purpose: Angebote mit Lexware abgleichen}
+
+mail:
+  outside: {purpose: Kunden per E-Mail Bescheid geben}

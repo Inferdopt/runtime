@@ -1,0 +1,766 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "aufzug": {
+   "label": {
+    "one": "Aufzug",
+    "many": "Aufzüge"
+   },
+   "title": "{bezeichnung}",
+   "fields": {
+    "bezeichnung": {
+     "type": "text",
+     "label": "Bezeichnung",
+     "required": true
+    },
+    "standort": {
+     "type": "text",
+     "label": "Standort",
+     "required": true
+    },
+    "hersteller": {
+     "type": "text",
+     "label": "Hersteller"
+    },
+    "baujahr": {
+     "type": "decimal",
+     "label": "Baujahr"
+    }
+   }
+  },
+  "wartungsvertrag": {
+   "label": {
+    "one": "Wartungsvertrag",
+    "many": "Wartungsverträge"
+   },
+   "title": "{wartungspartner}",
+   "fields": {
+    "aufzug": {
+     "type": "ref",
+     "label": "Aufzug",
+     "required": true,
+     "to": "aufzug"
+    },
+    "wartungspartner": {
+     "type": "text",
+     "label": "Wartungspartner",
+     "required": true
+    },
+    "kosten": {
+     "type": "money",
+     "label": "Kosten"
+    },
+    "intervall": {
+     "type": "choice",
+     "label": "Intervall",
+     "options": [
+      {
+       "value": "monatlich",
+       "label": "Monatlich"
+      },
+      {
+       "value": "vierteljaehrlich",
+       "label": "Vierteljährlich"
+      },
+      {
+       "value": "halbjaehrlich",
+       "label": "Halbjährlich"
+      },
+      {
+       "value": "jaehrlich",
+       "label": "Jährlich"
+      }
+     ]
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "value": "aktiv",
+       "label": "Aktiv"
+      },
+      {
+       "value": "inaktiv",
+       "label": "Inaktiv"
+      }
+     ]
+    }
+   }
+  },
+  "prueftermin": {
+   "label": {
+    "one": "Prüftermin",
+    "many": "Prüftermine"
+   },
+   "title": "{pruefgesellschaft}",
+   "fields": {
+    "aufzug": {
+     "type": "ref",
+     "label": "Aufzug",
+     "required": true,
+     "to": "aufzug"
+    },
+    "pruefungstyp": {
+     "type": "choice",
+     "label": "Prüfungstyp",
+     "required": true,
+     "options": [
+      {
+       "value": "hauptpruefung",
+       "label": "Hauptprüfung"
+      },
+      {
+       "value": "zwischenpruefung",
+       "label": "Zwischenprüfung"
+      }
+     ]
+    },
+    "pruefungsdatum": {
+     "type": "date",
+     "label": "Prüfungsdatum",
+     "required": true
+    },
+    "pruefgesellschaft": {
+     "type": "text",
+     "label": "Prüfgesellschaft"
+    },
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "value": "ausstehend",
+       "label": "Ausstehend"
+      },
+      {
+       "value": "erledigt",
+       "label": "Erledigt"
+      }
+     ]
+    },
+    "maengel": {
+     "type": "choice",
+     "label": "Mängel",
+     "options": [
+      {
+       "value": "keine",
+       "label": "Keine"
+      },
+      {
+       "value": "geringe_maengel",
+       "label": "Geringe Mängel"
+      },
+      {
+       "value": "erhebliche_maengel",
+       "label": "Erhebliche Mängel"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "rows": {
+  "aufzug": [
+   {
+    "id": "aufzug-1",
+    "bezeichnung": "Aufzug Hauptstraße 2",
+    "standort": "Hauptstraße 2",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1992.0
+   },
+   {
+    "id": "aufzug-2",
+    "bezeichnung": "Aufzug Bahnhofstraße 4",
+    "standort": "Bahnhofstraße 4",
+    "hersteller": "Musterhersteller C",
+    "baujahr": 2023.0
+   },
+   {
+    "id": "aufzug-3",
+    "bezeichnung": "Aufzug Gartenstraße 4",
+    "standort": "Gartenstraße 4",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1988.0
+   },
+   {
+    "id": "aufzug-4",
+    "bezeichnung": "Aufzug Lindenweg 3",
+    "standort": "Lindenweg 3",
+    "hersteller": "Musterhersteller B",
+    "baujahr": 2008.0
+   },
+   {
+    "id": "aufzug-5",
+    "bezeichnung": "Aufzug Schulstraße 4",
+    "standort": "Schulstraße 4",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1997.0
+   },
+   {
+    "id": "aufzug-6",
+    "bezeichnung": "Aufzug Hauptstraße 8",
+    "standort": "Hauptstraße 8",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1989.0
+   },
+   {
+    "id": "aufzug-7",
+    "bezeichnung": "Aufzug Bahnhofstraße 5",
+    "standort": "Bahnhofstraße 5",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1996.0
+   },
+   {
+    "id": "aufzug-8",
+    "bezeichnung": "Aufzug Gartenstraße 8",
+    "standort": "Gartenstraße 8",
+    "hersteller": "Musterhersteller B",
+    "baujahr": 1997.0
+   },
+   {
+    "id": "aufzug-9",
+    "bezeichnung": "Aufzug Lindenweg 6",
+    "standort": "Lindenweg 6",
+    "hersteller": "Musterhersteller B",
+    "baujahr": 2017.0
+   },
+   {
+    "id": "aufzug-10",
+    "bezeichnung": "Aufzug Schulstraße 6",
+    "standort": "Schulstraße 6",
+    "hersteller": "Musterhersteller D",
+    "baujahr": 2022.0
+   },
+   {
+    "id": "aufzug-11",
+    "bezeichnung": "Aufzug Hauptstraße 12",
+    "standort": "Hauptstraße 12",
+    "hersteller": "Musterhersteller C",
+    "baujahr": 2006.0
+   },
+   {
+    "id": "aufzug-12",
+    "bezeichnung": "Aufzug Bahnhofstraße 9",
+    "standort": "Bahnhofstraße 9",
+    "hersteller": "Musterhersteller D",
+    "baujahr": 2007.0
+   },
+   {
+    "id": "aufzug-13",
+    "bezeichnung": "Aufzug Gartenstraße 11",
+    "standort": "Gartenstraße 11",
+    "hersteller": "Musterhersteller D",
+    "baujahr": 2012.0
+   },
+   {
+    "id": "aufzug-14",
+    "bezeichnung": "Aufzug Lindenweg 12",
+    "standort": "Lindenweg 12",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 2007.0
+   },
+   {
+    "id": "aufzug-15",
+    "bezeichnung": "Aufzug Schulstraße 12",
+    "standort": "Schulstraße 12",
+    "hersteller": "Musterhersteller B",
+    "baujahr": 1993.0
+   },
+   {
+    "id": "aufzug-16",
+    "bezeichnung": "Aufzug Hauptstraße 16",
+    "standort": "Hauptstraße 16",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 2004.0
+   },
+   {
+    "id": "aufzug-17",
+    "bezeichnung": "Aufzug Bahnhofstraße 15",
+    "standort": "Bahnhofstraße 15",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 2017.0
+   },
+   {
+    "id": "aufzug-18",
+    "bezeichnung": "Aufzug Gartenstraße 14",
+    "standort": "Gartenstraße 14",
+    "hersteller": "Musterhersteller D",
+    "baujahr": 1989.0
+   },
+   {
+    "id": "aufzug-19",
+    "bezeichnung": "Aufzug Lindenweg 14",
+    "standort": "Lindenweg 14",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1988.0
+   },
+   {
+    "id": "aufzug-20",
+    "bezeichnung": "Aufzug Schulstraße 16",
+    "standort": "Schulstraße 16",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 2012.0
+   },
+   {
+    "id": "aufzug-21",
+    "bezeichnung": "Aufzug Hauptstraße 19",
+    "standort": "Hauptstraße 19",
+    "hersteller": "Musterhersteller D",
+    "baujahr": 2018.0
+   },
+   {
+    "id": "aufzug-22",
+    "bezeichnung": "Aufzug Bahnhofstraße 19",
+    "standort": "Bahnhofstraße 19",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 1994.0
+   },
+   {
+    "id": "aufzug-23",
+    "bezeichnung": "Aufzug Gartenstraße 18",
+    "standort": "Gartenstraße 18",
+    "hersteller": "Musterhersteller B",
+    "baujahr": 2024.0
+   },
+   {
+    "id": "aufzug-24",
+    "bezeichnung": "Aufzug Lindenweg 17",
+    "standort": "Lindenweg 17",
+    "hersteller": "Musterhersteller C",
+    "baujahr": 2002.0
+   },
+   {
+    "id": "aufzug-25",
+    "bezeichnung": "Aufzug Schulstraße 18",
+    "standort": "Schulstraße 18",
+    "hersteller": "Musterhersteller A",
+    "baujahr": 2000.0
+   }
+  ],
+  "wartungsvertrag": [
+   {
+    "id": "wartungsvertrag-1",
+    "aufzug": "aufzug-9",
+    "wartungspartner": "Musterpartner D",
+    "kosten": 7300.0,
+    "intervall": "halbjaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-2",
+    "aufzug": "aufzug-6",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 640.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-3",
+    "aufzug": "aufzug-25",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 940.0,
+    "intervall": "jaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-4",
+    "aufzug": "aufzug-16",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 420.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-5",
+    "aufzug": "aufzug-5",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 5000.0,
+    "intervall": "vierteljaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-6",
+    "aufzug": "aufzug-10",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 3200.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-7",
+    "aufzug": "aufzug-6",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 1900.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-8",
+    "aufzug": "aufzug-17",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 420.0,
+    "intervall": "halbjaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-9",
+    "aufzug": "aufzug-1",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 310.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-10",
+    "aufzug": "aufzug-15",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 9200.0,
+    "intervall": "monatlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-11",
+    "aufzug": "aufzug-6",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 270.0,
+    "intervall": "monatlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-12",
+    "aufzug": "aufzug-22",
+    "wartungspartner": "Musterpartner D",
+    "kosten": 4000.0,
+    "intervall": "vierteljaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-13",
+    "aufzug": "aufzug-18",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 6400.0,
+    "intervall": "vierteljaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-14",
+    "aufzug": "aufzug-15",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 12500.0,
+    "intervall": "halbjaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-15",
+    "aufzug": "aufzug-8",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 320.0,
+    "intervall": "halbjaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-16",
+    "aufzug": "aufzug-2",
+    "wartungspartner": "Musterpartner D",
+    "kosten": 8100.0,
+    "intervall": "vierteljaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-17",
+    "aufzug": "aufzug-22",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 19000.0,
+    "intervall": "monatlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-18",
+    "aufzug": "aufzug-7",
+    "wartungspartner": "Musterpartner D",
+    "kosten": 200.0,
+    "intervall": "monatlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-19",
+    "aufzug": "aufzug-24",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 20800.0,
+    "intervall": "vierteljaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-20",
+    "aufzug": "aufzug-24",
+    "wartungspartner": "Musterpartner B",
+    "kosten": 16100.0,
+    "intervall": "monatlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-21",
+    "aufzug": "aufzug-5",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 1500.0,
+    "intervall": "halbjaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-22",
+    "aufzug": "aufzug-24",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 550.0,
+    "intervall": "jaehrlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-23",
+    "aufzug": "aufzug-21",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 18500.0,
+    "intervall": "monatlich",
+    "status": "aktiv"
+   },
+   {
+    "id": "wartungsvertrag-24",
+    "aufzug": "aufzug-25",
+    "wartungspartner": "Musterpartner C",
+    "kosten": 4700.0,
+    "intervall": "vierteljaehrlich",
+    "status": "inaktiv"
+   },
+   {
+    "id": "wartungsvertrag-25",
+    "aufzug": "aufzug-11",
+    "wartungspartner": "Musterpartner A",
+    "kosten": 810.0,
+    "intervall": "halbjaehrlich",
+    "status": "inaktiv"
+   }
+  ],
+  "prueftermin": [
+   {
+    "id": "prueftermin-1",
+    "aufzug": "aufzug-23",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-20",
+    "pruefgesellschaft": "Planung 1",
+    "status": "erledigt",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-2",
+    "aufzug": "aufzug-5",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-12-08",
+    "pruefgesellschaft": "Schulung 2",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-3",
+    "aufzug": "aufzug-13",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-11-05",
+    "pruefgesellschaft": "Wartung 3",
+    "status": "ausstehend",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-4",
+    "aufzug": "aufzug-19",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-12-22",
+    "pruefgesellschaft": "Schulung 4",
+    "status": "ausstehend",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-5",
+    "aufzug": "aufzug-6",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-08-27",
+    "pruefgesellschaft": "Planung 5",
+    "status": "erledigt",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-6",
+    "aufzug": "aufzug-15",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-11-15",
+    "pruefgesellschaft": "Wartung 6",
+    "status": "erledigt",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-7",
+    "aufzug": "aufzug-10",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-10-20",
+    "pruefgesellschaft": "Abnahme 7",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-8",
+    "aufzug": "aufzug-6",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-10-04",
+    "pruefgesellschaft": "Schulung 8",
+    "status": "erledigt",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-9",
+    "aufzug": "aufzug-17",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-09-18",
+    "pruefgesellschaft": "Aufbau 9",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-10",
+    "aufzug": "aufzug-12",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-10-24",
+    "pruefgesellschaft": "Schulung 10",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-11",
+    "aufzug": "aufzug-19",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-03",
+    "pruefgesellschaft": "Abnahme 11",
+    "status": "erledigt",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-12",
+    "aufzug": "aufzug-3",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-09-29",
+    "pruefgesellschaft": "Einrichtung 12",
+    "status": "ausstehend",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-13",
+    "aufzug": "aufzug-13",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-11",
+    "pruefgesellschaft": "Abholung 13",
+    "status": "erledigt",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-14",
+    "aufzug": "aufzug-15",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-11-26",
+    "pruefgesellschaft": "Wartung 14",
+    "status": "erledigt",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-15",
+    "aufzug": "aufzug-22",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-08-16",
+    "pruefgesellschaft": "Reparatur 15",
+    "status": "erledigt",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-16",
+    "aufzug": "aufzug-20",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-20",
+    "pruefgesellschaft": "Planung 16",
+    "status": "ausstehend",
+    "maengel": "geringe_maengel"
+   },
+   {
+    "id": "prueftermin-17",
+    "aufzug": "aufzug-23",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-11-16",
+    "pruefgesellschaft": "Beratung 17",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-18",
+    "aufzug": "aufzug-10",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-10-22",
+    "pruefgesellschaft": "Einrichtung 18",
+    "status": "ausstehend",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-19",
+    "aufzug": "aufzug-23",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-08-17",
+    "pruefgesellschaft": "Beratung 19",
+    "status": "erledigt",
+    "maengel": "keine"
+   },
+   {
+    "id": "prueftermin-20",
+    "aufzug": "aufzug-6",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-11-05",
+    "pruefgesellschaft": "Einrichtung 20",
+    "status": "ausstehend",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-21",
+    "aufzug": "aufzug-10",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-09-16",
+    "pruefgesellschaft": "Wartung 21",
+    "status": "ausstehend",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-22",
+    "aufzug": "aufzug-22",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-26",
+    "pruefgesellschaft": "Abholung 22",
+    "status": "ausstehend",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-23",
+    "aufzug": "aufzug-15",
+    "pruefungstyp": "zwischenpruefung",
+    "pruefungsdatum": "2026-10-12",
+    "pruefgesellschaft": "Aufbau 23",
+    "status": "erledigt",
+    "maengel": "erhebliche_maengel"
+   },
+   {
+    "id": "prueftermin-24",
+    "aufzug": "aufzug-16",
+    "pruefungstyp": "hauptpruefung",
+    "pruefungsdatum": "2026-11-27",
+    "pruefgesellschaft": "Abnahme 24",
+    "status": "ausstehend",
+    "maengel": "geringe_maengel"
+   }
+  ]
+ },
+ "pages": {
+  "Uebersicht": "import React from \"react\";\nimport { PageGrid, PagePart, Place, WorkList, BigNumber, BarChart, useAggregate } from \"@inferdopt/ui\";\n\nexport default function Uebersicht() {\n  const statsInspections = useAggregate(\"prueftermin\", {\n    metrics: [{ op: \"count\", field: \"id\" }],\n    where: { status: \"ausstehend\" }\n  });\n\n  const statsContracts = useAggregate(\"wartungsvertrag\", {\n    metrics: [{ op: \"count\", field: \"id\" }, { op: \"sum\", field: \"kosten\" }],\n    where: { status: \"aktiv\" }\n  });\n\n  const inspectionsByMonth = useAggregate(\"prueftermin\", {\n    metrics: [{ op: \"count\", field: \"id\" }],\n    group_by: \"pruefungsdatum\",\n    period: \"month\"\n  });\n\n  const pendingCount = Number(statsInspections?.data?.[0]?.count_id ?? 0);\n  const activeContractsCount = Number(statsContracts?.data?.[0]?.count_id ?? 0);\n  const totalCosts = Number(statsContracts?.data?.[0]?.sum_kosten ?? 0);\n\n  return (\n    <PageGrid>\n      <PagePart id=\"stat-pruef\" label=\"Ausstehende Prüfungen\" span={4}>\n        <BigNumber\n          title=\"Ausstehende Prüftermine\"\n          value={pendingCount}\n          info=\"Prüfungen, die noch durchgeführt werden müssen\"\n        />\n      </PagePart>\n\n      <PagePart id=\"stat-vertraege\" label=\"Aktive Wartungsverträge\" span={4}>\n        <BigNumber\n          title=\"Aktive Verträge\"\n          value={activeContractsCount}\n          info=\"Anzahl der aktuell laufenden Wartungsverträge\"\n        />\n      </PagePart>\n\n      <PagePart id=\"stat-kosten\" label=\"Wartungskosten gesamt\" span={4}>\n        <BigNumber\n          title=\"Jährliche Kosten\"\n          value={totalCosts}\n          format=\"money\"\n          info=\"Summe der Gebühren aller aktiven Verträge\"\n        />\n      </PagePart>\n\n      <PagePart id=\"timeline\" label=\"Prüftermine nach Monaten\" span={6}>\n        <BarChart\n          title=\"Prüftermine je Monat\"\n          rows={inspectionsByMonth?.data ?? []}\n          x=\"group\"\n          y=\"count_id\"\n        />\n      </PagePart>\n\n      <PagePart id=\"anstehend\" label=\"Fällige Prüfungen\" span={6}>\n        <WorkList\n          id=\"ausstehende-pruefungen\"\n          entity=\"prueftermin\"\n          title=\"Fällige Termine\"\n          where={{ status: \"ausstehend\" }}\n          sort=\"pruefungsdatum\"\n          columns={[\"aufzug\", \"pruefungstyp\", \"pruefungsdatum\"]}\n          empty=\"Keine anstehenden Prüftermine\"\n        />\n      </PagePart>\n\n      <PagePart id=\"aufzuege\" label=\"Unsere Aufzüge\" span={12} fill>\n        <Place\n          id=\"tabelle-aufzuege\"\n          component=\"table\"\n          data={{\n            source: \"aufzug\",\n            fields: [\"bezeichnung\", \"standort\", \"hersteller\", \"baujahr\"]\n          }}\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Vertraege": "import React from \"react\";\nimport { PageGrid, PagePart, Place, CreateBanner } from \"@inferdopt/ui\";\n\nexport default function Vertraege() {\n  return (\n    <PageGrid>\n      <PagePart id=\"banner\" label=\"Aktionen\" span={12}>\n        <CreateBanner\n          title=\"Neuen Wartungsvertrag erfassen\"\n          entity=\"wartungsvertrag\"\n        />\n      </PagePart>\n\n      <PagePart id=\"vertrag-import\" label=\"Verträge hochladen\" span={4}>\n        <div className=\"p-4 bg-white rounded-lg shadow-sm border h-full\">\n          <h3 className=\"font-semibold text-gray-700 mb-2\">CSV / Excel Import</h3>\n          <p className=\"text-sm text-gray-500 mb-4\">\n            Lade eine Excel- oder CSV-Datei hoch, um Wartungsverträge gesammelt zu importieren.\n          </p>\n          <Place\n            id=\"import-wartungsvertraege\"\n            component=\"import\"\n            data={{\n              source: \"wartungsvertrag\",\n              key: \"id\"\n            }}\n          />\n        </div>\n      </PagePart>\n\n      <PagePart id=\"vertraege-liste\" label=\"Wartungsverträge Übersicht\" span={8}>\n        <Place\n          id=\"tabelle-vertraege\"\n          component=\"table\"\n          data={{\n            source: \"wartungsvertrag\",\n            fields: [\"aufzug\", \"wartungspartner\", \"kosten\", \"intervall\", \"status\"]\n          }}\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

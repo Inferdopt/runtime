@@ -1,0 +1,121 @@
+module: customers
+title: Kunden
+description: Kunden und ihre Ansprechpartner pflegen.
+version: 1.0.0
+
+entities:
+  customer:
+    label:
+      one: Kunde
+      many: Kunden
+    description: Eine Firma, mit der wir Geschäfte machen.
+    title: "{name}"
+    mentionable: true
+    fields:
+      name:
+        type: text
+        label: Name
+        required: true
+      industry:
+        type: text
+        label: Branche
+      email:
+        type: email
+        label: E-Mail
+        sensitivity: personal
+      phone:
+        type: phone
+        label: Telefon
+        sensitivity: personal
+      street:
+        type: text
+        label: Straße
+      zip:
+        type: text
+        label: PLZ
+      city:
+        type: text
+        label: Ort
+      cared_by:
+        type: person
+        label: Betreut von
+        default: me
+      contact_count:
+        type: int
+        label: Ansprechpartner
+        rollup:
+          entity: contact
+          op: count
+  contact:
+    label:
+      one: Ansprechpartner
+      many: Ansprechpartner
+    description: Eine Person beim Kunden.
+    parent: customer
+    title: "{name}"
+    fields:
+      name:
+        type: text
+        label: Name
+        required: true
+      role:
+        type: text
+        label: Aufgabe
+      email:
+        type: email
+        label: E-Mail
+        sensitivity: personal
+      phone:
+        type: phone
+        label: Telefon
+        sensitivity: personal
+
+actions:
+  create_customer:
+    label: Kunde anlegen
+    params:
+      name:
+        type: text
+        label: Name
+        required: true
+      email:
+        type: email
+        label: E-Mail
+    handler: actions.create_customer
+
+screens:
+  customers:
+    kind: list
+    entity: customer
+    title: Kunden
+    columns: [name, industry, city, cared_by, contact_count]
+    search: [name, city, industry]
+    filters: [city, industry]
+    sort: name
+  customer:
+    kind: record
+    entity: customer
+    sections:
+      - title: Kunde
+        fields: [name, industry, email, phone, cared_by]
+      - title: Anschrift
+        fields: [street, zip, city]
+      - title: Ansprechpartner
+        children: contact
+        columns: [name, role, email, phone]
+
+navigation:
+  group: Vertrieb
+  items:
+    - screen: customers
+      label: Kunden
+
+rights:
+  default:
+    read: all
+    write: own
+  positions:
+    Vertrieb:
+      customer:
+        read: all
+        write: all

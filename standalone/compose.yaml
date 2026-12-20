@@ -1,0 +1,62 @@
+# The runtime on its own with the example organization: `make standalone`, Docker and nothing else
+# (ARCHITECTURE.md, "On its own"). The layout is the one self-host ships; the image is built from this checkout.
+name: inferdopt-standalone
+
+services:
+  runtime:
+    build:
+      context: ..
+      dockerfile: standalone/Dockerfile
+    environment:
+      RUNTIME_ADMIN_DSN: postgresql://inferdopt:${POSTGRES_PASSWORD:-local-only}@postgres:5432/inferdopt
+      RUNTIME_SPEC: /example/spec.yaml
+      RUNTIME_PACKAGE: /example/package
+      RUNTIME_EXAMPLE_ROWS: /example/rows.yaml
+      RUNTIME_FILES: /data/files
+      RUNTIME_PORT: "8443"
+      # No sign-in: everyone who reaches the address acts as this person of the spec. A container
+      # listens on its own address, not on this machine's loopback, so the protection is said
+      # here and made below: the port is published on 127.0.0.1 only.
+      RUNTIME_SIGN_IN: none
+      RUNTIME_ACTS_AS: anna@musterfirma.example
+      RUNTIME_HOST: 0.0.0.0
+      RUNTIME_I_PROTECT_THIS_ADDRESS_MYSELF: "yes"
+      # AI steps say they are off until you name a model access of your own here.
+      MODEL_GATEWAY_URL: ${MODEL_GATEWAY_URL:-}
+      MODEL_GATEWAY_KEY: ${MODEL_GATEWAY_KEY:-}
+    volumes:
+      - ./example:/example:ro
+      - files:/data
+    ports:
+      - "127.0.0.1:8480:8443"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8443/healthz")
+      interval: 2s
+      timeout: 5s
+      retries: 90
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: inferdopt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      POSTGRES_DB: inferdopt
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U inferdopt
+      interval: 2s
+      retries: 30
+
+volumes:
+  pgdata:
+  files:

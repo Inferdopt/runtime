@@ -1,0 +1,289 @@
+module: urlaubsplaner
+title: Urlaubsplaner
+description: Urlaube einfach beantragen, freigeben und im Team-Kalender im Blick behalten.
+icon: calendar-days
+accent: blue
+entities:
+  urlaub:
+    label:
+      one: Urlaubsantrag
+      many: Urlaubsanträge
+    description: Eingereichte Urlaube und Abwesenheiten
+    title: '{mitarbeiter} ({von} bis {bis})'
+    marks:
+    - when: status == 'offen'
+      label: Antrag offen
+      tone: yellow
+    - when: status == 'genehmigt'
+      label: Genehmigt
+      tone: green
+    fields:
+      mitarbeiter:
+        type: person
+        label: Kollege
+        required: true
+      urlaubsart:
+        type: choice
+        label: Urlaubsart
+        required: true
+        options:
+        - value: urlaub
+          label: Urlaub
+          tone: blue
+        - value: sonderurlaub
+          label: Sonderurlaub
+          tone: blue
+        - value: krank
+          label: Krankmeldung
+          tone: red
+      von:
+        type: date
+        label: Erster Tag
+        required: true
+      bis:
+        type: date
+        label: Letzter Tag
+        required: true
+      kommentar:
+        type: longtext
+        label: Grund oder Notiz
+        help: Optionaler Kommentar zum Antrag
+      status:
+        type: choice
+        label: Status
+        required: true
+        default: offen
+        options:
+        - value: offen
+          label: Offen
+          tone: blue
+        - value: genehmigt
+          label: Genehmigt
+          tone: green
+        - value: abgelehnt
+          label: Abgelehnt
+          tone: red
+  resturlaub:
+    label:
+      one: Resturlaub
+      many: Resturlaub je Kollege
+    description: Verfügbare Urlaubstage der Mitarbeiter
+    title: '{kollege}'
+    fields:
+      kollege:
+        type: person
+        label: Kollege
+        required: true
+      gesamt:
+        type: int
+        label: Urlaubstage gesamt
+        required: true
+        default: 30
+      genommen:
+        type: int
+        label: Bereits genommen
+        required: true
+        default: 0
+      rest:
+        type: int
+        label: Resturlaub
+        formula: gesamt - genommen
+      abteilung:
+        type: text
+        label: Abteilung
+        required: true
+        default: Vertrieb
+actions:
+  genehmigen:
+    label: Antrag genehmigen
+    entity: urlaub
+    when: status == 'offen'
+    set:
+      status: genehmigt
+    positions:
+    - Teamleiter
+  ablehnen:
+    label: Antrag ablehnen
+    entity: urlaub
+    when: status == 'offen'
+    set:
+      status: abgelehnt
+    positions:
+    - Teamleiter
+screens:
+  startseite:
+    kind: dashboard
+    title: Übersicht
+    charts:
+    - title: Urlaubsanträge nach Urlaubsart
+      entity: urlaub
+      metric: count
+      by: urlaubsart
+    - title: Urlaubsanträge je Woche
+      entity: urlaub
+      kind: line
+      metric: count
+      by: von
+      period: week
+    lists:
+    - title: Anträge zur Freigabe
+      entity: urlaub
+      where:
+        status: offen
+      columns:
+      - mitarbeiter
+      - urlaubsart
+      - von
+      - bis
+      - kommentar
+    - title: Resturlaub je Kollege
+      entity: resturlaub
+      columns:
+      - kollege
+      - gesamt
+      - genommen
+      - rest
+      - abteilung
+  kalender_seite:
+    kind: calendar
+    entity: urlaub
+    title: Team-Kalender
+    start: von
+    end: bis
+    group_by: urlaubsart
+    color_by: status
+  antraege_liste:
+    kind: list
+    entity: urlaub
+    title: Alle Anträge
+    columns:
+    - mitarbeiter
+    - kommentar
+    - urlaubsart
+    - von
+    - bis
+    - status
+    search:
+    - mitarbeiter
+    - kommentar
+    filters:
+    - urlaubsart
+    - status
+    - mitarbeiter
+    side: true
+  resturlaub_liste:
+    kind: list
+    entity: resturlaub
+    title: Resturlaub je Kollege
+    columns:
+    - kollege
+    - gesamt
+    - genommen
+    - rest
+    - abteilung
+    search:
+    - kollege
+    - abteilung
+  urlaub_erfassen:
+    kind: record
+    entity: urlaub
+    sections:
+    - title: Urlaubsdetails
+      fields:
+      - mitarbeiter
+      - urlaubsart
+      - von
+      - bis
+      - kommentar
+      - status
+    header:
+      badge: status
+      fields:
+      - mitarbeiter
+      - urlaubsart
+      - von
+      - bis
+  resturlaub_erfassen:
+    kind: record
+    entity: resturlaub
+    sections:
+    - title: Urlaubskonto
+      fields:
+      - kollege
+      - gesamt
+      - genommen
+      - rest
+      - abteilung
+navigation:
+  items:
+  - screen: startseite
+    label: Übersicht
+    icon: layout-dashboard
+  - screen: kalender_seite
+    label: Team-Kalender
+    icon: calendar
+  - screen: antraege_liste
+    label: Anträge
+    icon: file-text
+  - screen: resturlaub_liste
+    label: Resturlaub
+    icon: users
+start:
+  figure:
+    label: Offene Anträge
+    entity: urlaub
+    metric: count
+    where:
+      status: offen
+  hint:
+    label: Anträge warten auf Freigabe
+    entity: urlaub
+    metric: count
+    where:
+      status: offen
+    attention: true
+rights:
+  default:
+    read: all
+    write: own
+    create: own
+    delete: own
+  positions:
+    Teamleiter:
+      urlaub:
+        read: all
+        write: all
+        create: all
+        delete: all
+      resturlaub:
+        read: all
+        write: all
+        create: all
+        delete: all
+    Mitarbeiter:
+      urlaub:
+        read: own
+        write: own
+        create: all
+        delete: own
+      resturlaub:
+        read: all
+        write: none
+        create: none
+        delete: none
+version: 1.0.0
+promises:
+  entities:
+    urlaub:
+    - mitarbeiter
+    - urlaubsart
+    - von
+    - bis
+    - kommentar
+    - status
+    resturlaub:
+    - kollege
+    - gesamt
+    - genommen
+    - rest
+    - abteilung

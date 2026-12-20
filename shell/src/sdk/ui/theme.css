@@ -1,0 +1,119 @@
+/* The library's tokens as a Tailwind v4 theme, for the classes of an app's own component (README.md, „Tokens“).
+   It wipes Tailwind's own palettes and scales and keeps only ours, so `bg-blue-500`, `p-[13px]`'s neighbours and
+   `text-2xl` do not exist and `bg-ramp-4`, `p-4`, `text-small`, `rounded-card` do. Compiled after `@import "tailwindcss"`
+   for a module's screens only, never in the shell's own index.css (it would wipe the shell's palette). The names and
+   values are tokens.json; the catalog test keeps the two the same. Colours that change with a module's look point at
+   tokens.css (`--ui-*`), which the shell's page always carries. */
+@theme {
+  --*: initial;
+
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* colours: ink and greys for text and surfaces, the blue ramp for data, the status scheme only for judgements */
+  --color-ink: #0b1b2e;
+  --color-body: #3a4555;
+  --color-muted: #5f6b7a;
+  --color-faint: #8a94a2;
+  --color-page: #fafaf7;
+  --color-card: #ffffff;
+  --color-ground: #f5f5f2;
+  --color-tint: #efeee9;
+  --color-line: rgb(82 74 52 / 0.164);
+  --color-line-soft: rgb(82 74 52 / 0.098);
+  --color-line-strong: rgb(82 74 52 / 0.316);
+  --color-ramp-1: var(--ui-ramp-1);
+  --color-ramp-2: var(--ui-ramp-2);
+  --color-ramp-3: var(--ui-ramp-3);
+  --color-ramp-4: var(--ui-ramp-4);
+  --color-ramp-5: var(--ui-ramp-5);
+  --color-track: var(--ui-track);
+  --color-rest: var(--ui-rest);
+  --color-heat-1: var(--ui-heat-1);
+  --color-heat-2: var(--ui-heat-2);
+  --color-heat-3: var(--ui-heat-3);
+  --color-heat-4: var(--ui-heat-4);
+  --color-heat-5: var(--ui-heat-5);
+  --color-info-soft: var(--ui-info-soft);
+  --color-info-text: var(--ui-ramp-4);
+  --color-good-soft: #ddece9;
+  --color-good-strong: #0e7a5f;
+  --color-good-text: #0e705a;
+  --color-warn-soft: #f3e9e0;
+  --color-warn-strong: #9a4a00;
+  --color-warn-text: #9a4a00;
+  --color-bad-soft: #f6e1dd;
+  --color-bad-strong: #c2341f;
+  --color-bad-text: #b03220;
+  --color-ghost: var(--ui-ghost);
+
+  /* spacing on the 4 px grid, named as Tailwind counts (p-4 = 16 px) */
+  --spacing-0: 0px;
+  --spacing-0\.5: 2px;
+  --spacing-1: 4px;
+  --spacing-1\.5: 6px;
+  --spacing-2: 8px;
+  --spacing-2\.5: 10px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-5\.5: 22px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-26: 104px;
+
+  --radius-full: 9999px;
+  --radius-cell: 3px;
+  --radius-inner: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --radius-dialog: 16px;
+
+  /* the type steps of the design line: size, line height, weight, tracking */
+  --text-figure: 32px;
+  --text-figure--line-height: 1;
+  --text-figure--font-weight: 600;
+  --text-figure--letter-spacing: -0.02em;
+  --text-page: 22px;
+  --text-page--line-height: 1.2;
+  --text-page--font-weight: 600;
+  --text-page--letter-spacing: -0.02em;
+  --text-head: 15px;
+  --text-head--line-height: 1.55;
+  --text-head--font-weight: 600;
+  --text-head--letter-spacing: -0.01em;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0em;
+  --text-small: 13px;
+  --text-small--line-height: 1.45;
+  --text-small--font-weight: 400;
+  --text-small--letter-spacing: 0em;
+  --text-meta: 12px;
+  --text-meta--line-height: 1.4;
+  --text-meta--font-weight: 400;
+  --text-meta--letter-spacing: 0em;
+  --text-axis: 11.5px;
+  --text-axis--line-height: 1.2;
+  --text-axis--font-weight: 400;
+  --text-axis--letter-spacing: 0em;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --shadow-ring: 0 0 0 1px rgb(82 74 52 / 0.164);
+  --shadow-float: 0 0 0 1px rgb(82 74 52 / 0.164), 0 24px 60px rgba(11, 27, 46, 0.08);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the one breakpoint: narrower than 720 px */
+@custom-variant narrow (@media (width < 45rem));

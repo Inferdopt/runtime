@@ -1,0 +1,399 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "ausleihe": {
+   "label": {
+    "one": "Ausleihe",
+    "many": "Ausleihen"
+   },
+   "title": "{werkzeug}",
+   "fields": {
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "label": "Zurückgegeben",
+       "value": "zurueckgegeben"
+      }
+     ],
+     "required": true
+    },
+    "werkzeug": {
+     "type": "text",
+     "label": "Werkzeug",
+     "required": true
+    },
+    "ausleiher_in": {
+     "type": "text",
+     "label": "Ausleiher*in",
+     "required": true
+    },
+    "ausgeliehen_am": {
+     "type": "date",
+     "label": "Ausgeliehen am",
+     "required": true
+    },
+    "rueckgabe_frist": {
+     "type": "date",
+     "label": "Rückgabe-Frist",
+     "required": true
+    },
+    "zurueckgegeben_am": {
+     "type": "date",
+     "label": "Zurückgegeben am"
+    }
+   }
+  }
+ },
+ "rows": {
+  "ausleihe": [
+   {
+    "id": "ausleihe-1",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Schulung 1",
+    "ausgeliehen_am": "2026-09-10",
+    "rueckgabe_frist": "2026-10-10",
+    "zurueckgegeben_am": "2026-10-21"
+   },
+   {
+    "id": "ausleihe-2",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Abholung 2",
+    "ausgeliehen_am": "2026-09-17",
+    "rueckgabe_frist": "2026-10-01",
+    "zurueckgegeben_am": "2026-11-28"
+   },
+   {
+    "id": "ausleihe-3",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Beratung 3",
+    "ausgeliehen_am": "2026-09-03",
+    "rueckgabe_frist": "2026-09-17",
+    "zurueckgegeben_am": "2026-10-26"
+   },
+   {
+    "id": "ausleihe-4",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Inventur 4",
+    "ausgeliehen_am": "2026-08-16",
+    "rueckgabe_frist": "2026-09-15",
+    "zurueckgegeben_am": "2026-10-13"
+   },
+   {
+    "id": "ausleihe-5",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Abholung 5",
+    "ausgeliehen_am": "2026-12-01",
+    "rueckgabe_frist": "2026-12-31",
+    "zurueckgegeben_am": "2026-11-25"
+   },
+   {
+    "id": "ausleihe-6",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Abholung 6",
+    "ausgeliehen_am": "2026-10-05",
+    "rueckgabe_frist": "2026-11-04",
+    "zurueckgegeben_am": "2026-08-27"
+   },
+   {
+    "id": "ausleihe-7",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Beratung 7",
+    "ausgeliehen_am": "2026-12-11",
+    "rueckgabe_frist": "2027-01-10",
+    "zurueckgegeben_am": "2026-12-11"
+   },
+   {
+    "id": "ausleihe-8",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Inventur 8",
+    "ausgeliehen_am": "2026-11-27",
+    "rueckgabe_frist": "2026-12-11",
+    "zurueckgegeben_am": "2026-08-25"
+   },
+   {
+    "id": "ausleihe-9",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Prüfung 9",
+    "ausgeliehen_am": "2026-11-14",
+    "rueckgabe_frist": "2026-12-14",
+    "zurueckgegeben_am": "2026-08-29"
+   },
+   {
+    "id": "ausleihe-10",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Aufbau 10",
+    "ausgeliehen_am": "2026-12-20",
+    "rueckgabe_frist": "2027-01-03",
+    "zurueckgegeben_am": "2026-08-25"
+   },
+   {
+    "id": "ausleihe-11",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Inventur 11",
+    "ausgeliehen_am": "2026-10-12",
+    "rueckgabe_frist": "2026-11-11",
+    "zurueckgegeben_am": "2026-10-06"
+   },
+   {
+    "id": "ausleihe-12",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Einrichtung 12",
+    "ausgeliehen_am": "2026-12-24",
+    "rueckgabe_frist": "2027-01-23",
+    "zurueckgegeben_am": "2026-10-18"
+   },
+   {
+    "id": "ausleihe-13",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Abnahme 13",
+    "ausgeliehen_am": "2026-12-10",
+    "rueckgabe_frist": "2026-12-24",
+    "zurueckgegeben_am": "2026-12-16"
+   },
+   {
+    "id": "ausleihe-14",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Einrichtung 14",
+    "ausgeliehen_am": "2026-11-18",
+    "rueckgabe_frist": "2026-12-02",
+    "zurueckgegeben_am": "2026-08-31"
+   },
+   {
+    "id": "ausleihe-15",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Wartung 15",
+    "ausgeliehen_am": "2026-11-09",
+    "rueckgabe_frist": "2026-12-09",
+    "zurueckgegeben_am": "2026-09-01"
+   },
+   {
+    "id": "ausleihe-16",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Prüfung 16",
+    "ausgeliehen_am": "2026-12-08",
+    "rueckgabe_frist": "2026-12-22",
+    "zurueckgegeben_am": "2026-11-21"
+   },
+   {
+    "id": "ausleihe-17",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Aufbau 17",
+    "ausgeliehen_am": "2026-12-14",
+    "rueckgabe_frist": "2026-12-28",
+    "zurueckgegeben_am": "2026-09-30"
+   },
+   {
+    "id": "ausleihe-18",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Reparatur 18",
+    "ausgeliehen_am": "2026-11-07",
+    "rueckgabe_frist": "2026-12-07",
+    "zurueckgegeben_am": "2026-09-15"
+   },
+   {
+    "id": "ausleihe-19",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Aufbau 19",
+    "ausgeliehen_am": "2026-10-23",
+    "rueckgabe_frist": "2026-11-06",
+    "zurueckgegeben_am": "2026-09-04"
+   },
+   {
+    "id": "ausleihe-20",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Einrichtung 20",
+    "ausgeliehen_am": "2026-10-17",
+    "rueckgabe_frist": "2026-11-16",
+    "zurueckgegeben_am": "2026-11-29"
+   },
+   {
+    "id": "ausleihe-21",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Einrichtung 21",
+    "ausgeliehen_am": "2026-10-18",
+    "rueckgabe_frist": "2026-11-17",
+    "zurueckgegeben_am": "2026-12-19"
+   },
+   {
+    "id": "ausleihe-22",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Inventur 22",
+    "ausgeliehen_am": "2026-11-22",
+    "rueckgabe_frist": "2026-12-06",
+    "zurueckgegeben_am": "2026-12-23"
+   },
+   {
+    "id": "ausleihe-23",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Abnahme 23",
+    "ausgeliehen_am": "2026-09-29",
+    "rueckgabe_frist": "2026-10-13",
+    "zurueckgegeben_am": "2026-12-05"
+   },
+   {
+    "id": "ausleihe-24",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Wartung 24",
+    "ausgeliehen_am": "2026-08-19",
+    "rueckgabe_frist": "2026-09-02",
+    "zurueckgegeben_am": "2026-10-17"
+   },
+   {
+    "id": "ausleihe-25",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Aufbau 25",
+    "ausgeliehen_am": "2026-10-09",
+    "rueckgabe_frist": "2026-11-08",
+    "zurueckgegeben_am": "2026-12-12"
+   },
+   {
+    "id": "ausleihe-26",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Abholung 26",
+    "ausgeliehen_am": "2026-11-18",
+    "rueckgabe_frist": "2026-12-18",
+    "zurueckgegeben_am": "2026-12-14"
+   },
+   {
+    "id": "ausleihe-27",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Abnahme 27",
+    "ausgeliehen_am": "2026-10-19",
+    "rueckgabe_frist": "2026-11-02",
+    "zurueckgegeben_am": "2026-12-11"
+   },
+   {
+    "id": "ausleihe-28",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Lieferung 28",
+    "ausgeliehen_am": "2026-11-29",
+    "rueckgabe_frist": "2026-12-29",
+    "zurueckgegeben_am": "2026-10-24"
+   },
+   {
+    "id": "ausleihe-29",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Inventur 29",
+    "ausgeliehen_am": "2026-11-03",
+    "rueckgabe_frist": "2026-12-03",
+    "zurueckgegeben_am": "2026-11-22"
+   },
+   {
+    "id": "ausleihe-30",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Prüfung 30",
+    "ausgeliehen_am": "2026-11-27",
+    "rueckgabe_frist": "2026-12-27",
+    "zurueckgegeben_am": "2026-09-12"
+   },
+   {
+    "id": "ausleihe-31",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Schulung 31",
+    "ausgeliehen_am": "2026-10-17",
+    "rueckgabe_frist": "2026-11-16",
+    "zurueckgegeben_am": "2026-09-27"
+   },
+   {
+    "id": "ausleihe-32",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Lieferung 32",
+    "ausgeliehen_am": "2026-10-09",
+    "rueckgabe_frist": "2026-11-08",
+    "zurueckgegeben_am": "2026-11-09"
+   },
+   {
+    "id": "ausleihe-33",
+    "status": "zurueckgegeben",
+    "werkzeug": "Clara Wagner",
+    "ausleiher_in": "Inventur 33",
+    "ausgeliehen_am": "2026-09-14",
+    "rueckgabe_frist": "2026-09-28",
+    "zurueckgegeben_am": "2026-11-29"
+   },
+   {
+    "id": "ausleihe-34",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Prüfung 34",
+    "ausgeliehen_am": "2026-09-06",
+    "rueckgabe_frist": "2026-09-20",
+    "zurueckgegeben_am": "2026-10-17"
+   },
+   {
+    "id": "ausleihe-35",
+    "status": "zurueckgegeben",
+    "werkzeug": "David Schulz",
+    "ausleiher_in": "Inventur 35",
+    "ausgeliehen_am": "2026-10-26",
+    "rueckgabe_frist": "2026-11-25",
+    "zurueckgegeben_am": "2026-09-03"
+   },
+   {
+    "id": "ausleihe-36",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Abnahme 36",
+    "ausgeliehen_am": "2026-11-09",
+    "rueckgabe_frist": "2026-12-09",
+    "zurueckgegeben_am": "2026-12-19"
+   },
+   {
+    "id": "ausleihe-37",
+    "status": "zurueckgegeben",
+    "werkzeug": "Anna Keller",
+    "ausleiher_in": "Wartung 37",
+    "ausgeliehen_am": "2026-12-18",
+    "rueckgabe_frist": "2027-01-17",
+    "zurueckgegeben_am": "2026-10-19"
+   },
+   {
+    "id": "ausleihe-38",
+    "status": "zurueckgegeben",
+    "werkzeug": "Ben Hoffmann",
+    "ausleiher_in": "Beratung 38",
+    "ausgeliehen_am": "2026-10-20",
+    "rueckgabe_frist": "2026-11-19",
+    "zurueckgegeben_am": "2026-09-05"
+   }
+  ]
+ },
+ "pages": {
+  "Verlauf": "import { List, PageGrid, PagePart, BigNumber, useList, Ranking } from \"@inferdopt/ui\";\n\nexport default function Verlauf() {\n  const { data: returnedData } = useList(\"ausleihe\", {\n    where: { status: \"zurueckgegeben\" }\n  });\n\n  const returnedCount = returnedData?.items?.length ?? 0;\n\n  // Let's count how many times each tool was borrowed\n  const { data: allLoansData } = useList(\"ausleihe\", { limit: 200 });\n  const allLoans = allLoansData?.items ?? [];\n  const toolCounts: { [key: string]: number } = {};\n  allLoans.forEach((item) => {\n    const w = String(item.werkzeug ?? \"Unbekannt\");\n    toolCounts[w] = (toolCounts[w] || 0) + 1;\n  });\n\n  const rankingRows = Object.entries(toolCounts)\n    .map(([label, value]) => ({ label, value }))\n    .sort((a, b) => b.value - a.value)\n    .slice(0, 10);\n\n  return (\n    <PageGrid>\n      <PagePart id=\"rueckgabe-zahl\" label=\"Zurückgegebene Werkzeuge\" span={4}>\n        <BigNumber title=\"Zurückgegeben\" value={returnedCount} format=\"count\" />\n      </PagePart>\n\n      <PagePart id=\"beliebte-werkzeuge\" label=\"Häufig geliehene Werkzeuge\" span={8}>\n        <Ranking\n          title=\"Top 10 Werkzeuge nach Ausleihen\"\n          rows={rankingRows}\n          format=\"count\"\n        />\n      </PagePart>\n\n      <PagePart id=\"verlauf-liste\" label=\"Rückgabe-Verlauf\" span={12} fill>\n        <List\n          id=\"verlauf-tabelle\"\n          entity=\"ausleihe\"\n          columns={[\"werkzeug\", \"ausleiher_in\", \"ausgeliehen_am\", \"rueckgabe_frist\", \"zurueckgegeben_am\"]}\n          filters={[\"werkzeug\", \"ausleiher_in\"]}\n          sort=\"-zurueckgegeben_am\"\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n",
+  "Ausleihen": "import { CreateBanner, List, PageGrid, PagePart, BigNumber, useList, WorkList } from \"@inferdopt/ui\";\n\nexport default function Ausleihen() {\n  const today = \"2026-12-14\";\n\n  const { data: overdueData } = useList(\"ausleihe\", {\n    where: { status: \"ausgeliehen\", rueckgabe_frist: { lt: today } }\n  });\n  \n  const { data: activeData } = useList(\"ausleihe\", {\n    where: { status: \"ausgeliehen\" }\n  });\n\n  const overdueCount = overdueData?.items?.length ?? 0;\n  const activeCount = activeData?.items?.length ?? 0;\n\n  return (\n    <PageGrid>\n      <PagePart id=\"anlegen\" label=\"Werkzeug ausleihen\" span={12}>\n        <CreateBanner\n          entity=\"ausleihe\"\n          title=\"Werkzeug ausleihen\"\n          line=\"Trage das Werkzeug, die ausleihende Person und die Frist für die Rückgabe ein.\"\n        />\n      </PagePart>\n\n      <PagePart id=\"zahl-aktiv\" label=\"Aktuell ausgeliehen\" span={6}>\n        <BigNumber title=\"Aktive Ausleihen\" value={activeCount} format=\"count\" />\n      </PagePart>\n\n      <PagePart id=\"zahl-ueberfaellig\" label=\"Überfällige Ausleihen\" span={6}>\n        <BigNumber title=\"Überfällig\" value={overdueCount} format=\"count\" />\n      </PagePart>\n\n      <PagePart id=\"ueberfaellig\" label=\"Überfällige Ausleihen\" span={12}>\n        <WorkList\n          id=\"ueberfaellig-liste\"\n          entity=\"ausleihe\"\n          title=\"🚨 Überfällig\"\n          where={{ status: \"ausgeliehen\", rueckgabe_frist: { lt: today } }}\n          columns={[\"werkzeug\", \"ausleiher_in\", \"rueckgabe_frist\"]}\n          empty=\"Keine überfälligen Werkzeuge.\"\n        />\n      </PagePart>\n\n      <PagePart id=\"aktuell\" label=\"Alle aktuellen Ausleihen\" span={12} fill>\n        <List\n          id=\"aktuell-liste\"\n          entity=\"ausleihe\"\n          columns={[\"werkzeug\", \"ausleiher_in\", \"ausgeliehen_am\", \"rueckgabe_frist\"]}\n          filters={[\"ausleiher_in\"]}\n          sort=\"rueckgabe_frist\"\n        />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

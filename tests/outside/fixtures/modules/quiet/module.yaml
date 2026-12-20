@@ -1,0 +1,20 @@
+module: quiet
+title: Still
+description: Erklärt nicht, dass es ins Internet geht.
+version: 1.0.0
+
+entities:
+  item:
+    label: {one: Eintrag, many: Einträge}
+    title: "{name}"
+    fields:
+      name:  {type: text, label: Name, required: true}
+      email: {type: email, label: E-Mail}
+
+actions:
+  look:  {label: Nachsehen, handler: actions.look}
+  write: {label: Schreiben, entity: item, handler: actions.write}
+
+rights:
+  positions:
+    Vertrieb: {item: {read: all, write: all}}

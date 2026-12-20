@@ -1,0 +1,73 @@
+module: customers
+title: Kunden
+description: Kunden und ihre Ansprechpartner pflegen.
+version: 1.0.0
+provides: [customers.v1]
+promises:
+  entities:
+    customer: [name, email, phone, street, zip, city]
+  actions: [create_customer]
+  events: [customer.created, customer.updated]
+  sensitive: {customer: [email, phone]}
+
+entities:
+  customer:
+    label: {one: Kunde, many: Kunden}
+    description: Eine Firma oder Person, mit der wir Geschäfte machen.
+    title: "{name}"
+    mentionable: true
+    fields:
+      name:          {type: text, label: Name, required: true}
+      email:         {type: email, label: E-Mail, sensitivity: personal}
+      phone:         {type: phone, label: Telefon, sensitivity: personal}
+      street:        {type: text, label: Straße}
+      zip:           {type: text, label: PLZ}
+      city:          {type: text, label: Ort}
+      cared_by:      {type: person, label: Betreut von, default: me}
+      contact_count: {type: int, label: Ansprechpartner, rollup: {entity: contact, op: count}}
+  contact:
+    label: {one: Ansprechpartner, many: Ansprechpartner}
+    description: Eine Person beim Kunden.
+    parent: customer
+    title: "{name}"
+    fields:
+      name:  {type: text, label: Name, required: true}
+      email: {type: email, label: E-Mail, sensitivity: personal}
+      phone: {type: phone, label: Telefon, sensitivity: personal}
+      role:  {type: text, label: Aufgabe}
+
+actions:
+  create_customer:
+    label: Kunde anlegen
+    params:
+      name:  {type: text, label: Name, required: true}
+      email: {type: email, label: E-Mail}
+    handler: actions.create_customer
+
+screens:
+  customers:
+    kind: list
+    entity: customer
+    title: Kunden
+    columns: [name, city, email, phone, contact_count]
+    search: [name, city, email]
+    filters: [city]
+    sort: name
+  customer:
+    kind: record
+    entity: customer
+    sections:
+      - {title: Kunde, fields: [name, email, phone]}
+      - {title: Anschrift, fields: [street, zip, city]}
+      - {title: Ansprechpartner, children: contact, columns: [name, role, email, phone]}
+
+navigation:
+  group: Vertrieb
+  items:
+    - {screen: customers, label: Kunden}
+
+rights:
+  default: {read: all, write: own}
+  positions:
+    Vertrieb:    {customer: {read: all, write: all}}
+    Buchhaltung: {customer: {read: all, write: none}}

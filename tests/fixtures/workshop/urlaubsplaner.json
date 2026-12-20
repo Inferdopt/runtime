@@ -1,0 +1,296 @@
+{
+ "today": "2026-12-14",
+ "entities": {
+  "urlaubsantrag": {
+   "label": {
+    "one": "Urlaubsantrag",
+    "many": "Urlaubsanträge"
+   },
+   "title": "{mitarbeiter_in}",
+   "fields": {
+    "status": {
+     "type": "choice",
+     "label": "Status",
+     "options": [
+      {
+       "label": "Beantragt",
+       "value": "beantragt"
+      },
+      {
+       "label": "Genehmigt",
+       "value": "genehmigt"
+      },
+      {
+       "label": "Abgelehnt",
+       "value": "abgelehnt"
+      }
+     ]
+    },
+    "enddatum": {
+     "type": "date",
+     "label": "Enddatum"
+    },
+    "startdatum": {
+     "type": "date",
+     "label": "Startdatum"
+    },
+    "mitarbeiter_in": {
+     "type": "person",
+     "label": "Mitarbeiter*in"
+    }
+   }
+  }
+ },
+ "rows": {
+  "urlaubsantrag": [
+   {
+    "id": "urlaubsantrag-1",
+    "status": "abgelehnt",
+    "enddatum": "2026-11-19",
+    "startdatum": "2026-11-11",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-2",
+    "status": "genehmigt",
+    "enddatum": "2027-01-25",
+    "startdatum": "2027-01-17",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-3",
+    "status": "beantragt",
+    "enddatum": "2027-01-22",
+    "startdatum": "2027-01-12",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-4",
+    "status": "beantragt",
+    "enddatum": "2026-08-29",
+    "startdatum": "2026-08-29",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-5",
+    "status": "genehmigt",
+    "enddatum": "2027-01-20",
+    "startdatum": "2027-01-18",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-6",
+    "status": "beantragt",
+    "enddatum": "2027-01-16",
+    "startdatum": "2027-01-07",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-7",
+    "status": "beantragt",
+    "enddatum": "2026-08-28",
+    "startdatum": "2026-08-19",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-8",
+    "status": "genehmigt",
+    "enddatum": "2027-02-01",
+    "startdatum": "2027-01-23",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-9",
+    "status": "beantragt",
+    "enddatum": "2026-10-30",
+    "startdatum": "2026-10-21",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-10",
+    "status": "genehmigt",
+    "enddatum": "2026-11-23",
+    "startdatum": "2026-11-22",
+    "mitarbeiter_in": "Clara Wagner"
+   },
+   {
+    "id": "urlaubsantrag-11",
+    "status": "genehmigt",
+    "enddatum": "2027-01-03",
+    "startdatum": "2026-12-30",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-12",
+    "status": "genehmigt",
+    "enddatum": "2026-09-24",
+    "startdatum": "2026-09-22",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-13",
+    "status": "genehmigt",
+    "enddatum": "2026-09-21",
+    "startdatum": "2026-09-13",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-14",
+    "status": "beantragt",
+    "enddatum": "2027-01-23",
+    "startdatum": "2027-01-17",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-15",
+    "status": "genehmigt",
+    "enddatum": "2026-09-14",
+    "startdatum": "2026-09-14",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-16",
+    "status": "genehmigt",
+    "enddatum": "2026-12-28",
+    "startdatum": "2026-12-17",
+    "mitarbeiter_in": "Clara Wagner"
+   },
+   {
+    "id": "urlaubsantrag-17",
+    "status": "beantragt",
+    "enddatum": "2026-10-26",
+    "startdatum": "2026-10-21",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-18",
+    "status": "beantragt",
+    "enddatum": "2026-09-20",
+    "startdatum": "2026-09-13",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-19",
+    "status": "beantragt",
+    "enddatum": "2026-12-17",
+    "startdatum": "2026-12-06",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-20",
+    "status": "abgelehnt",
+    "enddatum": "2026-08-24",
+    "startdatum": "2026-08-17",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-21",
+    "status": "beantragt",
+    "enddatum": "2026-11-26",
+    "startdatum": "2026-11-14",
+    "mitarbeiter_in": "Clara Wagner"
+   },
+   {
+    "id": "urlaubsantrag-22",
+    "status": "abgelehnt",
+    "enddatum": "2026-10-22",
+    "startdatum": "2026-10-19",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-23",
+    "status": "genehmigt",
+    "enddatum": "2026-11-10",
+    "startdatum": "2026-11-01",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-24",
+    "status": "beantragt",
+    "enddatum": "2026-10-11",
+    "startdatum": "2026-10-05",
+    "mitarbeiter_in": "Anna Keller"
+   },
+   {
+    "id": "urlaubsantrag-25",
+    "status": "genehmigt",
+    "enddatum": "2026-08-23",
+    "startdatum": "2026-08-21",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-26",
+    "status": "genehmigt",
+    "enddatum": "2026-10-31",
+    "startdatum": "2026-10-21",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-27",
+    "status": "genehmigt",
+    "enddatum": "2027-01-01",
+    "startdatum": "2026-12-26",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-28",
+    "status": "abgelehnt",
+    "enddatum": "2026-11-16",
+    "startdatum": "2026-11-07",
+    "mitarbeiter_in": "Ben Hoffmann"
+   },
+   {
+    "id": "urlaubsantrag-29",
+    "status": "abgelehnt",
+    "enddatum": "2026-09-26",
+    "startdatum": "2026-09-16",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-30",
+    "status": "genehmigt",
+    "enddatum": "2026-12-06",
+    "startdatum": "2026-12-03",
+    "mitarbeiter_in": "Clara Wagner"
+   },
+   {
+    "id": "urlaubsantrag-31",
+    "status": "genehmigt",
+    "enddatum": "2026-12-16",
+    "startdatum": "2026-12-07",
+    "mitarbeiter_in": "David Schulz"
+   },
+   {
+    "id": "urlaubsantrag-32",
+    "status": "abgelehnt",
+    "enddatum": "2026-11-28",
+    "startdatum": "2026-11-17",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-33",
+    "status": "genehmigt",
+    "enddatum": "2026-10-04",
+    "startdatum": "2026-09-24",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-34",
+    "status": "abgelehnt",
+    "enddatum": "2026-12-16",
+    "startdatum": "2026-12-15",
+    "mitarbeiter_in": "me"
+   },
+   {
+    "id": "urlaubsantrag-35",
+    "status": "beantragt",
+    "enddatum": "2026-11-27",
+    "startdatum": "2026-11-17",
+    "mitarbeiter_in": "Ben Hoffmann"
+   }
+  ]
+ },
+ "pages": {
+  "Uebersicht": "import { PageGrid, PagePart, Place, useList, GanttChart, BigNumber, Card, Badge, format } from \"@inferdopt/ui\";\n\nexport default function Uebersicht() {\n  const { data } = useList(\"urlaubsantrag\", { limit: 100 });\n  const list = data?.items ?? [];\n\n  const activeRequests = list.filter((r) => r.status === \"beantragt\");\n  const approvedVacations = list.filter((r) => r.status === \"genehmigt\");\n\n  // Helper to check overlap between two date ranges\n  const hasOverlap = (s1: string, e1: string, s2: string, e2: string) => {\n    return s1 <= e2 && s2 <= e1;\n  };\n\n  // Find conflicts for each request\n  const conflicts = list.filter((item) => {\n    if (!item.startdatum || !item.enddatum) return false;\n    // Check against all approved vacations (except itself if it is already approved)\n    return approvedVacations.some((app) => {\n      if (app.id === item.id) return false;\n      return hasOverlap(\n        String(item.startdatum),\n        String(item.enddatum),\n        String(app.startdatum),\n        String(app.enddatum)\n      );\n    });\n  });\n\n  const ganttRows = approvedVacations.map((r) => ({\n    id: r.id,\n    start: String(r.startdatum ?? \"\"),\n    end: String(r.enddatum ?? \"\"),\n    label: String(r._refs?.mitarbeiter_in?.title ?? \"Kollege*in\"),\n    lane: \"Urlaub\",\n  }));\n\n  return (\n    <PageGrid>\n      <PagePart id=\"stats\" label=\"Statistik\" span={4}>\n        <BigNumber title=\"Offene Anträge\" value={activeRequests.length} format=\"count\" />\n      </PagePart>\n\n      <PagePart id=\"konflikte\" label=\"Konfliktprüfung\" span={8}>\n        <Card title=\"Überschneidungen\">\n          <div className=\"space-y-2 py-2\">\n            {conflicts.length > 0 ? (\n              <div className=\"text-sm text-danger space-y-1\">\n                <p className=\"font-semibold\">⚠️ Achtung: Es gibt Überschneidungen mit genehmigtem Urlaub!</p>\n                <div className=\"max-h-24 overflow-y-auto space-y-1 text-xs text-ink-muted\">\n                  {conflicts.map((c) => (\n                    <div key={c.id} className=\"bg-surface p-1.5 rounded border border-hairline flex justify-between items-center\">\n                      <span>\n                        {String(c._refs?.mitarbeiter_in?.title ?? \"Mitarbeiter*in\")}: {format.date(String(c.startdatum))} bis {format.date(String(c.enddatum))}\n                      </span>\n                      <Badge tone=\"bad\">Kollision</Badge>\n                    </div>\n                  ))}\n                </div>\n              </div>\n            ) : (\n              <p className=\"text-sm text-success\">✅ Aktuell keine Überschneidungen mit genehmigten Urlauben.</p>\n            )}\n          </div>\n        </Card>\n      </PagePart>\n\n      <PagePart id=\"gantt\" label=\"Belegte Zeiten\" span={12}>\n        {ganttRows.length > 0 ? (\n          <GanttChart\n            title=\"Genehmigter Urlaub\"\n            info=\"Hier siehst du, wer wann abwesend ist.\"\n            rows={ganttRows}\n            start=\"start\"\n            end=\"end\"\n            label=\"label\"\n            lane=\"lane\"\n          />\n        ) : (\n          <div className=\"p-4 text-ink-muted text-sm bg-surface rounded\">Noch keine genehmigten Urlaube vorhanden.</div>\n        )}\n      </PagePart>\n\n      <PagePart id=\"neuer-antrag\" label=\"Neuer Antrag\" span={4}>\n        <Place id=\"neuer-antrag-form\" component=\"form\" data={{ source: \"urlaubsantrag\", fields: [\"startdatum\", \"enddatum\"] }} />\n      </PagePart>\n\n      <PagePart id=\"antrags-liste\" label=\"Urlaubsanträge\" span={8} fill>\n        <Place id=\"liste\" component=\"table\" data={{ source: \"urlaubsantrag\", fields: [\"mitarbeiter_in\", \"startdatum\", \"enddatum\", \"status\"], sort: \"-startdatum\" }} />\n      </PagePart>\n    </PageGrid>\n  );\n}\n"
+ }
+}

@@ -1,0 +1,18 @@
+*
+!pyproject.toml
+!uv.lock
+!src
+!shell
+shell/node_modules
+shell/dist
+**/__pycache__
+# Core, the factory and the build tools (.importlinter) stay private: never in an image that leaves us.
+src/module_platform/core
+src/module_platform/factory
+src/module_platform/cli.py
+src/module_platform/coherence.py
+src/module_platform/read_check.py
+src/module_platform/sandbox.py
+src/module_platform/screens.py
+src/module_platform/ui_parts.py
+src/module_platform/runtime/warm.py

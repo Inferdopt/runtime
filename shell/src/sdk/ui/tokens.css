@@ -1,0 +1,102 @@
+/* The library's one set of colours (README.md, „Farben“). Every component of @inferdopt/ui names only these; they point
+   at the shell's tokens (index.css), so a module's accent and the platform's palette carry through. The ramp mixes the
+   blue with the card's white as the approved look on feat/app-ui-kit does (lib/charts.ts `RAMP`). */
+:root {
+  --ui-ink: var(--color-ink);
+  --ui-text: var(--color-ink-body);
+  --ui-muted: var(--color-ink-muted);
+  --ui-faint: var(--color-ink-faint);
+  /* the words along a chart's axes and periods: quiet, yet 4.5 : 1 on the card */
+  --ui-axis: var(--color-ink-muted);
+  --ui-card: var(--color-surface-raised);
+  --ui-ground: var(--color-surface-sunken);
+  --ui-line: var(--color-hairline);
+  --ui-line-strong: var(--color-line-strong);
+
+  /* the blue ramp, pale to deep: 1 a background tint, 2 the rest of a series, 3 under the pointer, 4 the current
+     value and what matters, 5 text on a strong blue tint */
+  --ui-ramp-1: color-mix(in srgb, var(--color-category-1) 18%, var(--color-surface-raised));
+  --ui-ramp-2: color-mix(in srgb, var(--color-category-1) 40%, var(--color-surface-raised));
+  --ui-ramp-3: color-mix(in srgb, var(--color-category-1) 65%, var(--color-surface-raised));
+  --ui-ramp-4: var(--color-category-1);
+  --ui-ramp-5: color-mix(in srgb, var(--color-category-1) 82%, var(--color-ink));
+  /* „Sonstige“ and whatever is not data */
+  --ui-rest: var(--color-category-rest);
+
+  /* series that are equal (a split, a legend), in this order, never cycled; the seventh is rest */
+  --ui-series-1: var(--color-category-1);
+  --ui-series-2: var(--color-category-2);
+  --ui-series-3: var(--color-category-3);
+  --ui-series-4: var(--color-category-4);
+  --ui-series-5: var(--color-category-5);
+  --ui-series-6: var(--color-category-6);
+
+  /* a heatmap's five steps of density, pale to deep: kept from the punch card it was ported from (the platform's frontend
+     overview-charts.tsx `RAMP`), the one place beside the ramp above with a blue of its own (designlinie „Dichte“) */
+  --ui-heat-1: var(--color-viz-seq-100);
+  --ui-heat-2: var(--color-viz-seq-200);
+  --ui-heat-3: var(--color-viz-seq-400);
+  --ui-heat-4: var(--color-viz-seq-500);
+  --ui-heat-5: var(--color-viz-seq-700);
+
+  /* a ghost: the component's shape before it has data, grey and breathing */
+  --ui-ghost: color-mix(in srgb, var(--color-ink) 7%, var(--color-surface-raised));
+
+  /* meaning, always with a word: over a limit, well done, room left */
+  --ui-good: var(--color-success);
+  --ui-bad: var(--color-danger);
+  --ui-warn: var(--color-warning);
+
+  /* the status scheme's tints and the text on them, one tone darker for AA (designlinie 11); only for judgements */
+  --ui-good-soft: #ddece9;
+  --ui-good-text: #0e705a;
+  --ui-warn-soft: #f3e9e0;
+  --ui-warn-text: #9a4a00;
+  --ui-bad-soft: #f6e1dd;
+  --ui-bad-text: #b03220;
+
+  /* the basic parts: the track of a bar or a blue badge, the tint behind a system's word, the grey of a picked track */
+  --ui-track: color-mix(in srgb, var(--color-category-1) 12%, var(--color-surface-raised));
+  --ui-info-soft: var(--color-note);
+  --ui-tint: var(--color-surface-tint);
+  --ui-line-soft: var(--color-line-soft);
+}
+
+.ui-fade-in {
+  animation: ui-fade-in 420ms var(--ease-out) both;
+}
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The ghost's marks breathe together, slowly; text set as a ghost keeps its size and shows only its grey box. */
+.ui-ghost {
+  background-color: var(--ui-ghost);
+  animation: ui-breathe 2.8s ease-in-out infinite;
+}
+
+.ui-ghost-text {
+  border-radius: 4px;
+  background-color: var(--ui-ghost);
+  color: transparent !important;
+  animation: ui-breathe 2.8s ease-in-out infinite;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@keyframes ui-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-fade-in,
+  .ui-ghost,
+  .ui-ghost-text {
+    animation: none;
+  }
+}

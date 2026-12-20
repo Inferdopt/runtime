@@ -1,0 +1,45 @@
+# A module with a custom screen and a custom panel (tests/test_module_screens.py).
+module: visits
+title: Besuche
+description: Besuche bei Kunden.
+version: 1.0.0
+entities:
+  visit:
+    label:
+      one: Besuch
+      many: Besuche
+    title: '{subject}'
+    fields:
+      subject:
+        type: text
+        label: Anlass
+        required: true
+      hours:
+        type: decimal
+        label: Stunden
+screens:
+  visits:
+    kind: list
+    entity: visit
+    columns:
+    - subject
+    - hours
+  visit:
+    kind: record
+    entity: visit
+    sections:
+    - title: Besuch
+      fields:
+      - subject
+      - hours
+    - title: Aufwand
+      component: Effort
+  week:
+    kind: custom
+    title: Woche
+    component: Week
+navigation:
+  group: Außendienst
+  items:
+  - screen: week
+    label: Woche

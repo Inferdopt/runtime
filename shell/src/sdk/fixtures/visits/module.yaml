@@ -1,0 +1,30 @@
+# The module the SDK's own tests draw screens of (vite.config.ts: SCREEN_MODULES, SCREEN_MODULE).
+module: visits
+title: Besuche
+description: Besuche bei Kunden.
+version: 1.0.0
+entities:
+  visit:
+    label: {one: Besuch, many: Besuche}
+    title: "{subject}"
+    fields:
+      subject: {type: text, label: Anlass, required: true}
+      day:     {type: date, label: Tag}
+      hours:   {type: decimal, label: Stunden}
+      status:  {type: choice, label: Status, default: planned,
+                options: [{value: planned, label: Geplant}, {value: done, label: Erledigt}]}
+actions:
+  finish:
+    label: Erledigt
+    entity: visit
+    set: {status: done}
+screens:
+  visits: {kind: list, entity: visit, columns: [subject, day, hours, status]}
+  visit:
+    kind: record
+    entity: visit
+    sections: [{title: Besuch, fields: [subject, day, hours, status]}]
+  week: {kind: custom, title: Woche, component: Week}
+navigation:
+  group: Außendienst
+  items: [{screen: visits, label: Besuche}, {screen: week, label: Woche}]

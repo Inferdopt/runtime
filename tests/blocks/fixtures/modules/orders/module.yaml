@@ -1,0 +1,84 @@
+module: orders
+title: Aufträge
+description: Aufträge mit Positionen, ohne eine Zeile Code.
+version: 1.0.0
+promises:
+  entities:
+    order: [subject]
+    order_line: [order, description, quantity]
+  events: [order.accepted]
+
+entities:
+  order:
+    label: {one: Auftrag, many: Aufträge}
+    title: "{subject}"
+    fields:
+      subject:        {type: text, label: Betreff, required: true}
+      status:         {type: choice, label: Stand, default: draft, readonly: true,
+                       options: [{value: draft, label: Entwurf}, {value: sent, label: Gesendet},
+                                 {value: accepted, label: Angenommen}, {value: expired, label: Abgelaufen},
+                                 {value: declined, label: Abgelehnt}]}
+      responsible:    {type: person, label: Zuständig}
+      customer_mail:  {type: email, label: E-Mail des Kunden}
+      valid_until:    {type: date, label: Gültig bis, default: today+30}
+      follow_up_on:   {type: date, label: Wiedervorlage, readonly: true}
+      decline_reason: {type: text, label: Grund der Absage, readonly: true}
+      reminders:      {type: int, label: Erinnerungen, default: 0, readonly: true}
+  order_line:
+    label: {one: Position, many: Positionen}
+    parent: order
+    title: "{description}"
+    fields:
+      description: {type: text, label: Beschreibung, required: true}
+      quantity:    {type: decimal, label: Menge, default: 1}
+
+actions:
+  send:
+    label: Senden
+    entity: order
+    when: "status == 'draft'"
+    set: {status: sent, follow_up_on: today+7}
+    mail:
+      to: [customer_mail, responsible, "position:Büro"]
+      subject: "Auftrag {subject}"
+      text: "Stand: {status}. Gültig bis {valid_until}. Zuständig: {responsible}."
+  accept: {label: Annehmen, entity: order, when: "status == 'sent'", set: {status: accepted}, emits: order.accepted}
+  decline:
+    label: Absage eintragen
+    entity: order
+    when: "status == 'sent'"
+    params: {reason: {type: text, label: Grund}}
+    set: {status: declined, decline_reason: params.reason}
+  remind:
+    label: Erinnern
+    entity: order
+    set: {reminders: reminders + 1, follow_up_on: valid_until, responsible: owner}
+  expire: {label: Als abgelaufen eintragen, entity: order, when: "status == 'sent'", set: {status: expired}}
+  expire_all:
+    label: Abgelaufene aussortieren
+    internal: true
+    each: {action: expire, where: {status: sent, valid_until: {lt: today}}}
+  duplicate:
+    label: Kopie anlegen
+    entity: order
+    create:
+      entity: order
+      values: {subject: subject, responsible: responsible}
+      lines: [{of: order_line, into: order_line, values: {description: description, quantity: quantity}}]
+
+schedules:
+  - {action: expire_all, every: day, at: "05:00"}
+
+events:
+  emits: [order.accepted]
+
+screens:
+  orders: {kind: list, entity: order, title: Aufträge, columns: [subject, status, follow_up_on],
+           where: {follow_up_on: {lte: today+7}}}
+
+rights:
+  positions:
+    Büro: {order: {read: all, write: all}}
+
+mail:
+  outside: {purpose: Kunden über ihren Auftrag informieren}

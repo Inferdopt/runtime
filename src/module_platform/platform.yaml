@@ -1,0 +1,344 @@
+# Every tunable of the runtime and its default. Unknown keys are refused (module_platform/settings.py).
+# Each part adds its own section here and its model in settings.py. Core's, the factory's and the build
+# tools' are in core/platform.yaml.
+
+database:
+  # Schema changes: how long one statement waits for a lock, how often it is tried again, and the pause before
+  # each new try (multiplied by the number of the try).
+  lock_timeout_ms: 3000
+  statement_retries: 4
+  retry_wait_ms: 250
+  # Connections of one runtime process to its organization's database.
+  pool_min_size: 1
+  pool_max_size: 10
+  pool_timeout_seconds: 10
+  # Copying a database with open connections. pg_dump and psql must match the server's major version; locally
+  # they run inside the PostgreSQL container and reach the server through its socket (production's config
+  # names plain pg_dump and psql). Core adds --username and --dbname and hands the address and password over
+  # in libpq's variables; `-e PGPASSWORD` passes it into the container.
+  dump_command: [docker, exec, -i, -e, PGPASSWORD, module-platform-postgres, pg_dump, --username=postgres]
+  restore_command: [docker, exec, -i, -e, PGPASSWORD, module-platform-postgres, psql, --username=postgres]
+  # Reading a backup (pg_dump's custom format) back into a database: `module-platform org restore`.
+  load_command: [docker, exec, -i, -e, PGPASSWORD, module-platform-postgres, pg_restore, --username=postgres]
+  # The most connections an organization's roles may hold. The runtime's: two processes per slot with
+  # pool_max_size each, for the live slot, the draft and the checks' runtime at once. Core refuses to start
+  # when one organization could take more than the server keeps for everyone (max_connections minus the
+  # reserved ones) beside core's own.
+  role_connections: {owner: 10, runtime: 60}
+
+data:
+  # Lists: records per call when the caller names no limit, and the most one call returns.
+  default_limit: 50
+  max_limit: 200
+  # Records shown per referencing entity under "related" on a record.
+  related_limit: 5
+  # Search looks at this many words of what was typed; aggregates return this many groups.
+  search_words: 6
+  max_groups: 500
+  # How deep a filter may ask for the values of other records inside the values of other records.
+  nested_filters: 4
+  # The start page's week shows at most this many rows of the core module's calendar.
+  week_rows: 4
+  # A form makes one record per week or month at most this many times at once („Für mehrere Wochen anlegen“).
+  max_periods: 60
+  # The organization's day (`today`, `{year}` in numbers) starts and ends in this time zone.
+  time_zone: Europe/Berlin
+
+runtime:
+  # One request is one transaction: the longest single statement and the longest whole request. PostgreSQL
+  # ends what takes longer.
+  statement_timeout_ms: 10000
+  request_timeout_ms: 30000
+  # Core's router closes idle connections first (core.keepalive_seconds stays below this).
+  keepalive_seconds: 5
+  # Largest body a module route accepts.
+  max_body_bytes: 1048576
+  # Reads one `POST /api/batch` takes at most (a screen's reads, answered one after another).
+  batch_requests: 20
+  # Answers from this size on travel compressed (gzip at this level) to browsers that take it: a runtime's
+  # JSON and core's shell files.
+  compress: {minimum_bytes: 1024, level: 6}
+  # The init container: one request to core, and the pause before asking again while core does not answer.
+  fetch_seconds: 30
+  fetch_retry_seconds: 2
+  # The gate (runtime/gate.py) looks this often whether its spec has a new generation.
+  spec_poll_seconds: 5
+  # Where the runtime stands alone (runtime/standalone.py) it signs the passes itself: one per request, a longer
+  # one for work that goes on in the job process, and the processes' own. It waits this long for its web process
+  # to answer at the start, for an answer it passes on, and for its processes to end.
+  standalone:
+    pass_seconds: 60
+    job_pass_hours: 12
+    system_pass_days: 3650
+    session_hours: 12
+    start_seconds: 120
+    forward_seconds: 60
+    stop_seconds: 10
+
+events:
+  # New work wakes the job process at once (database/sql/47_wake.sql); work that becomes due with time (schedules,
+  # retries) it finds within this long. Looking every second cost each runtime 50-115m CPU doing nothing (2026-12-01).
+  poll_seconds: 10
+  # A failed handler is tried again after these pauses; when they are used up the delivery is parked.
+  retry_seconds: [5, 30, 300, 1800, 7200]
+  # One handler run: the longest single statement and the longest whole run.
+  statement_timeout_ms: 30000
+  handler_timeout_ms: 120000
+  # Long work started by a person (`long: true` actions, imports) runs in steps of the job process, each
+  # with the limits above; a list of such work shows this many.
+  jobs_listed: 20
+  # An action with `each` runs its record action on at most this many records per run.
+  each_limit: 1000
+
+mail:
+  # Mail leaves through core's door (core/outside.py, docs/OUTSIDE.md); a runtime without one keeps every
+  # mail in platform.mail and marks it delivered. A mail core could not take (not reachable, busy) is
+  # tried again after these pauses, then marked failed.
+  # `outside: false` switches mail to addresses outside the organization off in every organization: such
+  # a send is refused with a sentence and nothing reaches the mail service; mail to the organization's
+  # people goes on, and mail to invented addresses (`.example`, …) is kept unsent either way. Core writes
+  # it into every database it starts a slot on (the setting `mail_outside`).
+  outside: true
+  # Organizations (core's slug, `o…`) whose modules mail addresses outside them even where `outside` is false:
+  # those let out one by one before every organization is.
+  outside_also: []
+  retry_seconds: [60, 300, 1800, 7200]
+  # One ctx.mail.send names at most this many people (a position or "everyone" counts each holder), and
+  # the files attached to one mail hold at most this much together.
+  max_recipients: 50
+  attachments_max_bytes: 10485760
+
+rights:
+  # The proposal which positions fit a new person's job: one answer of the model, asked while the admin
+  # waits in the dialog. An answer that cannot be used goes back with the reasons; at most `attempts`
+  # answers in all. Only this many characters of the typed job reach the model.
+  proposals:
+    model: inferdopt-gemini
+    attempts: 2
+    max_output_tokens: 1500
+    temperature: 0
+    # One request to the gateway: how long it may take, how often a network failure, a 429 or a 5xx is
+    # tried again, and the pause before each new try.
+    request_seconds: 25
+    request_retries: 1
+    retry_wait_seconds: 1
+    job_characters: 200
+
+graph:
+  # An uploaded text is cut into passages at paragraph ends: about this many characters each, and
+  # never more than the second number (a longer paragraph is cut at a sentence or a word).
+  passage_chars: 1200
+  passage_max_chars: 2000
+  # Mentions: record titles shorter than this are not looked for; at most this many records per entity
+  # are compared with one text, and a new record's title with at most this many texts.
+  mention_min_chars: 4
+  mention_candidates: 500
+  mention_passages: 500
+  # Search: results when the caller names no limit, the most one call returns, record titles taken
+  # per entity, the words of the question that count, how alike a label must be to what was typed
+  # (0 to 1) and the length of a snippet in words.
+  search_limit: 20
+  search_max_limit: 50
+  search_per_entity: 5
+  search_words: 8
+  word_similarity: 0.5
+  snippet_words: 18
+  # How far the tools walk: neighbours at most this deep, the shortest path and the impact of a
+  # change at most this many steps, and never more than this many nodes in one answer.
+  neighbour_depth: 3
+  path_depth: 8
+  impact_depth: 8
+  max_nodes: 300
+  # Of a text tied to a node, `describe` shows this many characters.
+  excerpt_chars: 300
+  # Records are read into the graph this many at a time, each with at most this many titles
+  # per kind of thing that belongs to it (an offer's lines).
+  index_batch: 200
+  index_children: 50
+  # The job process works off this many of the graph's tasks in one round.
+  tasks_per_round: 50
+
+files:
+  # Largest upload, and what may be uploaded: file ending and the type it is served as. Text is read
+  # from pdf, txt, md and csv; the others are kept as they are.
+  max_bytes: 26214400
+  kinds:
+    pdf: application/pdf
+    txt: text/plain
+    md: text/markdown
+    csv: text/csv
+    png: image/png
+    jpg: image/jpeg
+    jpeg: image/jpeg
+    docx: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    xlsx: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    zip: application/zip
+    ics: text/calendar
+  # Files in one answer of the documents list.
+  list_limit: 100
+  # Photos (jpg, png) are turned upright and made smaller on upload when their longer side is above
+  # `max_pixels` (JPEG at `quality`); with `keep_original` the file as it came is kept beside it and can
+  # be downloaded. Thumbnails for lists, cards and galleries have `thumbnail_pixels` on the longer side.
+  photos: {max_pixels: 2000, quality: 85, keep_original: false, thumbnail_pixels: 480}
+  # Files in one ZIP download.
+  zip_most: 200
+  # PDFs joined into one (`ctx.documents.join`).
+  join_most: 20
+  # Pictures in a PDF (`ctx.documents`, `Document.images`): a JPEG is drawn at most this many pixels on its
+  # longer side for a picture as wide as the page (a smaller share of a row gets a share of them), and one
+  # document holds at most this many pictures.
+  document_pixels: 1600
+  document_images_most: 300
+  # Pictures drawn from a module's declared templates (`images:`, ctx.images.render): at most this many pixels
+  # on either side.
+  drawn_pixels: 2400
+  # Uploaded files live in the organization's database (platform.file_content); a runtime keeps those it served
+  # lately in its /tmp (RUNTIME_FILES), up to this many bytes, so a photo shown again is not read from the database
+  # again. What was used within `cache_idle_seconds` stays even above that (it may be served this moment).
+  cache_bytes: 104857600
+  cache_idle_seconds: 60
+
+exchange:
+  # Importing a CSV, Excel or PDF file into an entity (`import:` on it): the preview shows this many rows and
+  # tries this many as the person (what would be created, changed or refused); the import itself runs in
+  # the job process, this many rows per step, at most `max_rows` rows; it keeps this many refused rows
+  # with their reason. A reference is found by the title of a record the person sees, among this many.
+  imports:
+    shown_rows: 20
+    checked_rows: 2000
+    rows_per_step: 200
+    max_rows: 50000
+    refusals_kept: 500
+    known_titles: 20000
+    # A PDF (a table, an invoice, a bank statement, a scan too) goes to the model gateway (Gemini in the EU),
+    # which writes out its records with the page and line of every value; at most `max_pages` pages. The
+    # cost is the organization's like a question of module code (`file.read` in the activity log).
+    pdf:
+      model: inferdopt-gemini
+      max_output_tokens: 16000
+      temperature: 0
+      request_seconds: 120
+      request_retries: 1
+      retry_wait_seconds: 2
+      max_pages: 20
+  # A list as CSV or Excel, and a declared layout (`exports:`), holds at most this many rows.
+  exports:
+    max_rows: 20000
+
+activity:
+  # Entries of one record's timeline, and of one page of the admin's activity view (default and most).
+  timeline_limit: 100
+  admin_limit: 100
+  admin_max_limit: 500
+  # What happened lately for one person (the platform's chat): at most this many entries, found among
+  # this many of the newest steps (those about what the person may not see are skipped).
+  recent_limit: 30
+  recent_scan: 300
+  # Steps the browser may report in one call, how old a reported step may be, and how many characters
+  # of a single value (a filter, a changed text) the log keeps.
+  batch_max: 200
+  client_max_age_hours: 48
+  value_max_chars: 2000
+  # What an action brought about is what was created while it ran; clocks are compared, so a
+  # record created up to this long before the measured start still counts.
+  result_slack_ms: 50
+
+ai:
+  # A question of module code to the model (`ctx.ai.ask`), through the model gateway. Never asked while the
+  # step holds a transaction: the step is run again with the answer. Costs are priced with
+  # prices_usd_per_million_tokens (below) and written into the activity log. `model` and
+  # `month_budget_usd` are what an organization gets until the platform says otherwise (core writes
+  # its choice into the organization's database, docs/JOIN.md); a model without a price is refused.
+  model: inferdopt-gemini
+  max_output_tokens: 1500
+  # The longest answer one question may ask for with `ctx.ai.ask(..., max_tokens=…)`; its worst cost still
+  # counts against `call_budget_usd`.
+  max_tokens_most: 4000
+  temperature: 0
+  request_seconds: 60
+  request_retries: 1
+  retry_wait_seconds: 1
+  # An answer that does not fit the asked shape goes back once with the reason.
+  attempts: 2
+  # What one question may hold (instruction and data, in characters), how many different questions one step
+  # may ask, the most one question may cost (at most this much text in and the longest answer out), and what
+  # all questions of an organization may cost in one calendar month (0: none).
+  max_input_chars: 40000
+  questions_per_step: 3
+  call_budget_usd: 0.08
+  month_budget_usd: 40
+  # `ctx.ai.research`: the model searches the web and reads pages on its own before it answers. At most this
+  # many searches and pages per question (code may ask for fewer), this many turns in all, this much of a page
+  # and of a search result's words handed to the model, and this much money for the whole question.
+  research:
+    searches: 5
+    reads: 4
+    turns: 12
+    page_chars: 8000
+    budget_usd: 0.40
+  # `ctx.images.generate`: a picture an image model draws from a description, kept as a PNG on a record.
+  # It counts as one of the step's `questions_per_step` and against the month's budget like a question.
+  pictures:
+    model: inferdopt-image
+    request_seconds: 90
+    request_retries: 1
+    retry_wait_seconds: 2
+    aspects: ["1:1", "4:5", "16:9", "9:16", "3:2", "2:3"]
+    prompt_max_chars: 4000
+  # What the gateway's models cost: what module code spends is computed from these, and so are the
+  # factory's budgets and the cost stored with a change (the Agent SDK does not know them).
+  # A call is priced by the model that answered, as the gateway names it (`x-litellm-model-name`),
+  # also when the gateway answered an alias with its fallback; the aliases callers ask for are priced
+  # for the estimate before a call and for gateways that do not name the model. Keep in step with
+  # the model gateway's config.yaml and the factory's factory.yaml.
+  prices_usd_per_million_tokens:
+    # Gemini 3.5 Flash-Lite answers every alias since 2026-12 (the model gateway's config.yaml);
+    # `inferdopt-deepseek` stays priced while organizations still name it
+    inferdopt-gemini: {input: 0.30, output: 2.50}
+    inferdopt-deepseek: {input: 0.30, output: 2.50}
+    gemini-3.5-flash-lite: {input: 0.30, output: 2.50}
+    # Gemini 3.1 Flash Image on Vertex AI: one square picture is about 1,120 output tokens (0.034 USD)
+    inferdopt-image: {input: 0.30, output: 30.00}
+    gemini-3.1-flash-image: {input: 0.30, output: 30.00}
+
+outside:
+  # What module code reaches beyond the organization's database (docs/OUTSIDE.md): the public web
+  # (ctx.web), connectors (ctx.connector), reading files (ctx.files.read) and mail, each through core's
+  # door, which holds the keys. Like a model's answer, every call is made with no transaction open and
+  # the step runs again; one step makes at most this many different calls, each waiting at most
+  # `request_seconds` for core (reading a scan takes up to a minute).
+  calls_per_step: 8
+  request_seconds: 120
+  # Counted by core per organization over all its slots, in the last hour and the last day.
+  limits:
+    # a research of a hundred firms (about 70 calls each: search, pages, pictures) ends within two hours, once a
+    # month (Eric, 15.12.2026); the searches cost nothing, the limit keeps a module that loops from running on
+    web: {per_hour: 4000, per_day: 10000}
+    connector: {per_hour: 1200, per_day: 10000}
+    files: {per_hour: 60, per_day: 300}
+    mail: {per_hour: 100, per_day: 500}
+    # mail to addresses outside the organization, also counted under `mail`
+    mail_outside: {per_hour: 20, per_day: 100}
+    # PDFs made from Word templates (ctx.documents.from_template) by the converter, and e-invoices
+    # (ctx.documents.e_invoice)
+    documents: {per_hour: 200, per_day: 1000}
+  # A search answers at most this many results; module code gets at most this much of a page's text.
+  search_results: 10
+  page_chars: 30000
+  # Core's own requests to the services behind the door (research, documents, connectors, mail).
+  service_seconds: 110
+
+calendar:
+  # A calendar screen with `feed: true` (runtime/calendar.py): a person's subscription holds the screen's records
+  # from this many days ago on, at most this many; core signs its link for this many days (core/links.py), and
+  # the runtime answers it only while the subscription is not revoked.
+  feed_days_back: 90
+  feed_events: 1000
+  feed_link_days: 3650
+
+grid:
+  # A grid screen (runtime/grid.py) shows this many weeks or months from the one asked for, and at most this
+  # many rows; a ref's records beyond it are refused with a sentence instead of shown in part.
+  weeks: 12
+  months: 6
+  rows: 200
